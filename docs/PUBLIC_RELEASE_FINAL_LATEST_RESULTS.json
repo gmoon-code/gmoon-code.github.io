@@ -1,12 +1,12 @@
 {
-  "sourceHead": "04444262c4e15841479bce4e4391288d32cf2b60",
+  "sourceHead": "b5b030207ca14189427878980440fc1dca0df98b",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-04444262c4e1",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-b5b030207ca1",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -29,7 +29,9 @@
       "run": "46814465285",
       "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -43,7 +45,9 @@
       "run": "46814465326",
       "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -58,7 +62,9 @@
       "run": "46814465611",
       "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -68,7 +74,9 @@
       "run": "46814465425",
       "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -91,7 +99,9 @@
       "run": "46814465375",
       "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -112,7 +122,37 @@
       ]
     },
     {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
       "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "interactions",
       "sourceModifiedSinceAudit": [
         "cv.html"
       ]
@@ -128,10 +168,10 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -148,3 +148,3 @@\n",
-        "         <div class=\"resume-entry-heading\"><h3>Scoping Review of Multilingual Learners’ Science Understanding</h3><span class=\"resume-date\">2026</span></div>",
-        "-        <p class=\"resume-citation\"><em>Preprint</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
-        "+        <p class=\"resume-citation\"><em>Preprint</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em> [Preprint]. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
+        "@@ -157,3 +157,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Classroom Action Research in Biology</h3><span class=\"resume-date\">2026</span></div>",
+        "-        <p class=\"resume-citation\"><em>Preprint · Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
+        "+        <p class=\"resume-citation\"><em>Preprint · Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
         "         <ul class=\"resume-bullets\">"
       ]
     },
@@ -144,7 +184,37 @@
           ]
         },
         {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
           "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "cv.html"
           ]
@@ -161,7 +231,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46814556664",
-  "run_sha": "04444262c4e15841479bce4e4391288d32cf2b60",
+  "workflow_run_id": "46815049606",
+  "run_sha": "b5b030207ca14189427878980440fc1dca0df98b",
   "exit_code": "1"
 }
