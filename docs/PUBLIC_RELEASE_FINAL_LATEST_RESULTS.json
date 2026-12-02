@@ -1,12 +1,12 @@
 {
-  "sourceHead": "de05526497ad253336daeb4e3bfc4d073074cb71",
+  "sourceHead": "a769a1bc2cec9156508a471a937b5a58d267f884",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-de05526497ad",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-a769a1bc2cec",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "46814148356",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "problems": 0
       }
@@ -27,7 +29,9 @@
       "run": "46814148234",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "issues": 43
       },
@@ -41,7 +45,9 @@
       "run": "46814148246",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -56,7 +62,9 @@
       "run": "46814148471",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -66,7 +74,9 @@
       "run": "46814148208",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -76,7 +86,9 @@
       "run": "46814148317",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -87,7 +99,9 @@
       "run": "46814148363",
       "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -100,7 +114,50 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [],
+  "sourceDriftSinceAudits": [
+    {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    }
+  ],
   "pass": false,
   "errors": [
     {
@@ -111,11 +168,57 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -157,3 +157,3 @@\n",
-        "         <div class=\"resume-entry-heading\"><h3>Classroom Action Research in Biology</h3><span class=\"resume-date\">2026</span></div>",
-        "-        <p class=\"resume-citation\"><em>Preprint · Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
-        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
+        "@@ -148,3 +148,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Scoping Review of Multilingual Learners’ Science Understanding</h3><span class=\"resume-date\">2026</span></div>",
+        "-        <p class=\"resume-citation\"><em>Preprint</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
+        "+        <p class=\"resume-citation\"><em>Preprint</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em> [Preprint]. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
         "         <ul class=\"resume-bullets\">"
+      ]
+    },
+    {
+      "sourceDrift": [
+        {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        }
       ]
     },
     {
@@ -128,7 +231,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46814218494",
-  "run_sha": "de05526497ad253336daeb4e3bfc4d073074cb71",
+  "workflow_run_id": "46814465515",
+  "run_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
   "exit_code": "1"
 }
