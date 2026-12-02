@@ -1,12 +1,12 @@
 {
-  "sourceHead": "89e9e263989ce87f11c23ff8698ebd3cd653d40c",
+  "sourceHead": "1393e6a645f0993ab80e60cf31cad58f51b7f2cf",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-89e9e263989c",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-1393e6a645f0",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -29,7 +29,9 @@
       "run": "46809321700",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -43,7 +45,9 @@
       "run": "46809321697",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -58,7 +62,9 @@
       "run": "46809321779",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -68,7 +74,9 @@
       "run": "46809321498",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -78,7 +86,9 @@
       "run": "46809321574",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -89,7 +99,9 @@
       "run": "46809321808",
       "head_sha": "fed335ea3daf92e1cdd2144d0523744fdaee7526",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -108,6 +120,42 @@
       "sourceModifiedSinceAudit": [
         "research.html"
       ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
     }
   ],
   "pass": false,
@@ -122,24 +170,60 @@
         "+++ deployed\n",
         "@@ -43,3 +43,3 @@\n",
         "     <p class=\"research-essay-lead\">In a biology lesson, students may examine a simplified diagram tracing human sex development from chromosomes to reproductive anatomy. A student might ask how differences in hormone responses fit into that pathway. The teacher could explain the missing processes and continue with the lesson, or invite students to examine what the diagram leaves out and consider which relationships a more adequate model should represent.</p>",
-        "-    <p>Deciding how to respond to such a question involves more than selecting the next instructional step. Curricular expectations matter, as do the opportunities students have to challenge a representation and influence what the class investigates. Those opportunities are shaped by institutions and histories marked by racism, colonialism, and inequalities connected to gender, sexuality, social class, and language. My interest in justice-oriented science education includes how students can participate in evaluating scientific representations and the grounds on which their contributions are recognized. Scholarship on epistemic agency and rightful presence helps me examine these relationships alongside the scientific reasoning involved.</p>",
-        "+    <p>Teachers make these decisions within curricular and disciplinary expectations, choosing which questions to pursue and whether students' explanations can shape the work that follows. These judgments take place within institutions and histories marked by racism, colonialism, and inequalities connected to gender, sexuality, social class, and language. My interest in justice-oriented science education includes how students can participate in evaluating scientific representations and the grounds on which their contributions are recognized. Scholarship on epistemic agency and rightful presence helps me examine these relationships alongside the scientific reasoning involved.</p>",
+        "-    <p>Deciding how to respond when a student questions a diagram involves more than selecting the next instructional step. Curricular expectations matter, as do the opportunities students have to challenge a representation and influence what the class investigates. Those opportunities are shaped by institutions and histories marked by racism, colonialism, and inequalities connected to gender, sexuality, social class, and language. My interest in justice-oriented science education includes how students can participate in evaluating scientific representations and the grounds on which their contributions are recognized. Scholarship on epistemic agency and rightful presence helps me examine these relationships alongside the scientific reasoning involved.</p>",
+        "+    <p>Deciding how to respond to such a question involves more than selecting the next instructional step. Curricular expectations matter, as do the opportunities students have to challenge a representation and influence what the class investigates. Those opportunities are shaped by institutions and histories marked by racism, colonialism, and inequalities connected to gender, sexuality, social class, and language. My interest in justice-oriented science education includes how students can participate in evaluating scientific representations and the grounds on which their contributions are recognized. Scholarship on epistemic agency and rightful presence helps me examine these relationships alongside the scientific reasoning involved.</p>",
         "   </div>",
         "@@ -80,3 +80,3 @@\n",
         "     <p>The record used to assess an explanation can change which scientific relationships are visible. In a <a href=\"research-scoping.html#case-study\">study included in the scoping review</a>, Luis's shorter English translation made an ecological distinction less explicit than his bilingual account. In my <a href=\"research-action.html#paired-evidence\">classroom inquiry</a>, S20's closed-resource reconstruction omitted photosynthetic relationships expressed in an earlier response. The cases arose under different task and language conditions. Read together, they caution against treating an absent relationship in one response as a complete account of a student's understanding.</p>",
-        "-    <p>These comparisons led me beyond what a response makes visible to the decisions teachers make from the evidence available. A teacher may judge an explanation incomplete on scientific grounds while also needing to respond to a student who questions that interpretation. What remains less visible in an assessment record is how such a judgment is explained and whether the student can influence what happens next.</p>",
-        "+    <p>My projects examined the grounds for inferring scientific understanding from students' work. A teacher may judge an explanation incomplete on scientific grounds and still encounter a student who questions that interpretation. What remains less visible in an assessment record is how such a judgment is explained and whether the student can influence what happens next.</p>",
+        "-    <p>These comparisons led me beyond what a response makes visible to the decisions teachers make from the evidence available. A teacher may judge an explanation incomplete on scientific grounds while also needing to respond to a student who questions that interpretation. What remains less visible in an assessment record is how the teacher explains that judgment and whether the student can influence what happens next.</p>",
+        "+    <p>These comparisons led me beyond what a response makes visible to the decisions teachers make from the evidence available. A teacher may judge an explanation incomplete on scientific grounds while also needing to respond to a student who questions that interpretation. What remains less visible in an assessment record is how such a judgment is explained and whether the student can influence what happens next.</p>",
         "   </div>",
-        "@@ -89,3 +89,3 @@\n",
-        "   <div class=\"reading research-essay-prose research-interests-intro\">",
-        "-    <p>Teacher noticing helps examine how students' reasoning becomes available for consideration. Whether those contributions can shape the questions pursued and the standards of inquiry is a further concern raised by epistemic agency and rightful presence. Language and representation connect these concerns, influencing what students can express and how teachers interpret their work.</p>",
-        "+    <p>The judgment made about a student's response can shape what the class investigates next. Teacher noticing offers a way to examine how reasoning becomes available for consideration; epistemic agency and rightful presence raise further questions about who can influence the direction and standards of inquiry. The linguistic and representational forms of students' contributions shape both the evidence available and the judgments made from it.</p>"
+        "@@ -100,4 +100,4 @@\n",
+        "     <div class=\"reading research-essay-prose\">",
+        "-      <p>A teacher can close off a line of inquiry before hearing the reasoning that prompted it. In an episode discussed by Cowie and colleagues, a teacher dismissed an unexpected answer without first exploring the students' reasoning about how animals could be compared (<a href=\"#reading-cowie\">Cowie et al., 2018</a>). The exchange illustrates a difficulty that arises when teachers interpret students' developing ideas and decide which contributions warrant further attention (<a href=\"#reading-krist\">Krist et al., 2023</a>). How teachers respond matters for students' epistemic agency because their opportunities to participate in scientific knowledge-making depend partly on whether their ideas can influence the questions pursued and the work undertaken to investigate them (<a href=\"#reading-miller\">Miller et al., 2018</a>; <a href=\"#reading-stroupe\">Stroupe, 2014</a>).</p>",
+        "-      <p>The purposes and resources of a lesson are often established before teachers decide whether to pursue an unexpected student idea. Teachers can create opportunities for students to contribute to the direction of inquiry, but sustaining that inquiry requires attention to disciplinary goals and the support students need to develop explanations (<a href=\"#reading-ko\">Ko &amp; Krist, 2019</a>; <a href=\"#reading-decoito\">DeCoito, 2024</a>). A Grade 6 investigation of flight illustrates how these responsibilities can come into tension. As students worked with materials, their investigations challenged the sequence of knowledge-building activities the teacher had prepared (<a href=\"#reading-reeve\">Reeve, 2023</a>). The difficulty extends beyond accommodating an unexpected question. Teachers must decide how the question might be investigated, what scientific relationships require attention, and how the available time and materials can support that work.</p>"
       ]
     },
     {
       "sourceDrift": [
         {
           "category": "links",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "research.html"
           ]
@@ -156,7 +240,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46809396228",
-  "run_sha": "89e9e263989ce87f11c23ff8698ebd3cd653d40c",
+  "workflow_run_id": "46810507048",
+  "run_sha": "1393e6a645f0993ab80e60cf31cad58f51b7f2cf",
   "exit_code": "1"
 }
