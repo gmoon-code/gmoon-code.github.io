@@ -1,12 +1,12 @@
 {
-  "sourceHead": "832586d6c3079a7fb647fe7eb3837ce4785c289f",
+  "sourceHead": "b601735a7f309993bd427972325d6da4a4d67782",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-832586d6c307",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-b601735a7f30",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -18,6 +18,7 @@
       "head_sha": "1393e6a645f0993ab80e60cf31cad58f51b7f2cf",
       "exit": "0",
       "sourceModifiedSinceAudit": [
+        "cv.html",
         "research.html"
       ],
       "failureCounts": {
@@ -29,7 +30,9 @@
       "run": "46811839251",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "issues": 46
       },
@@ -43,7 +46,9 @@
       "run": "46811839330",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -58,7 +63,9 @@
       "run": "46811839431",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -68,7 +75,9 @@
       "run": "46811839445",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -78,7 +87,9 @@
       "run": "46811839469",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -89,7 +100,9 @@
       "run": "46811839429",
       "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -106,34 +119,62 @@
     {
       "category": "links",
       "sourceModifiedSinceAudit": [
+        "cv.html",
         "research.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "cv.html"
       ]
     }
   ],
   "pass": false,
   "errors": [
     {
-      "path": "research.html",
+      "path": "cv.html",
       "errors": [
         "deployed bytes differ from checked-out production source"
       ],
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -103,4 +103,4 @@\n",
-        "       <p>Students may also have considerable freedom to select an inquiry topic while exercising less influence over the decisions that follow. In activist science education, this distinction extends to whose purposes guide an inquiry and what forms of action students can help shape (<a href=\"#reading-alsop-bencze\">Alsop &amp; Bencze, 2014</a>). In a Grade 7 Science and Technology project, students chose to investigate Missing and Murdered Indigenous Women and Girls and prepared a public Red Dress exhibition. Some nevertheless reported that peers overlooked their contributions during collaboration (<a href=\"#reading-jao-2026\">Jao et al., 2026</a>). Another dimension of participation emerges when students help determine how an investigation should proceed. During a seventh-grade biology unit on stress, students questioned whether a proposed community survey might upset respondents. Their concerns became part of discussions with adults about responsible evidence gathering (<a href=\"#reading-krishnamoorthy\">Krishnamoorthy et al., 2026</a>). Whether to proceed depends partly on how the likelihood and consequences of harm are understood, including the beliefs and values informing those judgments (<a href=\"#reading-radakovic-risk\">Radakovic, 2015</a>). In participatory eco-justice research, the opportunity to influence decisions remains a separate consideration, even when children work as co-researchers (<a href=\"#reading-crump-ecojustice\">Crump et al., 2025</a>).</p>",
-        "-      <p>The distinction raises questions about who is authorized to judge scientific work. Productive disciplinary engagement connects students' authority with their responsibilities toward a shared problem and the resources available for investigating it (<a href=\"#reading-engle\">Engle &amp; Conant, 2002</a>). Rightful presence brings attention to the historically unequal conditions through which particular contributions and challenges to established practices become recognizable and legitimate (<a href=\"#reading-barton\">Calabrese Barton &amp; Tan, 2020</a>). Recognition also depends on who determines what counts as an adequate contribution during scientific inquiry. A classroom may invite students to develop explanations while leaving the standards used to evaluate their work entirely with the teacher. In mathematics education, established practice standards have been examined for how more inclusive interpretations might widen participation (<a href=\"#reading-radakovic-inclusive\">Radakovic &amp; Hunter-Doniger, 2020</a>). For science inquiry, the related question is whether students can examine the grounds on which their contributions are judged, rather than participating only within criteria established for them.</p>",
-        "-      <p>Teachers' professional conversations create another opportunity to examine the standards used to judge students' contributions. Those standards may involve more than disciplinary correctness, including educators' beliefs about the place of ethics in physics and chemistry teaching (<a href=\"#reading-barrett-nieswandt\">Barrett &amp; Nieswandt, 2010</a>). Sustained professional learning has supported science teachers in attending more closely to students' epistemic practices, and collaborative instructional-material development creates opportunities to reconsider classroom approaches (<a href=\"#reading-shim-thompson\">Shim &amp; Thompson, 2022</a>; <a href=\"#reading-jao-mcdougall\">Jao &amp; McDougall, 2015</a>). However, the focus of collaboration can shape which aspects of student thinking receive scrutiny. In rehearsals of mathematical defining, participants discussed pedagogical approaches more extensively than students' reasoning about definitions (<a href=\"#reading-kobiela-rehearsals\">Kobiela et al., 2023</a>). Although the disciplinary context differs, the finding raises a relevant question for science teacher learning. When teachers examine a lesson together, how often do they investigate the reasoning behind students' contributions, including contributions that seem inconsistent with the lesson's anticipated direction?</p>",
-        "+      <p>The distinction raises questions about who is authorized to judge scientific work. Productive disciplinary engagement connects students' authority with their responsibilities toward a shared problem and the resources available for investigating it (<a href=\"#reading-engle\">Engle &amp; Conant, 2002</a>). Rightful presence brings attention to the historically unequal conditions through which particular contributions and challenges to established practices become recognizable and legitimate (<a href=\"#reading-barton\">Calabrese Barton &amp; Tan, 2020</a>). A classroom may invite students to develop explanations while leaving the standards for evaluating those explanations entirely with the teacher. The authority to interpret those standards is itself open to question. In mathematics education, established practice standards have been examined for how more inclusive interpretations might widen participation (<a href=\"#reading-radakovic-inclusive\">Radakovic &amp; Hunter-Doniger, 2020</a>). For science inquiry, the related question is whether students can examine the grounds on which their contributions are judged, rather than participating only within criteria established for them.</p>",
-        "+      <p>Teachers' professional conversations create another opportunity to examine the standards used to judge students' contributions. Beliefs about teaching ethics in physics and chemistry are one part of that broader discussion (<a href=\"#reading-barrett-nieswandt\">Barrett &amp; Nieswandt, 2010</a>). Sustained professional learning has supported science teachers in attending more closely to students' epistemic practices, and collaborative instructional-material development creates opportunities to reconsider classroom approaches (<a href=\"#reading-shim-thompson\">Shim &amp; Thompson, 2022</a>; <a href=\"#reading-jao-mcdougall\">Jao &amp; McDougall, 2015</a>). However, the focus of collaboration can shape which aspects of student thinking receive scrutiny. In rehearsals of mathematical defining, participants discussed pedagogical approaches more extensively than students' reasoning about definitions (<a href=\"#reading-kobiela-rehearsals\">Kobiela et al., 2023</a>). Although the disciplinary context differs, the finding raises a relevant question for science teacher learning. When teachers examine a lesson together, how often do they investigate the reasoning behind students' contributions, including contributions that seem inconsistent with the lesson's anticipated direction?</p>",
-        "       <p>An unexpected student question brings these concerns into an ordinary instructional decision. A teacher may need to evaluate the scientific adequacy of a proposed explanation while deciding whether the question warrants further investigation. Students' opportunities to influence the inquiry depend partly on how that judgment is reached, explained, and opened to further discussion. I am interested in understanding the considerations that shape these responses and what happens to students' questions afterward, including whether they return to the classroom's work in a different form.</p>",
-        "@@ -122,4 +122,4 @@\n",
-        "     <p>Alongside the form of a task, the setting in which scientific knowledge is expressed can affect which contributions become recognized. Community science activities can support meaningful relationships and practical engagement, although participants' experiences outside school may remain separated from the forms of science recognized within it (<a href=\"#reading-burke\">Burke &amp; Navas Iannini, 2021</a>; <a href=\"#reading-gonsalves-rahm\">Gonsalves &amp; Rahm, 2023</a>). In the conversation club examined by Gonsalves and Rahm, girls drew on shared interests and relationships to position themselves as knowledgeable about science. The recognition available through those interactions remained closely associated with the club. Their experiences invite examination of how opportunities to be recognized as knowledgeable travel across settings. Familiarity with scientific ideas may support participation in one community without producing comparable opportunities to contribute in another.</p>",
-        "-    <p>Even within a setting, the interpretation of a contribution can be shaped by expectations concerning the person offering it. Gendered judgments of scientific competence affected how doctoral physics students navigated recognition (<a href=\"#reading-gonsalves\">Gonsalves, 2014</a>). Accounts of women of colour pursuing science likewise show how recognition develops through different experiences and social relationships (<a href=\"#reading-carlone\">Carlone &amp; Johnson, 2007</a>). The importance of these relationships extends beyond individual experiences of recognition. Learning as participation in cultural practices also involves how particular ways of knowing acquire meaning and become recognizable within a community (<a href=\"#reading-cultural-process\">Nasir et al., 2014</a>). These perspectives complicate the apparent simplicity of assessing whether an explanation is scientifically credible. When an evaluator judges a scientific claim, deficit assumptions about students and unexamined expectations of neutrality in school science may shape whose contributions are regarded as credible (<a href=\"#reading-burke-intersectionality\">Burke, 2022</a>).</p>",
-        "-    <p>Questions about whose knowledge is recognised also concern researchers studying classroom learning. Their decisions about what to record, select, and analyse shape which contributions remain available for interpretation (<a href=\"#reading-derry\">Derry et al., 2010</a>). Haraway's account of situated knowledge further directs attention to the researcher's position within the production and interpretation of evidence (<a href=\"#reading-haraway\">Haraway, 1988</a>). A student's reference to familiar experience, for instance, may express a scientific relationship that becomes less visible when the contribution is classified under a broad category such as everyday knowledge. Understanding what the student has expressed requires examining the question that elicited the response and the surrounding interaction. It also requires making the researcher's interpretive decisions open to scrutiny.</p>",
-        "+    <p>Even within a setting, the interpretation of a contribution can be shaped by expectations concerning the person offering it. Gendered judgments of scientific competence affected how doctoral physics students navigated recognition (<a href=\"#reading-gonsalves\">Gonsalves, 2014</a>). Accounts of women of colour pursuing science likewise show how recognition develops through different experiences and social relationships (<a href=\"#reading-carlone\">Carlone &amp; Johnson, 2007</a>). Learning, understood as participation in cultural practices, involves the relationships through which particular ways of knowing become meaningful and recognizable (<a href=\"#reading-cultural-process\">Nasir et al., 2014</a>). These perspectives complicate the apparent simplicity of assessing whether an explanation is scientifically credible. When an evaluator judges a scientific claim, deficit assumptions about students and unexamined expectations of neutrality in school science may shape whose contributions are regarded as credible (<a href=\"#reading-burke-intersectionality\">Burke, 2022</a>).</p>",
-        "+    <p>Researchers encounter a comparable responsibility when deciding which contributions will count as evidence of learning. Choices about recording, selecting, and analysing classroom interactions shape what remains available for interpretation (<a href=\"#reading-derry\">Derry et al., 2010</a>). Haraway's account of situated knowledge further directs attention to the researcher's position within the production and interpretation of evidence (<a href=\"#reading-haraway\">Haraway, 1988</a>). A student's reference to familiar experience, for instance, may express a scientific relationship that becomes less visible when the contribution is classified under a broad category such as everyday knowledge. Understanding what the student has expressed requires examining the question that elicited the response and the surrounding interaction. It also requires making the researcher's interpretive decisions open to scrutiny.</p>",
-        "   </div>"
+        "@@ -157,3 +157,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Classroom Action Research in Biology</h3><span class=\"resume-date\">2026</span></div>",
+        "-        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
+        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>.</p>",
+        "         <ul class=\"resume-bullets\">"
       ]
     },
     {
@@ -141,7 +182,44 @@
         {
           "category": "links",
           "sourceModifiedSinceAudit": [
+            "cv.html",
             "research.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "cv.html"
           ]
         }
       ]
@@ -156,7 +234,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46811898908",
-  "run_sha": "832586d6c3079a7fb647fe7eb3837ce4785c289f",
+  "workflow_run_id": "46812365919",
+  "run_sha": "b601735a7f309993bd427972325d6da4a4d67782",
   "exit_code": "1"
 }
