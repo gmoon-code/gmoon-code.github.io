@@ -1,6 +1,6 @@
 {
-  "workflow_run_id": "46814148246",
-  "head_sha": "0e343e47385ce2f76133b3968100d08cf8203d92",
+  "workflow_run_id": "46814465326",
+  "head_sha": "a769a1bc2cec9156508a471a937b5a58d267f884",
   "exit_code": "0",
   "preprint": {
     "doi": "10.35542/osf.io/kznvj_v1",
@@ -55,7 +55,7 @@
     {
       "page": "cv.html",
       "titleMatch": 1.0,
-      "excerpt": "Preprint · Moon, Y. E. (2026). Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review [Preprint]."
+      "excerpt": "Preprint · Moon, Y. E. (2026). Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review . OSF Preprints."
     }
   ],
   "preprint_review": false,
