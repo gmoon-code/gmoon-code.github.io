@@ -1,6 +1,6 @@
 {
-  "workflow_run_id": "44216102738",
-  "head_sha": "001af9b84220fc8108f57acba54649bd78e47836",
+  "workflow_run_id": "46800321239",
+  "head_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
   "exit_code": "0",
   "preprint": {
     "doi": "10.35542/osf.io/kznvj_v1",
@@ -59,11 +59,11 @@
     }
   ],
   "preprint_review": false,
-  "unique_dois": 56,
-  "citation_occurrences": 64,
+  "unique_dois": 59,
+  "citation_occurrences": 67,
   "counts": {
     "inline-or-narrative": 2,
-    "consistent": 62
+    "consistent": 65
   },
   "manual_review": [],
   "unverified": [],
