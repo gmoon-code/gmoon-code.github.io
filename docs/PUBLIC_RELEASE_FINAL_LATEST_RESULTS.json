@@ -1,12 +1,12 @@
 {
-  "sourceHead": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
+  "sourceHead": "f0d7c992cf297262cf29b1e99e49e8f0bd411f6d",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-ffaae6988d64",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-f0d7c992cf29",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,13 +14,10 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "44216102868",
-      "head_sha": "001af9b84220fc8108f57acba54649bd78e47836",
+      "run": "46800321493",
+      "head_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "interests.html",
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 0
       }
@@ -60,12 +57,10 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "44679045521",
-      "head_sha": "ac72e56b0cf0dae5cc86e8f380f6c1163442d8f7",
+      "run": "46800321394",
+      "head_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": 1
       }
@@ -117,13 +112,6 @@
   },
   "sourceDriftSinceAudits": [
     {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "interests.html",
-        "research.html"
-      ]
-    },
-    {
       "category": "external",
       "sourceModifiedSinceAudit": [
         "research.html"
@@ -131,12 +119,6 @@
     },
     {
       "category": "metadata",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "reflow",
       "sourceModifiedSinceAudit": [
         "research.html"
       ]
@@ -189,13 +171,6 @@
     {
       "sourceDrift": [
         {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "interests.html",
-            "research.html"
-          ]
-        },
-        {
           "category": "external",
           "sourceModifiedSinceAudit": [
             "research.html"
@@ -203,12 +178,6 @@
         },
         {
           "category": "metadata",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "reflow",
           "sourceModifiedSinceAudit": [
             "research.html"
           ]
@@ -243,7 +212,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46800321423",
-  "run_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
+  "workflow_run_id": "46800353039",
+  "run_sha": "f0d7c992cf297262cf29b1e99e49e8f0bd411f6d",
   "exit_code": "1"
 }
