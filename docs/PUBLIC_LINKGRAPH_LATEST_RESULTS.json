@@ -1,12 +1,12 @@
 {
-  "workflow_run_id": "44216102868",
-  "head_sha": "001af9b84220fc8108f57acba54649bd78e47836",
+  "workflow_run_id": "46800321493",
+  "head_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
   "exit_code": "0",
   "page_count": 19,
-  "link_count": 553,
+  "link_count": 559,
   "asset_references": 93,
-  "internal_links": 391,
-  "external_or_special": 162,
+  "internal_links": 394,
+  "external_or_special": 165,
   "problems": [],
   "advisory": [],
   "pages": [
@@ -68,7 +68,7 @@
     {
       "name": "research.html",
       "h1": "Research",
-      "link_count": 132
+      "link_count": 138
     },
     {
       "name": "story-method.html",
