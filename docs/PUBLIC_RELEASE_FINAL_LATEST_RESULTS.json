@@ -1,12 +1,12 @@
 {
-  "sourceHead": "801a585805d21b34fb88494ace56d8842df1cd47",
+  "sourceHead": "191dd4e24cd29fffe487a4249bf4446a67949a73",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-801a585805d2",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-191dd4e24cd2",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,41 +14,34 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "46812365999",
-      "head_sha": "b601735a7f309993bd427972325d6da4a4d67782",
+      "run": "46812888082",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 0
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "46811839251",
-      "head_sha": "2a1a51f907f4e7ffbb6048038625216fd4dc7812",
+      "run": "46812888521",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 46
+        "issues": 43
       },
       "counts": {
-        "reachable": 73,
-        "unverified": 46
+        "reachable": 77,
+        "unverified": 43
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "46812365799",
-      "head_sha": "b601735a7f309993bd427972325d6da4a4d67782",
+      "run": "46812888156",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "unverified": 0
       },
@@ -60,24 +53,20 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "46812365949",
-      "head_sha": "b601735a7f309993bd427972325d6da4a4d67782",
+      "run": "46812888435",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": 1
       }
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "46812366044",
-      "head_sha": "b601735a7f309993bd427972325d6da4a4d67782",
+      "run": "46812888243",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
@@ -97,12 +86,10 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "46812365993",
-      "head_sha": "b601735a7f309993bd427972325d6da4a4d67782",
+      "run": "46812888160",
+      "head_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -117,44 +104,7 @@
   },
   "sourceDriftSinceAudits": [
     {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research.html"
-      ]
-    },
-    {
-      "category": "metadata",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
       "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "interactions",
       "sourceModifiedSinceAudit": [
         "research.html"
       ]
@@ -181,44 +131,7 @@
     {
       "sourceDrift": [
         {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research.html"
-          ]
-        },
-        {
-          "category": "metadata",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
           "category": "typography",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "research.html"
           ]
@@ -235,7 +148,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46812888603",
-  "run_sha": "801a585805d21b34fb88494ace56d8842df1cd47",
+  "workflow_run_id": "46812950470",
+  "run_sha": "191dd4e24cd29fffe487a4249bf4446a67949a73",
   "exit_code": "1"
 }
