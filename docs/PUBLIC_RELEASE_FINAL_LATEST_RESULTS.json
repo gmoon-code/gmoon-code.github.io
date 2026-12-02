@@ -1,12 +1,12 @@
 {
-  "sourceHead": "bb33cd395a94748bb23d9d93631724a280d607c2",
+  "sourceHead": "462008df6f2299729cf4d245c75fb5c745c085fe",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bb33cd395a94",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-462008df6f22",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "46801212211",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "problems": 0
       }
@@ -27,7 +29,9 @@
       "run": "46801212004",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "issues": 43
       },
@@ -38,8 +42,8 @@
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "46800321239",
-      "head_sha": "ffaae6988d64b65b1c2ff849365c5ef1caa64cb4",
+      "run": "46801212034",
+      "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "0",
       "sourceModifiedSinceAudit": [
         "research.html"
@@ -49,16 +53,18 @@
       },
       "counts": {
         "inline-or-narrative": 2,
-        "consistent": 65
+        "consistent": 67
       },
-      "uniqueDoi": 59
+      "uniqueDoi": 61
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
       "run": "46801212205",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -68,7 +74,9 @@
       "run": "46801211948",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -78,7 +86,9 @@
       "run": "46801212110",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -89,7 +99,9 @@
       "run": "46801212207",
       "head_sha": "3e0e5ec2a007807fc3c12ae756923b28d8364030",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -104,7 +116,43 @@
   },
   "sourceDriftSinceAudits": [
     {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
       "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "interactions",
       "sourceModifiedSinceAudit": [
         "research.html"
       ]
@@ -120,26 +168,60 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -102,3 +102,3 @@\n",
+        "@@ -102,4 +102,4 @@\n",
         "       <p>Such decisions occur within lessons whose purposes and resources have often been established in advance. Teachers can create opportunities for students to contribute to the direction of inquiry, but sustaining that inquiry requires attention to disciplinary goals and the support students need to develop explanations (<a href=\"#reading-ko\">Ko &amp; Krist, 2019</a>; <a href=\"#reading-decoito\">DeCoito, 2024</a>). A Grade 6 investigation of flight illustrates how these responsibilities can come into tension. As students worked with materials, their investigations challenged the sequence of knowledge-building activities the teacher had prepared (<a href=\"#reading-reeve\">Reeve, 2023</a>). The difficulty extends beyond accommodating an unexpected question. Teachers must decide how the question might be investigated, what scientific relationships require attention, and how the available time and materials can support that work.</p>",
-        "-      <p>Students may also have considerable freedom to select an inquiry topic while exercising less influence over the decisions that follow. In activist science education, this distinction extends to whose purposes guide an inquiry and what forms of action students can help shape (<a href=\"#reading-alsop-bencze\">Alsop &amp; Bencze, 2014</a>). In a Grade 7 Science and Technology project, students chose to investigate Missing and Murdered Indigenous Women and Girls and prepared a public Red Dress exhibition. Some nevertheless reported that peers overlooked their contributions during collaboration (<a href=\"#reading-jao-2026\">Jao et al., 2026</a>). Another dimension of participation emerges when students help determine how an investigation should proceed. During a seventh-grade biology unit on stress, students questioned whether a proposed community survey might upset respondents. Their concerns became part of discussions with adults about responsible evidence gathering (<a href=\"#reading-krishnamoorthy\">Krishnamoorthy et al., 2026</a>). These accounts locate student influence at different points in inquiry, from choosing a direction to negotiating the practices and criteria through which the work is carried out. Even when children participate as co-researchers, the power relations shaping those decisions remain open to examination (<a href=\"#reading-crump-ecojustice\">Crump et al., 2025</a>).</p>",
-        "+      <p>Students may also have considerable freedom to select an inquiry topic while exercising less influence over the decisions that follow. In activist science education, this distinction extends to whose purposes guide an inquiry and what forms of action students can help shape (<a href=\"#reading-alsop-bencze\">Alsop &amp; Bencze, 2014</a>). In a Grade 7 Science and Technology project, students chose to investigate Missing and Murdered Indigenous Women and Girls and prepared a public Red Dress exhibition. Some nevertheless reported that peers overlooked their contributions during collaboration (<a href=\"#reading-jao-2026\">Jao et al., 2026</a>). Another dimension of participation emerges when students help determine how an investigation should proceed. During a seventh-grade biology unit on stress, students questioned whether a proposed community survey might upset respondents. Their concerns became part of discussions with adults about responsible evidence gathering (<a href=\"#reading-krishnamoorthy\">Krishnamoorthy et al., 2026</a>). These accounts locate student influence at different points in inquiry, from choosing a direction to negotiating the practices and criteria through which the work is carried out.</p>",
-        "       <p>The distinction raises questions about who is authorized to judge scientific work. Productive disciplinary engagement connects students' authority with their responsibilities toward a shared problem and the resources available for investigating it (<a href=\"#reading-engle\">Engle &amp; Conant, 2002</a>). Rightful presence brings attention to the historically unequal conditions through which particular contributions and challenges to established practices become recognizable and legitimate (<a href=\"#reading-barton\">Calabrese Barton &amp; Tan, 2020</a>). A classroom may invite students to develop explanations while leaving the standards for evaluating those explanations entirely with the teacher. Therefore, examining participation requires attention to what students can contribute and to the opportunities they have to question the grounds on which their contributions are judged.</p>",
-        "@@ -132,3 +132,3 @@\n",
-        "     <p>Classroom language expectations can influence what students are able to contribute during an activity. In a Malaysian Grade 5 English-language classroom operating under an English-only policy, students used translanguaging with peers, although classroom expectations and responses constrained those practices (<a href=\"#reading-rajendram\">Rajendram, 2023</a>). The example concerns an English-language classroom, but it illustrates how institutional expectations can shape access to linguistic resources. In science discussions, students also need opportunities to question claims and request justification. Research on critique in middle-school science has examined how these interactions can support epistemic agency (<a href=\"#reading-gonzalez-critique\">González-Howard &amp; McNeill, 2020</a>). The two lines of work address different aspects of participation. One concerns the resources students can draw upon to express ideas; the other concerns how those ideas can be examined and challenged through interaction. Both become relevant when considering the conditions under which students' scientific reasoning can develop publicly.</p>",
-        "-    <p>Students may develop explanations across forms of expression that are difficult to separate in the finished work. Observations of bilingual students in elementary science have shown differences in linguistic resource use between teacher-led and small-group activities (<a href=\"#reading-unsal\">Ünsal et al., 2018</a>). Outside school, emergent bilingual learners investigating electricity combined linguistic and nonlinguistic resources while developing models with others (<a href=\"#reading-suarez\">Suárez, 2020</a>). These activities invite attention to the relationships expressed through gestures, materials, and talk as representations take shape. A multimodal framework can help distinguish resources combined within a representation from relationships made visible as students move between forms of representation (<a href=\"#reading-tang\">Tang et al., 2014</a>). How that work is assessed also matters, including the modes of expression evaluators attend to and the opportunities for learners to respond to one another's representations (<a href=\"#reading-ahn-multimodal\">Ahn et al., 2026</a>). A finished diagram may preserve particular explanatory relationships while leaving the interaction through which they were developed inaccessible to someone examining the diagram alone.</p>",
-        "+    <p>Students may develop explanations across forms of expression that are difficult to separate in the finished work. Observations of bilingual students in elementary science have shown differences in linguistic resource use between teacher-led and small-group activities (<a href=\"#reading-unsal\">Ünsal et al., 2018</a>). Outside school, emergent bilingual learners investigating electricity combined linguistic and nonlinguistic resources while developing models with others (<a href=\"#reading-suarez\">Suárez, 2020</a>). These activities invite attention to the relationships expressed through gestures, materials, and talk as representations take shape. A multimodal framework can help distinguish resources combined within a representation from relationships made visible as students move between forms of representation (<a href=\"#reading-tang\">Tang et al., 2014</a>). A finished diagram may preserve particular explanatory relationships while leaving the interaction through which they were developed inaccessible to someone examining the diagram alone.</p>",
-        "     <p>The evidence available to teachers does not determine how they will interpret it, and assessment also involves responsibilities of accuracy, equity, and care (<a href=\"#reading-barrett-ubuntu\">Barrett, 2024</a>). During high school science assessment co-design, teachers described students' ideas and linguistic resources through both asset- and deficit-oriented framings, with more asset-oriented descriptions emerging during particular phases of practice and reflection (<a href=\"#reading-fine-furtak\">Fine &amp; Furtak, 2024</a>). Such variation suggests that teachers' interpretations can change through professional activity, although the implications for subsequent classroom decisions require further examination. I am particularly interested in following the relationship between the explanations students express, the interpretations teachers develop, and the opportunities students encounter in later classroom interactions.</p>",
-        "@@ -187,3 +187,2 @@\n",
-        "   <ol class=\"research-reading-list research-essay-refs\" aria-label=\"Selected scholarly references\">",
-        "-    <li id=\"reading-ahn-multimodal\">Ahn, C., Evans, R., &amp; Chin, J. (2026). “It’s not just a picture book!”: Expanding ideas of multiliteracies through the creation and assessment of a multimodal assignment. <em>McGill Journal of Education / Revue des sciences de l’éducation de McGill, 60</em>(2), 210–227. <a href=\"https://doi.org/10.26443/mje/rsem.v60i2.10216\">https://doi.org/10.26443/mje/rsem.v60i2.10216</a></li>",
-        "     <li id=\"reading-airton\">Airton, L. (2023). You don’t know me: Welcoming gender diversity in schools via an ethic of hospitality. <em>Curriculum Inquiry, 53</em>(2), 148–168. <a href=\"https://doi.org/10.1080/03626784.2023.2200810\">https://doi.org/10.1080/03626784.2023.2200810</a></li>"
+        "-      <p>Students may also have considerable freedom to select an inquiry topic while exercising less influence over the decisions that follow. In activist science education, this distinction extends to whose purposes guide an inquiry and what forms of action students can help shape (<a href=\"#reading-alsop-bencze\">Alsop &amp; Bencze, 2014</a>). In a Grade 7 Science and Technology project, students chose to investigate Missing and Murdered Indigenous Women and Girls and prepared a public Red Dress exhibition. Some nevertheless reported that peers overlooked their contributions during collaboration (<a href=\"#reading-jao-2026\">Jao et al., 2026</a>). Another dimension of participation emerges when students help determine how an investigation should proceed. During a seventh-grade biology unit on stress, students questioned whether a proposed community survey might upset respondents. Their concerns became part of discussions with adults about responsible evidence gathering (<a href=\"#reading-krishnamoorthy\">Krishnamoorthy et al., 2026</a>). Assessing possible harm involves more than a technical evaluation of evidence: reasoning about risk also takes account of likelihood and potential impact alongside the beliefs and values that shape their interpretation (<a href=\"#reading-radakovic-risk\">Radakovic, 2015</a>). These concerns extend the distinction between choosing an inquiry and shaping its conduct, including the power relations at work when children participate as co-researchers (<a href=\"#reading-crump-ecojustice\">Crump et al., 2025</a>).</p>",
+        "-      <p>The distinction raises questions about who is authorized to judge scientific work. Productive disciplinary engagement connects students' authority with their responsibilities toward a shared problem and the resources available for investigating it (<a href=\"#reading-engle\">Engle &amp; Conant, 2002</a>). Rightful presence brings attention to the historically unequal conditions through which particular contributions and challenges to established practices become recognizable and legitimate (<a href=\"#reading-barton\">Calabrese Barton &amp; Tan, 2020</a>). A classroom may invite students to develop explanations while leaving the standards for evaluating those explanations entirely with the teacher. Yet disciplinary standards need not be discarded to be reconsidered; in mathematics education, interpreting practice standards more inclusively has been proposed as a way of broadening participation without abandoning disciplinary rigour (<a href=\"#reading-radakovic-inclusive\">Radakovic &amp; Hunter-Doniger, 2020</a>). Examining participation therefore requires attention to what students can contribute and to the opportunities they have to question the grounds on which their contributions are judged.</p>",
+        "+      <p>Students may also have considerable freedom to select an inquiry topic while exercising less influence over the decisions that follow. In activist science education, this distinction extends to whose purposes guide an inquiry and what forms of action students can help shape (<a href=\"#reading-alsop-bencze\">Alsop &amp; Bencze, 2014</a>). In a Grade 7 Science and Technology project, students chose to investigate Missing and Murdered Indigenous Women and Girls and prepared a public Red Dress exhibition. Some nevertheless reported that peers overlooked their contributions during collaboration (<a href=\"#reading-jao-2026\">Jao et al., 2026</a>). Another dimension of participation emerges when students help determine how an investigation should proceed. During a seventh-grade biology unit on stress, students questioned whether a proposed community survey might upset respondents. Their concerns became part of discussions with adults about responsible evidence gathering (<a href=\"#reading-krishnamoorthy\">Krishnamoorthy et al., 2026</a>). These accounts locate student influence at different points in inquiry, from choosing a direction to negotiating the practices and criteria through which the work is carried out. Even when children participate as co-researchers, the power relations shaping those decisions remain open to examination (<a href=\"#reading-crump-ecojustice\">Crump et al., 2025</a>).</p>",
+        "+      <p>The distinction raises questions about who is authorized to judge scientific work. Productive disciplinary engagement connects students' authority with their responsibilities toward a shared problem and the resources available for investigating it (<a href=\"#reading-engle\">Engle &amp; Conant, 2002</a>). Rightful presence brings attention to the historically unequal conditions through which particular contributions and challenges to established practices become recognizable and legitimate (<a href=\"#reading-barton\">Calabrese Barton &amp; Tan, 2020</a>). A classroom may invite students to develop explanations while leaving the standards for evaluating those explanations entirely with the teacher. Therefore, examining participation requires attention to what students can contribute and to the opportunities they have to question the grounds on which their contributions are judged.</p>",
+        "       <p>Teachers' professional conversations offer another setting for examining these judgments, which may also reflect subject-specific beliefs about the place of ethics in science teaching (<a href=\"#reading-barrett-nieswandt\">Barrett &amp; Nieswandt, 2010</a>). Sustained professional learning has supported science teachers in attending more closely to students' epistemic practices, and collaborative instructional-material development creates opportunities to reconsider classroom approaches (<a href=\"#reading-shim-thompson\">Shim &amp; Thompson, 2022</a>; <a href=\"#reading-jao-mcdougall\">Jao &amp; McDougall, 2015</a>). However, the focus of collaboration can shape which aspects of student thinking receive scrutiny. In rehearsals of mathematical defining, participants discussed pedagogical approaches more extensively than students' reasoning about definitions (<a href=\"#reading-kobiela-rehearsals\">Kobiela et al., 2023</a>). Although the disciplinary context differs, the finding raises a relevant question for science teacher learning. When teachers examine a lesson together, how often do they investigate the reasoning behind students' contributions, including contributions that seem inconsistent with the lesson's anticipated direction?</p>",
+        "@@ -230,4 +230,2 @@\n",
+        "     <li id=\"reading-cultural-process\">Nasir, N. S., Rosebery, A. S., Warren, B., &amp; Lee, C. D. (2014). Learning as a cultural process: Achieving equity through diversity. In R. K. Sawyer (Ed.), <em>The Cambridge handbook of the learning sciences</em> (2nd ed., pp. 686–706). Cambridge University Press. <a href=\"https://doi.org/10.1017/CBO9781139519526.041\">https://doi.org/10.1017/CBO9781139519526.041</a></li>",
+        "-    <li id=\"reading-radakovic-risk\">Radakovic, N. (2015). Pedagogy of risk: Why and how should we teach risk in high school math classes? <em>The Mathematics Enthusiast, 12</em>(1–3), 307–329. <a href=\"https://doi.org/10.54870/1551-3440.1350\">https://doi.org/10.54870/1551-3440.1350</a></li>",
+        "-    <li id=\"reading-radakovic-inclusive\">Radakovic, N., &amp; Hunter-Doniger, T. (2020). Towards more inclusive mathematics: Opening up the standards for mathematical practice. <em>Ohio Journal of School Mathematics, 86</em>, 1–10. <a href=\"https://ohiomathjournal.org/article/4060/\">Journal record</a>.</li>",
+        "     <li id=\"reading-rajendram\">Rajendram, S. (2023). Translanguaging as an agentive pedagogy for multilingual learners: Affordances and constraints. <em>International Journal of Multilingualism, 20</em>(2), 595–622. <a href=\"https://doi.org/10.1080/14790718.2021.1898619\">https://doi.org/10.1080/14790718.2021.1898619</a></li>"
       ]
     },
     {
       "sourceDrift": [
         {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
           "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "research.html"
           ]
@@ -156,7 +238,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "46801271147",
-  "run_sha": "bb33cd395a94748bb23d9d93631724a280d607c2",
+  "workflow_run_id": "46803663881",
+  "run_sha": "462008df6f2299729cf4d245c75fb5c745c085fe",
   "exit_code": "1"
 }
