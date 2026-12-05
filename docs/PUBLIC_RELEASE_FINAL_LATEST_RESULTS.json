@@ -1,12 +1,12 @@
 {
-  "sourceHead": "2066e67ffa4dda286910e37d2316d06da120c791",
+  "sourceHead": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-2066e67ffa4d",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-adee9af718f9",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "47504204330",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "problems": 0
       }
@@ -27,7 +29,9 @@
       "run": "47504204351",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -56,7 +60,9 @@
       "run": "47504204417",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -66,7 +72,9 @@
       "run": "47504204453",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -76,7 +84,9 @@
       "run": "47504204345",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -87,7 +97,9 @@
       "run": "47504204377",
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -100,7 +112,44 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [],
+  "sourceDriftSinceAudits": [
+    {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "projects.html"
+      ]
+    }
+  ],
   "pass": false,
   "errors": [
     {
@@ -111,16 +160,53 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -53,6 +53,6 @@\n",
+        "@@ -53,4 +53,4 @@\n",
         "       <figure class=\"project-interface-figure\">",
-        "-        <a href=\"assets/research-methods-studio-interface.webp?v=20261205\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
-        "-          <img src=\"assets/research-methods-studio-interface.webp?v=20261205\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
-        "+        <a href=\"assets/research-methods-studio-interface.webp\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
-        "+          <img src=\"assets/research-methods-studio-interface.webp\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
-        "         </a>",
-        "-        <figcaption><strong>Figure 2. Research Methods Studio opening screen.</strong> Screenshot of the updated published research-notebook setup, December 2026, before project data have been entered.</figcaption>",
-        "+        <figcaption><strong>Figure 2. Research Methods Studio opening screen.</strong> Screenshot of the published research-notebook setup, October 2026, before project data have been entered.</figcaption>",
-        "       </figure>"
+        "-        <a href=\"assets/research-methods-studio-interface.webp?v=20261205-refresh2\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
+        "-          <img src=\"assets/research-methods-studio-interface.webp?v=20261205-refresh2\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
+        "+        <a href=\"assets/research-methods-studio-interface.webp?v=20261205\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
+        "+          <img src=\"assets/research-methods-studio-interface.webp?v=20261205\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
+        "         </a>"
+      ]
+    },
+    {
+      "sourceDrift": [
+        {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "projects.html"
+          ]
+        }
       ]
     },
     {
@@ -133,7 +219,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47504245870",
-  "run_sha": "2066e67ffa4dda286910e37d2316d06da120c791",
+  "workflow_run_id": "47505208971",
+  "run_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
   "exit_code": "1"
 }
