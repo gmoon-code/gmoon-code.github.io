@@ -1,12 +1,12 @@
 {
-  "sourceHead": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+  "sourceHead": "1b7e041ede84c87c3c86f22f5c0a7f37f6a4caa7",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-adee9af718f9",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-1b7e041ede84",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,24 +14,20 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47504204330",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47505208772",
+      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 0
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47504204351",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47505208853",
+      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "issues": 41
       },
@@ -69,24 +65,20 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47504204453",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47505208979",
+      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47504204345",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47505208977",
+      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -94,12 +86,10 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47504204377",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47505208791",
+      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -114,37 +104,7 @@
   },
   "sourceDriftSinceAudits": [
     {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ]
-    },
-    {
       "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "projects.html"
-      ]
-    },
-    {
-      "category": "interactions",
       "sourceModifiedSinceAudit": [
         "projects.html"
       ]
@@ -172,37 +132,7 @@
     {
       "sourceDrift": [
         {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "projects.html"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "projects.html"
-          ]
-        },
-        {
           "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "projects.html"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "projects.html"
-          ]
-        },
-        {
-          "category": "typography",
-          "sourceModifiedSinceAudit": [
-            "projects.html"
-          ]
-        },
-        {
-          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "projects.html"
           ]
@@ -219,7 +149,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47505208971",
-  "run_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+  "workflow_run_id": "47505248662",
+  "run_sha": "1b7e041ede84c87c3c86f22f5c0a7f37f6a4caa7",
   "exit_code": "1"
 }
