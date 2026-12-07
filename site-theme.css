@@ -36,7 +36,20 @@ body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman
   pointer-events:none;
 }
 html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{color:#ff9696}
-html[data-moon-theme="dark"] .site-nav a[href="updates.html"]:is(:hover,[aria-current="page"])::before{color:#8b1720}
+.site-nav a[href="updates.html"]:is(:hover,[aria-current="page"]){
+  background:linear-gradient(var(--nav-highlight,var(--section-green)),var(--nav-highlight,var(--section-green))) center / 100% 1.45em no-repeat;
+}
 @media(forced-colors:active){
   .site-nav a[href="updates.html"]::before{color:LinkText}
 }
+
+/* Eighth navigation item: magenta, following the four-colour cycle. */
+.site-nav a.cv-link{--nav-highlight:var(--section-magenta)!important}
+.site-nav a.cv-link:hover{border-color:var(--section-magenta-line)}
+.site-nav a.cv-link[aria-current="page"]{
+  background:var(--section-magenta-soft)!important;
+  border-color:var(--section-magenta-line);
+  border-bottom:3px solid var(--section-magenta-line);
+}
+.site-nav a.cv-link[aria-current="page"]:hover{background:var(--section-magenta-soft)!important}
+html[data-moon-theme="dark"] .site-nav a.cv-link:is(:hover,[aria-current="page"]){background:var(--section-magenta-soft)!important}
