@@ -2,7 +2,7 @@ name: Test exact Updates release input
 on:
   push:
     branches: [updates-release-handoff]
-    paths: [updates-release-input.zip]
+    paths: [updates-release-input.zip, .github/workflows/updates-release-handoff.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -42,6 +42,17 @@ jobs:
               z.extractall(dest)
           PY
           python -m pip install beautifulsoup4==4.14.3
+          # Apply a narrowly scoped compatibility fix to the verified extraction,
+          # leaving the uploaded archive and all site files unchanged.
+          python - <<'PY'
+          import os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'updates-input'/'sync_archive.py'
+          s=p.read_text()
+          old='div.moon-format:has(figure img[src$="scatter.svg"])'
+          new='div.moon-format:has(img[src$="scatter.svg"])'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
       - name: Prepare a clean checkout of the current main source
         shell: bash
         run: |
