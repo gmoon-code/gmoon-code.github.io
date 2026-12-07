@@ -68,6 +68,7 @@ html[data-moon-theme="dark"] body:is(.theme-yellow,.theme-green,.theme-blue,.the
   --moon-link-hover:#303030;
   --moon-link-hover:color-mix(in srgb,var(--page-highlight) 16%,var(--moon-paper));
   --page-link-hover-ink:#fff;
+  --page-link-focus-ink:var(--page-highlight);
 }
 /* Prose, references, standalone text links and footer links only.
    Leave navigation, buttons, cards and linked images in their own styles. */
@@ -81,12 +82,8 @@ body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) .site-footer a:is
 body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) #main :is(p,li,blockquote,figcaption,dt,dd,.article-jumps,.pungmul-reference-list,.pungmul-jump-nav,.research-reading-list,.teaching-source-list,.teaching-reading-line,.resume-meta,.entry h2) a:not(.control):not(.project-preview-fallback):not(.contact-email-button):not(:has(img,svg,picture)):focus-visible,
 body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) #main :is(a.inline-link,a.contact-address):focus-visible,
 body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) .site-footer a:focus-visible{
-  outline-color:var(--page-link-hover-ink);
-}
-html[data-moon-theme="dark"] body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) #main a:focus-visible:not(.control):not(.contact-email-button),
-html[data-moon-theme="dark"] body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) .site-footer a:focus-visible{
-  outline-color:var(--page-highlight);
+  outline-color:var(--page-link-focus-ink,var(--page-link-hover-ink));
 }
 @media(forced-colors:active){
-  body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){--page-link-hover-ink:LinkText}
+  body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){--page-link-hover-ink:LinkText;--page-link-focus-ink:LinkText}
 }
