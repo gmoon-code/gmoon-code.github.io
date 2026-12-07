@@ -2,7 +2,7 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="479.27952pt" height="284.87952pt" viewBox="0 0 479.27952 284.87952" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Sensitivity to case selection</title><desc id="figure-desc">Eight overlapping subsets, displayed as ordered categories; sample sizes annotated. Correlations range from -0.503 for all 84 systems to +0.758 for 13 systems scoring at least 500.</desc>
+<title id="figure-title">Sensitivity to case selection</title><desc id="figure-desc">Eight overlapping subsets, displayed as ordered categories; sample sizes annotated. The overall correlation is -0.503 (84 systems); at 500 it is +0.758 (13 systems); the largest displayed correlation is +0.787 at 510 (11 systems).</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
