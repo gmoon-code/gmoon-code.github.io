@@ -1,0 +1,132 @@
+name: Verify Updates entry removal and colour sequence
+on:
+  push:
+    branches: ['test/updates-remove-u18-theme']
+    paths: ['.github/workflows/updates-remove-u18-theme.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply targeted edits to current main in isolated worktree
+        run: |
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/site-edit" origin/main
+          python -m pip install beautifulsoup4==4.14.3
+          cd "$RUNNER_TEMP/site-edit"
+          python - <<'PY'
+          from pathlib import Path
+          from bs4 import BeautifulSoup as BS
+          import re,json,hashlib,subprocess
+          def read(p):return Path(p).read_bytes().decode('utf-8')
+          def write(p,s):Path(p).write_bytes(s.encode('utf-8'))
+          def replace(s,a,b,n=1):
+              assert s.count(a)==n,(a,s.count(a),n)
+              return s.replace(a,b)
+          oldpages=['index','research','projects','teaching','interests','contact','cv','pungmul','research-methods-studio','story-method','research-action','research-scoping','writing-biological-classification','teaching-ap-biology','teaching-ap-chemistry','teaching-ap-evolution','teaching-osmosis-practice']
+          newpages=['updates']+[f'update-u{i:02}' for i in range(1,18)]
+          nav_count=0
+          for name in oldpages+newpages:
+              p=name+'.html';s=read(p)
+              def nav(m):
+                  t=m.group(0)
+                  for dest,old,new in [('updates','blue','green'),('contact','green','blue')]:
+                      pat=rf'(<a\b[^>]*href="{dest}\.html"[^>]*--nav-highlight: var\(--section-){old}(\);")'
+                      t,n=re.subn(pat,lambda x:x[1]+new+x[2],t)
+                      assert n==1,(name,dest,n)
+                  return t
+              s,n=re.subn(r'<nav\b[^>]*class="site-nav"[^>]*>[\s\S]*?</nav>',nav,s)
+              assert n==1,(name,n)
+              nav_count+=n
+              if name in newpages:
+                  s=replace(s,'class="moon-updates theme-blue"','class="moon-updates theme-green"')
+              if name=='contact':
+                  s=replace(s,'<body class="theme-green">','<body class="theme-blue">')
+                  def style(m):return m.group(0).replace('--section-green','--section-blue')
+                  s=re.sub(r'<style\b[^>]*>[\s\S]*?</style>',style,s)
+              write(p,s)
+          assert nav_count==35
+          p='updates.html';s=read(p)
+          digest=lambda node:hashlib.sha256(str(node).encode()).hexdigest()
+          state='scripts/updates/archive-state.json'
+          assert digest(BS(s,'html.parser').select_one('section.feed'))==json.loads(read(state))['feed_sha256']
+          s,n=re.subn(r'<article\b[^>]*id="U18"[^>]*>[\s\S]*?</article>','',s)
+          assert n==1
+          s=replace(s,'>18 entries</p>','>17 entries</p>')
+          write(p,s)
+          feed=BS(s,'html.parser').select_one('section.feed')
+          assert len(feed.find_all('article',recursive=False))==17
+          write(state,json.dumps({'feed_sha256':digest(feed)},indent=2)+'\n')
+          Path('update-u18.html').unlink()
+          p='scripts/updates/routes.json';routes=json.loads(read(p))
+          assert len(routes)==19 and routes[-1]['route']=='update-u18.html'
+          write(p,json.dumps(routes[:-1],indent=2,ensure_ascii=False)+'\n')
+          p='sitemap.xml';s=read(p)
+          write(p,replace(s,'  <url><loc>https://gmoon-code.github.io/update-u18.html</loc></url>\n',''))
+          p='editor-v2.html';s=read(p)
+          s,n=re.subn(r'^[ \t]*<option value="update-u18.html">Refining My Research Questions</option>\r?\n','',s,flags=re.M)
+          assert n==1;write(p,s)
+          for p in ['publisher/worker.mjs','scripts/audit-editor-v2-delivery.py','tests/editor-v2-current-website.spec.cjs']:
+              s=read(p);s,n=re.subn(r'^[ \t]*"update-u18\.html",?\r?\n','',s,flags=re.M)
+              assert n==1,p
+              if p.startswith('tests/'):s=replace(s,'exactly the 36 current editable','exactly the 35 current editable')
+              write(p,s)
+          p='tests/publisher-worker.test.mjs';s=read(p)
+          for a,b in [('current 36 Editor V2 pages','current 35 Editor V2 pages'),('values.length,36','values.length,35'),('new Set(values).size,36','new Set(values).size,35'),('all 36 real source pages','all 35 real source pages'),('util.ALLOWED_PAGES.size,36','util.ALLOWED_PAGES.size,35')]:s=replace(s,a,b)
+          write(p,s)
+          p='tests/editor-updates.spec.cjs';s=read(p)
+          s=replace(s,'Array.from({length:18}','Array.from({length:17}')
+          s=replace(s,"locator('section.feed > article:visible')).toHaveCount(18)","locator('section.feed > article:visible')).toHaveCount(17)")
+          s=replace(s,"expect(new Set(all).size).toBe(all.length);","expect(new Set(all).size).toBe(all.length);\n expect(all).toHaveLength(35);\n expect(all).not.toContain('update-u18.html');")
+          s=replace(s,"await expect(nav.getByRole('link',{name:'Updates',exact:true})).toBeVisible();","await expect(nav.getByRole('link',{name:'Updates',exact:true})).toBeVisible();\n    await expect(nav.getByRole('link',{name:'Updates',exact:true})).toHaveCSS('background-color','rgb(102, 245, 102)');\n    expect(await nav.getByRole('link',{name:'Contact',exact:true}).evaluate(n=>n.style.getPropertyValue('--nav-highlight').trim())).toBe('var(--section-blue)');")
+          write(p,s)
+          p='assets/updates/preview.css';s=read(p)
+          for a,b in [('--section-blue-soft','#eaffea'),('--section-blue','--section-green'),('#66f0f0','#66f566'),('#e8fbfb','#eaffea')]:
+              if a=='--section-blue-soft':b='--section-green-soft'
+              s=s.replace(a,b)
+          write(p,s)
+          # Verify no remaining active page or registry references to removed article.
+          refs=subprocess.run(['git','grep','-n','-E','update-u18\\.html|Refining My Research Questions','--','*.html','*.js','*.mjs','*.cjs','*.py','sitemap.xml','scripts/updates/routes.json'],capture_output=True,text=True)
+          assert not refs.stdout.strip(),refs.stdout[:3000]
+          print('35 headers corrected; 17 articles remain; archive baseline updated.')
+          PY
+          python scripts/updates/sync_archive.py --check
+          node --check tests/editor-updates.spec.cjs
+          node --test tests/publisher-worker.test.mjs
+      - name: Verify actual editor and responsive appearance
+        run: |
+          cd "$RUNNER_TEMP/site-edit"
+          npm install --no-save --no-package-lock @playwright/test
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/updates-edit-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -sSf http://127.0.0.1:8765/updates.html >/dev/null; then break; fi
+            sleep 1
+          done
+          npx playwright test tests/editor-updates.spec.cjs --browser chromium --workers=2 --reporter=list
+      - name: Stage only the reviewed changes
+        run: |
+          cd "$RUNNER_TEMP/site-edit"
+          git add -u
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Remove research question update and correct Updates and Contact colours"
+          git push origin HEAD:refs/heads/updates-theme-tested
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: updates-theme-test-failure
+          path: ${{ runner.temp }}/site-edit/test-results/
+          if-no-files-found: ignore
