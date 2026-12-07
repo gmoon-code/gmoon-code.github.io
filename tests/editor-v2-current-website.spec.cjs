@@ -15,7 +15,26 @@ const PAGES=[
   'story-method.html','research-action.html','research-scoping.html',
   'writing-biological-classification.html','teaching-ap-biology.html',
   'teaching-ap-chemistry.html','teaching-ap-evolution.html',
-  'teaching-osmosis-practice.html'
+  'teaching-osmosis-practice.html',
+  "updates.html",
+  "update-u01.html",
+  "update-u02.html",
+  "update-u03.html",
+  "update-u04.html",
+  "update-u05.html",
+  "update-u06.html",
+  "update-u07.html",
+  "update-u08.html",
+  "update-u09.html",
+  "update-u10.html",
+  "update-u11.html",
+  "update-u12.html",
+  "update-u13.html",
+  "update-u14.html",
+  "update-u15.html",
+  "update-u16.html",
+  "update-u17.html",
+  "update-u18.html"
 ];
 const SOURCE=new Map(PAGES.map(name=>[name,readFileSync(join(ROOT,name))]));
 const blobSha=bytes=>createHash('sha1')
@@ -48,7 +67,7 @@ async function installVerifiedCurrentSource(page,writes){
     });
 }
 
-test('Editor V2 page selector matches exactly the 17 current editable source files',async({page})=>{
+test('Editor V2 page selector matches exactly the 36 current editable source files',async({page})=>{
   const writes=[];
   await installVerifiedCurrentSource(page,writes);
   await page.goto(BASE+'/editor-v2.html',{waitUntil:'domcontentloaded'});

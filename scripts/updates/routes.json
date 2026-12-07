@@ -1,0 +1,116 @@
+[
+  {
+    "route": "updates.html",
+    "title": "Updates",
+    "source": "index.html",
+    "editor": true
+  },
+  {
+    "route": "update-u01.html",
+    "title": "National Utdari Pungmul Competition",
+    "source": "u01.html",
+    "editor": true
+  },
+  {
+    "route": "update-u02.html",
+    "title": "Social Recognition and Science Identity",
+    "source": "u02.html",
+    "editor": true
+  },
+  {
+    "route": "update-u03.html",
+    "title": "Final Examination Preparation",
+    "source": "u03.html",
+    "editor": true
+  },
+  {
+    "route": "update-u04.html",
+    "title": "Situated Knowledge and Scientific Objectivity",
+    "source": "u04.html",
+    "editor": true
+  },
+  {
+    "route": "update-u05.html",
+    "title": "Research Methods Studio Update",
+    "source": "u05.html",
+    "editor": true
+  },
+  {
+    "route": "update-u06.html",
+    "title": "Semiconductor Workers' Health and Safety",
+    "source": "u06.html",
+    "editor": true
+  },
+  {
+    "route": "update-u07.html",
+    "title": "Visualising Statistical Data",
+    "source": "u07.html",
+    "editor": true
+  },
+  {
+    "route": "update-u08.html",
+    "title": "Materials and Acoustics of Pungmul Instruments",
+    "source": "u08.html",
+    "editor": true
+  },
+  {
+    "route": "update-u09.html",
+    "title": "Accessible Chemistry Instruction",
+    "source": "u09.html",
+    "editor": true
+  },
+  {
+    "route": "update-u10.html",
+    "title": "Environmental Science and Student Engagement",
+    "source": "u10.html",
+    "editor": true
+  },
+  {
+    "route": "update-u11.html",
+    "title": "Desire-Based Research",
+    "source": "u11.html",
+    "editor": true
+  },
+  {
+    "route": "update-u12.html",
+    "title": "A Girl Like Me (2005)",
+    "source": "u12.html",
+    "editor": true
+  },
+  {
+    "route": "update-u13.html",
+    "title": "Interaction Analysis in Educational Research",
+    "source": "u13.html",
+    "editor": true
+  },
+  {
+    "route": "update-u14.html",
+    "title": "Bird Collisions and Citizen Science",
+    "source": "u14.html",
+    "editor": true
+  },
+  {
+    "route": "update-u15.html",
+    "title": "RNA Editing in Octopuses",
+    "source": "u15.html",
+    "editor": true
+  },
+  {
+    "route": "update-u16.html",
+    "title": "Youth Climate Litigation in Korea",
+    "source": "u16.html",
+    "editor": true
+  },
+  {
+    "route": "update-u17.html",
+    "title": "Colour in Scientific Figures",
+    "source": "u17.html",
+    "editor": true
+  },
+  {
+    "route": "update-u18.html",
+    "title": "Refining My Research Questions",
+    "source": "u18.html",
+    "editor": true
+  }
+]

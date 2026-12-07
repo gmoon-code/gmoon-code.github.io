@@ -1,0 +1,19 @@
+/* Scoped to article figures and tables; does not change existing page typography. */
+.moon-format{font-family:"Times New Roman","Liberation Serif",serif;color:#111;background:#fff;line-height:1.5;}
+.moon-format figure{margin:1.75rem 0;}
+.moon-format .figure-number,.moon-format .table-number{display:block;font-weight:700;margin:0 0 .2rem;}
+.moon-format .figure-title,.moon-format .table-title{display:block;font-style:italic;margin:0 0 .7rem;font-weight:400;}
+.moon-format figure img{display:block;max-width:100%;height:auto;margin:0 auto;}
+.moon-format .figure-note,.moon-format .table-note{font-size:.9rem;margin:.65rem 0 0;}
+.moon-format .note-label{font-style:italic;}
+.moon-format .table-scroll{max-width:100%;overflow-x:auto;}
+.moon-format table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;border-top:1px solid #111;border-bottom:1px solid #111;line-height:1.4;}
+.moon-format th,.moon-format td{padding:.5rem .65rem;border:0;text-align:left;vertical-align:top;}
+.moon-format thead th{border-bottom:1px solid #111;font-weight:700;}
+.moon-format tbody tr+tr td{border-top:0;}
+.moon-format .numeric{text-align:right;}
+.moon-format table caption{text-align:left;caption-side:top;}
+.moon-format :focus-visible{outline:2px solid #111;outline-offset:3px;}
+.moon-format iframe{display:block;width:100%;border:0;}
+@media(max-width:480px){.moon-format th,.moon-format td{padding:.4rem .35rem;}.moon-format .figure-note,.moon-format .table-note{font-size:.85rem;}}
+@media print{.moon-format figure,.moon-format table{break-inside:avoid;}}

@@ -18,20 +18,20 @@ const page="<!doctype html><html><head><script src=\"appearance.js\"></script>"+
  "<body><main id=\"main\"><h1>Original title</h1></main></body></html>";
 const edited=page.replace("Original title","Revised title");
 
-test("dormant publisher allows exactly the current 17 Editor V2 pages, including Contact",()=>{
+test("dormant publisher allows exactly the current 36 Editor V2 pages, including Contact",()=>{
  const html=readFileSync(new URL("../editor-v2.html",import.meta.url),"utf8");
  const selector=html.match(/<select id="page">([\s\S]*?)<\/select>/);
  assert(selector,"Editor V2 page selector must remain readable");
  const values=[...selector[1].matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
- assert.equal(values.length,17);
- assert.equal(new Set(values).size,17);
+ assert.equal(values.length,36);
+ assert.equal(new Set(values).size,36);
  assert.deepEqual([...util.ALLOWED_PAGES].sort(),[...values].sort());
  assert(util.ALLOWED_PAGES.has("contact.html"));
  assert(!util.ALLOWED_PAGES.has("about.html"));
  assert.throws(()=>util.validateEdit("about.html",page,edited),/approved/);
 });
 
-test("all 17 real source pages fit revised publisher limits and preserve scripts in a text-only edit",()=>{
+test("all 36 real source pages fit revised publisher limits and preserve scripts in a text-only edit",()=>{
  assert.equal(util.MAX_CONTENT,900000);
  assert(util.MAX_REQUEST_BYTES>=util.MAX_CONTENT+4*Math.ceil(1572864/3));
  for(const path of util.ALLOWED_PAGES){
@@ -63,7 +63,7 @@ async function withMockFetch(mock,fn) {
  try{return await fn()} finally{globalThis.fetch=previous}
 }
 test("approve only portfolio HTML pages and preserve protected resources",()=>{
- assert.equal(util.ALLOWED_PAGES.size,17);
+ assert.equal(util.ALLOWED_PAGES.size,36);
  assert.doesNotThrow(()=>util.validateEdit("index.html",page,edited));
  assert.throws(()=>util.validateEdit("../index.html",page,edited),/approved/);
  assert.throws(()=>util.validateEdit("editor.js",page,edited),/approved/);
