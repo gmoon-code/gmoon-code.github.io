@@ -1,12 +1,12 @@
 {
-  "sourceHead": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
+  "sourceHead": "5f8947ef02d5ff63537e6a427d5af1e05c6d0d58",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-b8f836249686",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-5f8947ef02d5",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,21 +14,18 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47769142787",
-      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
+      "run": "47949458523",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "1",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 17
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47949241871",
-      "head_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
+      "run": "47949458576",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "0",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -56,8 +53,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47949242075",
-      "head_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
+      "run": "47949458526",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -66,8 +63,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47949241723",
-      "head_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
+      "run": "47949458553",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -76,8 +73,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47949241979",
-      "head_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
+      "run": "47949458655",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -87,8 +84,8 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47949241666",
-      "head_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
+      "run": "47949458544",
+      "head_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -103,28 +100,9 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [
-    {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "site-theme.css"
-      ]
-    }
-  ],
+  "sourceDriftSinceAudits": [],
   "pass": false,
   "errors": [
-    {
-      "sourceDrift": [
-        {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "cv.html",
-            "site-theme.css"
-          ]
-        }
-      ]
-    },
     {
       "unresolvedAudits": [
         "links",
@@ -136,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47949458680",
-  "run_sha": "b8f8362496865a9c407b8a7ed135e82fac87e17b",
+  "workflow_run_id": "47949524307",
+  "run_sha": "5f8947ef02d5ff63537e6a427d5af1e05c6d0d58",
   "exit_code": "1"
 }
