@@ -2,7 +2,7 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="479.27952pt" height="317.27952pt" viewBox="0 0 479.27952 317.27952" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="figure-title figure-desc">
-<title id="figure-title">Environmental science performance and participation</title><desc id="figure-desc">84 education systems. Open circles below 500; filled triangles at or above 500. Pearson r = -0.503 overall. System-level estimates.</desc>
+<title id="figure-title">Environmental science performance and participation</title><desc id="figure-desc">84 education systems. The vertical axis is the percentage of students reporting at least one of five environment-related activities. Open circles below 500; filled triangles at or above 500. Pearson r = -0.503 overall. System-level estimates.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -205,7 +205,7 @@ L 470.63952 12.456484
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 12px; font-family: 'Times New Roman', 'Liberation Serif', serif; text-anchor: middle" x="16.966875" y="144.61894" transform="rotate(-90 16.966875 144.61894)">Reported environmental participation (%)</text>
+     <text style="font-size: 12px; font-family: 'Times New Roman', 'Liberation Serif', serif; text-anchor: middle" x="16.966875" y="144.61894" transform="rotate(-90 16.966875 144.61894)">Students reporting ≥1 activity (%)</text>
     </g>
    </g>
    <g id="line2d_19">
