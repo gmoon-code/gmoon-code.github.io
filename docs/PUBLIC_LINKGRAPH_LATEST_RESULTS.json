@@ -1,13 +1,99 @@
 {
-  "workflow_run_id": "47505208772",
-  "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
-  "exit_code": "0",
+  "workflow_run_id": "47767108019",
+  "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+  "exit_code": "1",
   "page_count": 19,
-  "link_count": 568,
+  "link_count": 585,
   "asset_references": 93,
-  "internal_links": 398,
+  "internal_links": 415,
   "external_or_special": 170,
-  "problems": [],
+  "problems": [
+    {
+      "page": "contact.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "cv.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "index.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "interests.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "projects.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "pungmul.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "research-action.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "research-methods-studio.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "research-scoping.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "research.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "story-method.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "teaching-ap-biology.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "teaching-ap-chemistry.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "teaching-ap-evolution.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "teaching-osmosis-practice.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "teaching.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    },
+    {
+      "page": "writing-biological-classification.html",
+      "kind": "navigation order",
+      "detail": "['index.html', 'research.html', 'projects.html', 'teaching.html', 'interests.html', 'updates.html', 'contact.html', 'cv.html']"
+    }
+  ],
   "advisory": [],
   "pages": [
     {
@@ -23,87 +109,87 @@
     {
       "name": "contact.html",
       "h1": "I'd be glad to hear from you.",
-      "link_count": 15
+      "link_count": 16
     },
     {
       "name": "cv.html",
       "h1": "Ye Eun Moon",
-      "link_count": 17
+      "link_count": 18
     },
     {
       "name": "index.html",
       "h1": "Ye Eun Moon",
-      "link_count": 21
+      "link_count": 22
     },
     {
       "name": "interests.html",
       "h1": "Interests",
-      "link_count": 23
+      "link_count": 24
     },
     {
       "name": "projects.html",
       "h1": "Projects",
-      "link_count": 18
+      "link_count": 19
     },
     {
       "name": "pungmul.html",
       "h1": "Pungmul (풍물)",
-      "link_count": 33
+      "link_count": 34
     },
     {
       "name": "research-action.html",
       "h1": "Reconsidering assessment evidence",
-      "link_count": 22
+      "link_count": 23
     },
     {
       "name": "research-methods-studio.html",
       "h1": "Research Methods Studio",
-      "link_count": 31
+      "link_count": 32
     },
     {
       "name": "research-scoping.html",
       "h1": "Evidence of multilingual students' science understanding",
-      "link_count": 26
+      "link_count": 27
     },
     {
       "name": "research.html",
       "h1": "Research",
-      "link_count": 146
+      "link_count": 147
     },
     {
       "name": "story-method.html",
       "h1": "The Story Method",
-      "link_count": 29
+      "link_count": 30
     },
     {
       "name": "teaching-ap-biology.html",
       "h1": "Photosynthetic electron transport and plant function",
-      "link_count": 36
+      "link_count": 37
     },
     {
       "name": "teaching-ap-chemistry.html",
       "h1": "Chemical equilibrium and molecular explanations",
-      "link_count": 29
+      "link_count": 30
     },
     {
       "name": "teaching-ap-evolution.html",
       "h1": "Haemoglobin S, malaria, and natural selection",
-      "link_count": 39
+      "link_count": 40
     },
     {
       "name": "teaching-osmosis-practice.html",
       "h1": "Osmosis and changes in mass",
-      "link_count": 14
+      "link_count": 15
     },
     {
       "name": "teaching.html",
       "h1": "Teaching science",
-      "link_count": 25
+      "link_count": 26
     },
     {
       "name": "writing-biological-classification.html",
       "h1": "What can a biological classification explain?",
-      "link_count": 30
+      "link_count": 31
     }
   ]
 }
