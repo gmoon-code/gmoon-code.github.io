@@ -1,12 +1,12 @@
 {
-  "sourceHead": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+  "sourceHead": "152060a10aa61828a9922f703fd652670ec7498e",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 7,
   "httpErrors": 17,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-173281dc70fb",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-152060a10aa6",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,9 +14,9 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47505208772",
-      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
-      "exit": "0",
+      "run": "47767108019",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+      "exit": "1",
       "sourceModifiedSinceAudit": [
         "contact.html",
         "cv.html",
@@ -37,7 +37,7 @@
         "writing-biological-classification.html"
       ],
       "failureCounts": {
-        "problems": 0
+        "problems": 17
       }
     },
     "external": {
@@ -74,8 +74,8 @@
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47004323975",
-      "head_sha": "011799584e4b89e9c7070e493bc893091748dd09",
+      "run": "47767108110",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
       "exit": "0",
       "sourceModifiedSinceAudit": [
         "cv.html",
@@ -89,18 +89,19 @@
         "writing-biological-classification.html"
       ],
       "failureCounts": {
-        "unverified": 0
+        "unverified": 39
       },
       "counts": {
         "inline-or-narrative": 2,
-        "consistent": 69
+        "consistent": 30,
+        "unverified": 39
       },
       "uniqueDoi": 63
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47504204417",
-      "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
+      "run": "47767108133",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "contact.html",
@@ -127,8 +128,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47505208979",
-      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+      "run": "47767107875",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "contact.html",
@@ -155,8 +156,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47505208977",
-      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+      "run": "47767108132",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "contact.html",
@@ -184,8 +185,8 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47505208791",
-      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+      "run": "47767108023",
+      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "contact.html",
@@ -378,8 +379,8 @@
         "+++ deployed\n",
         "@@ -66,3 +66,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -393,8 +394,8 @@
         "+++ deployed\n",
         "@@ -36,3 +36,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -408,8 +409,8 @@
         "+++ deployed\n",
         "@@ -19,3 +19,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -423,8 +424,8 @@
         "+++ deployed\n",
         "@@ -63,3 +63,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -438,8 +439,8 @@
         "+++ deployed\n",
         "@@ -44,3 +44,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -453,8 +454,8 @@
         "+++ deployed\n",
         "@@ -17,3 +17,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -468,8 +469,8 @@
         "+++ deployed\n",
         "@@ -19,3 +19,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -483,8 +484,8 @@
         "+++ deployed\n",
         "@@ -18,3 +18,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -498,8 +499,8 @@
         "+++ deployed\n",
         "@@ -19,3 +19,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -513,8 +514,8 @@
         "+++ deployed\n",
         "@@ -17,3 +17,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -528,8 +529,8 @@
         "+++ deployed\n",
         "@@ -18,3 +18,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -543,8 +544,8 @@
         "+++ deployed\n",
         "@@ -19,3 +19,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -558,8 +559,8 @@
         "+++ deployed\n",
         "@@ -17,3 +17,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -573,8 +574,8 @@
         "+++ deployed\n",
         "@@ -29,3 +29,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -588,8 +589,8 @@
         "+++ deployed\n",
         "@@ -30,3 +30,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -601,11 +602,20 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -205,3 +205,3 @@\n",
-        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "     </div>"
+        "@@ -17,4 +17,4 @@\n",
+        "       padding:25px 0 57px; }",
+        "-    .contact-kicker { display:inline-block;margin:0 0 18px;background:var(--section-blue-soft);",
+        "-      border-bottom:3px solid var(--section-blue-line);color:var(--moon-ink);",
+        "+    .contact-kicker { display:inline-block;margin:0 0 18px;background:var(--section-green-soft);",
+        "+      border-bottom:3px solid var(--section-green-line);color:var(--moon-ink);",
+        "       padding:4px 6px;font-size:14px;line-height:1.3; }",
+        "@@ -26,3 +26,3 @@\n",
+        "       margin:19px 0 0;color:var(--moon-muted); }",
+        "-    .contact-email-card { border:1px solid var(--moon-rule-dark);border-top:4px solid var(--section-blue-line);",
+        "+    .contact-email-card { border:1px solid var(--moon-rule-dark);border-top:4px solid var(--section-green-line);",
+        "       padding:27px 24px 26px;min-width:0;background:var(--moon-paper); }",
+        "@@ -42,3 +42,3 @@\n",
+        "     .contact-background h2 { display:inline-block;padding:2px 5px 1px;"
       ]
     },
     {
@@ -618,8 +628,8 @@
         "+++ deployed\n",
         "@@ -112,3 +112,3 @@\n",
         "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
-        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
-        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-green);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-blue);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
         "     </div>"
       ]
     },
@@ -775,6 +785,7 @@
     },
     {
       "unresolvedAudits": [
+        "links",
         "reflow",
         "engines",
         "typography",
@@ -783,7 +794,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47767108035",
-  "run_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+  "workflow_run_id": "47769142800",
+  "run_sha": "152060a10aa61828a9922f703fd652670ec7498e",
   "exit_code": "1"
 }
