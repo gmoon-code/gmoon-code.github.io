@@ -18,25 +18,25 @@
 }
 body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman",Times,serif}
 
-/* updates-launch-marker: temporary handwritten announcement, scoped to one nav link. */
+/* updates-launch-marker: temporary typographic label above the Updates link. */
 .site-nav a[href="updates.html"]{position:relative}
 .site-nav a[href="updates.html"]::before{
-  content:"";
+  content:"NEW";
   position:absolute;
-  width:36px;
-  height:13px;
-  top:-1px;
-  left:-9px;
-  background:#d92727;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2015%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%201.5%206.5%2012%20M1.5%204%2011%209%20M1.5%2010%2010.5%202.5%22%2F%3E%3Cpath%20d%3D%22M13.5%2011%2013%205.4%20M13.4%207.7%20Q18%201.5%2019.3%207.2%20L20%2010.9%20M22%208%20Q29%205.7%2025.5%204.5%20Q21.7%204%2022.2%208.5%20Q23%2012%2027.2%209.7%20M29.2%205.1%2031.5%2010.6%2034%205.5%2036%2010.4%2039.5%204.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2042%2015%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5.5%201.5%206.5%2012%20M1.5%204%2011%209%20M1.5%2010%2010.5%202.5%22%2F%3E%3Cpath%20d%3D%22M13.5%2011%2013%205.4%20M13.4%207.7%20Q18%201.5%2019.3%207.2%20L20%2010.9%20M22%208%20Q29%205.7%2025.5%204.5%20Q21.7%204%2022.2%208.5%20Q23%2012%2027.2%209.7%20M29.2%205.1%2031.5%2010.6%2034%205.5%2036%2010.4%2039.5%204.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;
-  transform:rotate(-7deg);
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  color:#b4232b;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:8px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.65px;
+  white-space:nowrap;
   pointer-events:none;
 }
-html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{background:#ff7878}
-@media(max-width:760px){
-  .site-nav a[href="updates.html"]::before{left:0;top:0;width:32px;height:11px}
-}
+html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{color:#ff9696}
+html[data-moon-theme="dark"] .site-nav a[href="updates.html"]:is(:hover,[aria-current="page"])::before{color:#8b1720}
 @media(forced-colors:active){
-  .site-nav a[href="updates.html"]::before{forced-color-adjust:none;background:CanvasText}
+  .site-nav a[href="updates.html"]::before{color:LinkText}
 }
