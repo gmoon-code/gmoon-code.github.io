@@ -1,12 +1,12 @@
 {
-  "sourceHead": "152060a10aa61828a9922f703fd652670ec7498e",
+  "sourceHead": "a3a828e93258554a57cf7d1c01f9a6276c679097",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 7,
   "httpErrors": 17,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-152060a10aa6",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-a3a828e93258",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,87 +14,40 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47767108019",
-      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+      "run": "47769142787",
+      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
       "exit": "1",
-      "sourceModifiedSinceAudit": [
-        "contact.html",
-        "cv.html",
-        "index.html",
-        "interests.html",
-        "projects.html",
-        "pungmul.html",
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "research.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching-osmosis-practice.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 17
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47505208853",
-      "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
+      "run": "47769143015",
+      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "contact.html",
-        "cv.html",
-        "index.html",
-        "interests.html",
-        "projects.html",
-        "pungmul.html",
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "research.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching-osmosis-practice.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 41
+        "issues": 42
       },
       "counts": {
-        "reachable": 79,
-        "unverified": 41
+        "reachable": 78,
+        "unverified": 42
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47767108110",
-      "head_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
+      "run": "47769142989",
+      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-scoping.html",
-        "research.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "unverified": 39
+        "unverified": 0
       },
       "counts": {
         "inline-or-narrative": 2,
-        "consistent": 30,
-        "unverified": 39
+        "consistent": 69
       },
       "uniqueDoi": 63
     },
@@ -220,64 +173,6 @@
     }
   },
   "sourceDriftSinceAudits": [
-    {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "contact.html",
-        "cv.html",
-        "index.html",
-        "interests.html",
-        "projects.html",
-        "pungmul.html",
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "research.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching-osmosis-practice.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "contact.html",
-        "cv.html",
-        "index.html",
-        "interests.html",
-        "projects.html",
-        "pungmul.html",
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "research.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching-osmosis-practice.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ]
-    },
-    {
-      "category": "metadata",
-      "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-scoping.html",
-        "research.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-chemistry.html",
-        "teaching-ap-evolution.html",
-        "teaching.html",
-        "writing-biological-classification.html"
-      ]
-    },
     {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
@@ -636,64 +531,6 @@
     {
       "sourceDrift": [
         {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "contact.html",
-            "cv.html",
-            "index.html",
-            "interests.html",
-            "projects.html",
-            "pungmul.html",
-            "research-action.html",
-            "research-methods-studio.html",
-            "research-scoping.html",
-            "research.html",
-            "story-method.html",
-            "teaching-ap-biology.html",
-            "teaching-ap-chemistry.html",
-            "teaching-ap-evolution.html",
-            "teaching-osmosis-practice.html",
-            "teaching.html",
-            "writing-biological-classification.html"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "contact.html",
-            "cv.html",
-            "index.html",
-            "interests.html",
-            "projects.html",
-            "pungmul.html",
-            "research-action.html",
-            "research-methods-studio.html",
-            "research-scoping.html",
-            "research.html",
-            "story-method.html",
-            "teaching-ap-biology.html",
-            "teaching-ap-chemistry.html",
-            "teaching-ap-evolution.html",
-            "teaching-osmosis-practice.html",
-            "teaching.html",
-            "writing-biological-classification.html"
-          ]
-        },
-        {
-          "category": "metadata",
-          "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research-action.html",
-            "research-scoping.html",
-            "research.html",
-            "teaching-ap-biology.html",
-            "teaching-ap-chemistry.html",
-            "teaching-ap-evolution.html",
-            "teaching.html",
-            "writing-biological-classification.html"
-          ]
-        },
-        {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
             "contact.html",
@@ -794,7 +631,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47769142800",
-  "run_sha": "152060a10aa61828a9922f703fd652670ec7498e",
+  "workflow_run_id": "47769209128",
+  "run_sha": "a3a828e93258554a57cf7d1c01f9a6276c679097",
   "exit_code": "1"
 }
