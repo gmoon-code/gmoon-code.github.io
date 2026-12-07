@@ -1,12 +1,12 @@
 {
-  "sourceHead": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
+  "sourceHead": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 24,
+  "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bb64bdf335cb",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-f5560b6f48d7",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -58,36 +58,30 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47773779236",
-      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
+      "run": "47774033520",
+      "head_sha": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": 1
       }
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47773779192",
-      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
+      "run": "47774033787",
+      "head_sha": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47773779337",
-      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
+      "run": "47774033507",
+      "head_sha": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -128,24 +122,6 @@
       ]
     },
     {
-      "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
       "category": "interactions",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -154,30 +130,6 @@
   ],
   "pass": false,
   "errors": [
-    {
-      "path": "site-theme.css",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -57,4 +57,4 @@\n",
-        " /* Page-coloured text-link interaction states. */",
-        "-/* Default to the current page's colour, independent of link destination.",
-        "-   Home colour blocks override these tokens locally below. */",
-        "+/* Resolve on the body so nested home section accents and link destinations",
-        "+   cannot replace the current page's colour. Keep existing resting link styles. */",
-        " body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){",
-        "@@ -89,26 +89 @@\n",
-        " }",
-        "-",
-        "-/* Home section link interaction states: each existing colour block owns",
-        "-   its hover and focus palette; the header and footer retain the Home theme. */",
-        "-#main.home-page .home-color-block{",
-        "-  --moon-link-hover:var(--page-soft);"
-      ]
-    },
     {
       "sourceDrift": [
         {
@@ -189,24 +141,6 @@
         },
         {
           "category": "external",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "typography",
           "sourceModifiedSinceAudit": [
             "site-theme.css"
           ]
@@ -230,7 +164,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47774033798",
-  "run_sha": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
+  "workflow_run_id": "47949241701",
+  "run_sha": "f5560b6f48d787f56758f1b552f21bf8aeca1bb0",
   "exit_code": "1"
 }
