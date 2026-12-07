@@ -1,12 +1,12 @@
 {
-  "sourceHead": "1b7e041ede84c87c3c86f22f5c0a7f37f6a4caa7",
+  "sourceHead": "173281dc70fb80b279bb4aae8b145b48a6b07591",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 7,
+  "httpErrors": 17,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-1b7e041ede84",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-173281dc70fb",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,25 @@
       "run": "47505208772",
       "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "problems": 0
       }
@@ -27,7 +45,25 @@
       "run": "47505208853",
       "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -41,7 +77,17 @@
       "run": "47004323975",
       "head_sha": "011799584e4b89e9c7070e493bc893091748dd09",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "cv.html",
+        "research-action.html",
+        "research-scoping.html",
+        "research.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -57,7 +103,23 @@
       "head_sha": "08a422bb56210139b4ca35e627c9fce42b5eadc4",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "projects.html"
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
       ],
       "failureCounts": {
         "failures": 1
@@ -68,7 +130,25 @@
       "run": "47505208979",
       "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -78,7 +158,25 @@
       "run": "47505208977",
       "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -89,7 +187,25 @@
       "run": "47505208791",
       "head_sha": "adee9af718f9b98dd748710a7bd02cf2ea785a29",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -104,14 +220,229 @@
   },
   "sourceDriftSinceAudits": [
     {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "cv.html",
+        "research-action.html",
+        "research-scoping.html",
+        "research.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
-        "projects.html"
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
       ]
     }
   ],
   "pass": false,
   "errors": [
+    {
+      "path": "index.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -66,3 +66,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "research.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -36,3 +36,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "research-action.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -19,3 +19,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "research-scoping.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -63,3 +63,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "writing-biological-classification.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -44,3 +44,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
     {
       "path": "projects.html",
       "errors": [
@@ -120,21 +451,324 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -53,4 +53,4 @@\n",
-        "       <figure class=\"project-interface-figure\">",
-        "-        <a href=\"assets/research-methods-studio-interface.webp?v=20261205-refresh2\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
-        "-          <img src=\"assets/research-methods-studio-interface.webp?v=20261205-refresh2\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
-        "+        <a href=\"assets/research-methods-studio-interface.webp?v=20261205\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View the full-size Research Methods Studio starting screen screenshot in a new tab\">",
-        "+          <img src=\"assets/research-methods-studio-interface.webp?v=20261205\" width=\"1280\" height=\"800\" loading=\"lazy\" decoding=\"async\" alt=\"Research Methods Studio opening page with an overview of the research process, guidance about connected research decisions, and a form to create a research notebook.\">",
-        "         </a>"
+        "@@ -17,3 +17,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "story-method.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -19,3 +19,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "research-methods-studio.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -18,3 +18,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "teaching.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -19,3 +19,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "teaching-ap-biology.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -17,3 +17,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "teaching-ap-chemistry.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -18,3 +18,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "teaching-ap-evolution.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -19,3 +19,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "teaching-osmosis-practice.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -17,3 +17,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "interests.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -29,3 +29,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "pungmul.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -30,3 +30,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "contact.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -205,3 +205,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" aria-current=\"page\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
+      ]
+    },
+    {
+      "path": "cv.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -112,3 +112,3 @@\n",
+        "       <a class=\"brand\" href=\"index.html\">Ye Eun Moon</a>",
+        "-      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"updates.html\" style=\"--nav-highlight: var(--section-blue);\">Updates</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "+      <nav class=\"site-nav\" aria-label=\"Primary navigation\"><a href=\"index.html\" style=\"--nav-highlight: var(--section-yellow);\">Home</a><a href=\"research.html\" style=\"--nav-highlight: var(--section-green);\">Research</a><a href=\"projects.html\" style=\"--nav-highlight: var(--section-blue);\">Projects</a><a href=\"teaching.html\" style=\"--nav-highlight: var(--section-magenta);\">Teaching</a><a href=\"interests.html\" style=\"--nav-highlight: var(--section-yellow);\">Interests</a><a href=\"contact.html\" style=\"--nav-highlight: var(--section-green);\">Contact</a><a href=\"cv.html\" class=\"cv-link\" aria-current=\"page\" style=\"--nav-highlight: var(--section-blue);\">CV</a></nav>",
+        "     </div>"
       ]
     },
     {
       "sourceDrift": [
         {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "cv.html",
+            "research-action.html",
+            "research-scoping.html",
+            "research.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
-            "projects.html"
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "contact.html",
+            "cv.html",
+            "index.html",
+            "interests.html",
+            "projects.html",
+            "pungmul.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html",
+            "research.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-chemistry.html",
+            "teaching-ap-evolution.html",
+            "teaching-osmosis-practice.html",
+            "teaching.html",
+            "writing-biological-classification.html"
           ]
         }
       ]
@@ -149,7 +783,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47505248662",
-  "run_sha": "1b7e041ede84c87c3c86f22f5c0a7f37f6a4caa7",
+  "workflow_run_id": "47767108035",
+  "run_sha": "173281dc70fb80b279bb4aae8b145b48a6b07591",
   "exit_code": "1"
 }
