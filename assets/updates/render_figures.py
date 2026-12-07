@@ -36,8 +36,8 @@ for flag,marker,label in [(False,'o','Below 500'),(True,'^','500 or above')]:
 ax.axvline(500,color='.4',lw=.8,ls='--',zorder=1)
 for name,offset,ha in [('Korea',(5,9),'left'),('Japan',(5,-12),'left'),('B-S-J-Z (China)',(-5,10),'right'),('Viet Nam',(7,6),'left'),('Indonesia',(-7,7),'right')]:
     r=next(r for r in rows if r[0]==name); ax.annotate(name,(r[1],r[2]),xytext=offset,textcoords='offset points',fontsize=10,ha=ha)
-ax.set(xlabel='Mean environmental science score',ylabel='Reported environmental participation (%)',xlim=(320,615),ylim=(50,100)); ax.set_xticks([350,400,450,500,550,600]); grid(ax); ax.legend(loc='lower left',ncol=1)
-save(fig,base/'pisa-notebook/scatter','Environmental science performance and participation','84 education systems. Open circles below 500; filled triangles at or above 500. Pearson r = -0.503 overall. System-level estimates.')
+ax.set(xlabel='Mean environmental science score',ylabel='Students reporting ≥1 activity (%)',xlim=(320,615),ylim=(50,100)); ax.set_xticks([350,400,450,500,550,600]); grid(ax); ax.legend(loc='lower left',ncol=1)
+save(fig,base/'pisa-notebook/scatter','Environmental science performance and participation','84 education systems. The vertical axis is the percentage of students reporting at least one of five environment-related activities. Open circles below 500; filled triangles at or above 500. Pearson r = -0.503 overall. System-level estimates.')
 thresholds=[None,400,450,475,490,500,510,520]; results=[]
 for t in thresholds:
     subset=[r for r in rows if t is None or r[1]>=t]; results.append((t,len(subset),corr(subset)))
@@ -45,7 +45,7 @@ fig,ax=plt.subplots(figsize=(6.5,3.8),layout='constrained'); xs=range(len(result
 ax.plot(xs,[r for _,_,r in results],color='black',lw=.9,marker='o',markersize=4)
 for x,(_,n,r) in enumerate(results): ax.annotate(f'n = {n}',(x,r),xytext=(0,8),textcoords='offset points',ha='center',fontsize=10)
 ax.axhline(0,color='.4',lw=.8,ls='--'); ax.set(xticks=list(xs),xticklabels=['All' if t is None else str(t) for t,_,_ in results],xlabel='Minimum score for inclusion',ylabel='Pearson correlation (r)',ylim=(-1,1.05),xlim=(-.4,7.4)); ax.set_yticks([-1,-.5,0,.5,1]); grid(ax)
-save(fig,base/'pisa-notebook/sensitivity','Sensitivity to case selection','Eight overlapping subsets, displayed as ordered categories; sample sizes annotated. Correlations range from -0.503 for all 84 systems to +0.758 for 13 systems scoring at least 500.')
+save(fig,base/'pisa-notebook/sensitivity','Sensitivity to case selection','Eight overlapping subsets, displayed as ordered categories; sample sizes annotated. The overall correlation is -0.503 (84 systems); at 500 it is +0.758 (13 systems); the largest displayed correlation is +0.787 at 510 (11 systems).')
 with (base/'pisa-notebook/threshold-results.csv').open('w') as f:
     w=csv.writer(f); w.writerow(['minimum_score','n','pearson_r']); w.writerows(('All' if t is None else t,n,r) for t,n,r in results)
 print('Overall:',len(rows),corr(rows),'no cautions:',corr([r for r in rows if not r[3]])); print(results)
