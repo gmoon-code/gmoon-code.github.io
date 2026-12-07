@@ -1,0 +1,116 @@
+name: Updates editor contract (synthetic fixtures only)
+on:
+  push:
+    branches: ['test/updates-editor-contract']
+    paths:
+      - '.github/workflows/updates-editor-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare synthetic routes in the runner only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('editor-v2.html')
+          s=p.read_text()
+          anchor='<select id="page">'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'<option value="updates-test-a.html">Synthetic A</option><option value="updates-test-b.html">Synthetic B</option>')
+          p.write_text(s)
+          base=Path('assets/updates-contract-test')
+          base.mkdir(parents=True,exist_ok=True)
+          for n in ('one','two'):
+              (base/(n+'.svg')).write_text('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="180"><rect width="360" height="180" fill="white" stroke="black"/><path d="M20 150L340 30" stroke="black"/></svg>')
+          for n,other,date in [('a','b','August 23, 2026'),('b','a','August 25, 2026')]:
+              html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Synthetic '+n+'</title><link rel="stylesheet" href="styles-20261013.css"><style>main{max-width:820px;margin:30px auto;padding:20px} .entry-date,.entry-category{margin:8px 0}figure{margin:20px 0}figure img{display:block;width:360px;max-width:100%;height:auto}</style></head><body><main id="main"><article><header><p class="entry-category">Synthetic category</p><h1>Synthetic article '+n+'</h1><p class="entry-date"><time>'+date+'</time></p></header><div class="prose"><p>Synthetic paragraph used solely for independent selection.</p><figure><img alt="Synthetic diagram one" src="assets/updates-contract-test/one.svg"><figcaption>Figure one.</figcaption></figure><figure><img alt="Synthetic diagram two" src="assets/updates-contract-test/two.svg"><figcaption>Figure two.</figcaption></figure><p><a href="updates-test-'+other+'.html">Open other fixture</a></p></div></article></main></body></html>'
+              Path('updates-test-'+n+'.html').write_text(html)
+          PY
+          cat > tests/updates-contract-only.spec.cjs <<'JS'
+          const {test,expect}=require('@playwright/test');
+          const {readFileSync}=require('node:fs');
+          const {createHash}=require('node:crypto');
+          const base='http://127.0.0.1:8765';
+          const routes=['updates-test-a.html','updates-test-b.html'];
+          const source=new Map(routes.map(n=>[n,readFileSync(n)]));
+          const sha=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
+          test.setTimeout(90000);
+          async function open(page,writes){
+            await page.route(/^https:\/\/api\.github\.com\/repos\/gmoon-code\/gmoon-code\.github\.io\//,async r=>{
+              const req=r.request();
+              if(req.method()!=='GET'){writes.push(req.method());return r.abort()}
+              const u=new URL(req.url());const n=decodeURIComponent(u.pathname.split('/contents/')[1]||'');const b=source.get(n);
+              if(!b)return r.fulfill({status:404,headers:{'access-control-allow-origin':'*'},body:'{}'});
+              await r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({type:'file',name:n,sha:sha(b),encoding:'base64',content:b.toString('base64')})});
+            });
+            await page.goto(base+'/editor-v2.html?page='+routes[0],{waitUntil:'domcontentloaded'});
+            await expect(page.locator('#liveAssetStatus')).toContainText('GitHub main source verified',{timeout:35000});
+            return page.frameLocator('#livePageFrame');
+          }
+          test('real editor: independent date, undo redo, saved draft, verified preview and navigation',async({page})=>{
+            const writes=[],live=await open(page,writes);
+            const date=live.locator('p.entry-date');
+            const prose=await live.locator('.prose').textContent();
+            await expect(date).toHaveText('August 23, 2026');
+            await date.click();await expect(page.locator('#editLiveText')).toBeEnabled();
+            await page.locator('#editLiveText').click();await expect(date).toHaveAttribute('contenteditable','true');
+            await date.fill('August 24, 2026');await page.locator('#saveLiveText').click();
+            await expect(date).toHaveText('August 24, 2026');
+            await expect(live.locator('h1')).toHaveText('Synthetic article a');
+            await expect(live.locator('p.entry-category')).toHaveText('Synthetic category');
+            await expect(live.locator('.prose')).toHaveText(prose);
+            await page.locator('#undo').click();await expect(date).toHaveText('August 23, 2026');
+            await page.locator('#redo').click();await expect(date).toHaveText('August 24, 2026');
+            await page.locator('#save').click();
+            await page.locator('#preview').click();
+            await expect(page.frameLocator('#previewFrame').locator('p.entry-date')).toHaveText('August 24, 2026');
+            await page.locator('#closePreview').click();
+            await live.locator('.prose a').click();
+            await expect(page.locator('#page')).toHaveValue(routes[1]);
+            await expect(date).toHaveText('August 25, 2026');
+            await page.locator('#page').selectOption(routes[0]);
+            await expect(date).toHaveText('August 24, 2026');
+            await page.reload({waitUntil:'domcontentloaded'});
+            await expect(date).toHaveText('August 24, 2026');
+            expect(writes).toEqual([]);
+          });
+          test('real editor: resize one figure while another remains intact',async({page})=>{
+            const writes=[],live=await open(page,writes);
+            const a=live.locator('main img').first(),b=live.locator('main img').nth(1);
+            await a.scrollIntoViewIfNeeded();await expect.poll(()=>a.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);
+            const snap=el=>({src:el.getAttribute('src'),width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height});
+            const prior=await b.evaluate(snap);
+            await a.click();
+            const old=Number(await page.locator('#liveOriginalWidth').inputValue());expect(old).toBeGreaterThan(100);
+            const wanted=Math.round(old-40);
+            await page.locator('#liveOriginalWidth').fill(String(wanted));await page.locator('#liveOriginalWidth').dispatchEvent('change');
+            await expect.poll(async()=>Number(await page.locator('#liveOriginalWidth').inputValue())).toBe(wanted);
+            const after=await b.evaluate(snap);expect(after.src).toBe(prior.src);
+            expect(Math.abs(after.width-prior.width)).toBeLessThan(2);expect(Math.abs(after.height-prior.height)).toBeLessThan(2);
+            await page.locator('#undo').click();expect(writes).toEqual([]);
+          });
+          JS
+      - run: npm install --no-save --no-package-lock @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - name: Start local test server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/updates-contract-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -sSf http://127.0.0.1:8765/editor-v2.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: npx playwright test tests/updates-contract-only.spec.cjs --browser chromium --workers=1 --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: synthetic-updates-contract-failure
+          path: test-results/
+          if-no-files-found: ignore
