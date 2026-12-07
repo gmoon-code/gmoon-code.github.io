@@ -1,0 +1,78 @@
+name: Updates shared navigation regression (existing public pages only)
+on:
+  push:
+    branches: ['test/updates-editor-contract']
+    paths: ['.github/workflows/updates-navigation-contract.yml']
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Insert proposed link into runner copies only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          names=['index','research','projects','teaching','interests','contact','cv','pungmul','research-methods-studio','story-method','research-action','research-scoping','writing-biological-classification','teaching-ap-biology','teaching-ap-chemistry','teaching-ap-evolution','teaching-osmosis-practice']
+          for name in names:
+              p=Path(name+'.html')
+              s=p.read_text()
+              pattern=r'(<nav\b[^>]*class="site-nav"[^>]*>.*?)(<a href="contact\.html")'
+              out,n=re.subn(pattern,r'\1<a href="updates.html" style="--nav-highlight: var(--section-blue);">Updates</a>\2',s,count=1,flags=re.S)
+              assert n==1,name
+              assert out.replace('<a href="updates.html" style="--nav-highlight: var(--section-blue);">Updates</a>','',1)==s
+              p.write_text(out)
+          Path('updates.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic navigation target</title></head><body><main><h1>Synthetic Updates target</h1></main></body></html>')
+          PY
+          cat > tests/updates-navigation-contract.spec.cjs <<'JS'
+          const {test,expect}=require('@playwright/test');
+          const names=['index','research','projects','teaching','interests','contact','cv','pungmul','research-methods-studio','story-method','research-action','research-scoping','writing-biological-classification','teaching-ap-biology','teaching-ap-chemistry','teaching-ap-evolution','teaching-osmosis-practice'];
+          const base='http://127.0.0.1:8765';
+          test.setTimeout(90000);
+          for(const width of [375,768,1280]){
+            test('All existing headers retain eight accessible links at '+width+'px in both appearances',async({page})=>{
+              await page.setViewportSize({width,height:900});
+              await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              for(const mode of ['light','dark']){
+                for(const name of names){
+                  await page.goto(base+'/'+name+'.html',{waitUntil:'domcontentloaded'});
+                  await page.evaluate(m=>localStorage.setItem('moon-notes-appearance',m),mode);
+                  await page.reload({waitUntil:'domcontentloaded'});
+                  await expect(page.locator('html')).toHaveAttribute('data-moon-theme',mode);
+                  const nav=page.locator('.topbar .site-nav');
+                  await expect(nav.locator('a')).toHaveCount(8);
+                  const link=nav.getByRole('link',{name:'Updates',exact:true});
+                  await expect(link).toBeVisible();
+                  const results=await nav.locator('a').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {label:n.textContent,left:r.left,right:r.right,width:r.width,height:r.height}}));
+                  for(const r of results)expect(r.left>=-1&&r.right<=width+1&&r.width>0&&r.height>0,name+' '+mode+' '+r.label+' '+JSON.stringify(r)).toBeTruthy();
+                  await link.focus();await expect(link).toBeFocused();
+                }
+              }
+              await page.locator('.site-nav').getByRole('link',{name:'Updates',exact:true}).click();
+              await expect(page).toHaveURL(base+'/updates.html');
+              await expect(page.locator('h1')).toHaveText('Synthetic Updates target');
+            });
+          }
+          JS
+      - run: npm install --no-save --no-package-lock @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - name: Run real-page header checks
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/updates-navigation-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -sSf http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          npx playwright test tests/updates-navigation-contract.spec.cjs --browser chromium --workers=2 --reporter=list
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: updates-navigation-contract-failure
+          path: test-results/
+          if-no-files-found: ignore
