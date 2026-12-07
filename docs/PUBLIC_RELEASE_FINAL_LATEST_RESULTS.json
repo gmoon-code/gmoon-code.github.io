@@ -1,12 +1,12 @@
 {
-  "sourceHead": "4974bb5e094827da29e742ab611ca4c8210c0b4b",
+  "sourceHead": "26bb0a10005903141cd97b4b1915fc14c1a9e203",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 22,
+  "httpErrors": 2,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-4974bb5e0948",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-26bb0a100059",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -18,6 +18,7 @@
       "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
       "exit": "1",
       "sourceModifiedSinceAudit": [
+        "cv.html",
         "site-theme.css"
       ],
       "failureCounts": {
@@ -26,24 +27,22 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47769143015",
-      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
+      "run": "47772151331",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 42
+        "issues": 41
       },
       "counts": {
-        "reachable": 78,
-        "unverified": 42
+        "reachable": 79,
+        "unverified": 41
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47769142989",
-      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
+      "run": "47772151422",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "0",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -57,36 +56,30 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47770137011",
-      "head_sha": "5204df900fd7551e0a6978aff6a0d519fd1dfc6d",
+      "run": "47772151312",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": 1
       }
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47770136722",
-      "head_sha": "5204df900fd7551e0a6978aff6a0d519fd1dfc6d",
+      "run": "47772151370",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47770137036",
-      "head_sha": "5204df900fd7551e0a6978aff6a0d519fd1dfc6d",
+      "run": "47772151825",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -94,12 +87,10 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47769142975",
-      "head_sha": "152060a10aa61828a9922f703fd652670ec7498e",
+      "run": "47772151335",
+      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -116,42 +107,37 @@
     {
       "category": "links",
       "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "interactions",
-      "sourceModifiedSinceAudit": [
+        "cv.html",
         "site-theme.css"
       ]
     }
   ],
   "pass": false,
   "errors": [
+    {
+      "path": "cv.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -30,3 +30,3 @@\n",
+        "     .resume-section h2{display:inline-block;font-size:25px;line-height:1.2;",
+        "-      margin:0 0 21px;padding:2px 5px 1px;background:var(--section-magenta)}",
+        "+      margin:0 0 21px;padding:2px 5px 1px;background:var(--section-blue)}",
+        "     .resume-entry+.resume-entry{margin-top:23px}",
+        "@@ -55,3 +55,3 @@\n",
+        "     html[data-moon-theme=\"dark\"] .resume-section h2{background:transparent;color:var(--moon-ink);",
+        "-      border-bottom:4px solid var(--section-magenta);padding-bottom:6px}",
+        "+      border-bottom:4px solid var(--section-blue);padding-bottom:6px}",
+        "     @media(max-width:700px){",
+        "@@ -107,3 +107,3 @@\n",
+        " <style id=\"moon-v2-live-layout\">@media (min-width:1025px){:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > section:nth-of-type(2) > p:nth-of-type(1){translate:0px 0px!important;scale:1 1!important;transform-origin:top left!important;width:783px!important;height:66px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > section:nth-of-type(8) > ul:nth-of-type(1) > li:nth-of-type(1){translate:0px 0px!important;scale:1 1!important;transform-origin:top left!important;width:908px!important;height:41px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > section:nth-of-type(6) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(4){translate:0px 0px!important;scale:1 1!important;transform-origin:top left!important;width:870px!important;height:29px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > section:nth-of-type(5) > div:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(1){translate:0px 0px!important;scale:1 1!important;transform-origin:top left!important;width:809px!important;height:54px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}</style></head>",
+        "-<body class=\"theme-magenta\">",
+        "+<body class=\"theme-blue\">"
+      ]
+    },
     {
       "path": "site-theme.css",
       "errors": [
@@ -181,36 +167,7 @@
         {
           "category": "links",
           "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "typography",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "interactions",
-          "sourceModifiedSinceAudit": [
+            "cv.html",
             "site-theme.css"
           ]
         }
@@ -227,7 +184,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47772133079",
-  "run_sha": "4974bb5e094827da29e742ab611ca4c8210c0b4b",
+  "workflow_run_id": "47772249102",
+  "run_sha": "26bb0a10005903141cd97b4b1915fc14c1a9e203",
   "exit_code": "1"
 }
