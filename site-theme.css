@@ -23,7 +23,7 @@ body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman
 .site-nav a[href="updates.html"]::before{
   content:"NEW";
   position:absolute;
-  top:0;
+  bottom:calc(100% + 2px);
   left:50%;
   transform:translateX(-50%);
   color:#b4232b;
@@ -36,9 +36,9 @@ body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman
   pointer-events:none;
 }
 html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{color:#ff9696}
-.site-nav a[href="updates.html"]:is(:hover,[aria-current="page"]){
-  background:linear-gradient(var(--nav-highlight,var(--section-green)),var(--nav-highlight,var(--section-green))) center / 100% 1.45em no-repeat;
-}
+/* Allow the floating label to fit between rows when navigation wraps.
+   Single-row desktop spacing and standard full-height highlights are unchanged. */
+.topbar .site-nav{row-gap:14px}
 @media(forced-colors:active){
   .site-nav a[href="updates.html"]::before{color:LinkText}
 }
