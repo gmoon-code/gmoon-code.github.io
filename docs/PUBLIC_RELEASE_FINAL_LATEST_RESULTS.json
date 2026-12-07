@@ -1,12 +1,12 @@
 {
-  "sourceHead": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
+  "sourceHead": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-42a4192247e3",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bb64bdf335cb",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -58,8 +58,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47773058626",
-      "head_sha": "671c6d1a8636dfabeccf0c3681c3e9131235b6e8",
+      "run": "47773779236",
+      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -70,8 +70,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47773058577",
-      "head_sha": "671c6d1a8636dfabeccf0c3681c3e9131235b6e8",
+      "run": "47773779192",
+      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -82,8 +82,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47773058712",
-      "head_sha": "671c6d1a8636dfabeccf0c3681c3e9131235b6e8",
+      "run": "47773779337",
+      "head_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -162,20 +162,20 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -25,3 +25,3 @@\n",
-        "   position:absolute;",
-        "-  bottom:calc(100% + 2px);",
-        "+  top:0;",
-        "   left:50%;",
-        "@@ -38,5 +38,5 @@\n",
-        " html[data-moon-theme=\"dark\"] .site-nav a[href=\"updates.html\"]::before{color:#ff9696}",
-        "-/* Allow the floating label to fit between rows when navigation wraps.",
-        "-   Single-row desktop spacing and standard full-height highlights are unchanged. */",
-        "-.topbar .site-nav{row-gap:14px}",
-        "+.site-nav a[href=\"updates.html\"]:is(:hover,[aria-current=\"page\"]){",
-        "+  background:linear-gradient(var(--nav-highlight,var(--section-green)),var(--nav-highlight,var(--section-green))) center / 100% 1.45em no-repeat;",
-        "+}",
-        " @media(forced-colors:active){"
+        "@@ -57,4 +57,4 @@\n",
+        " /* Page-coloured text-link interaction states. */",
+        "-/* Default to the current page's colour, independent of link destination.",
+        "-   Home colour blocks override these tokens locally below. */",
+        "+/* Resolve on the body so nested home section accents and link destinations",
+        "+   cannot replace the current page's colour. Keep existing resting link styles. */",
+        " body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){",
+        "@@ -89,26 +89 @@\n",
+        " }",
+        "-",
+        "-/* Home section link interaction states: each existing colour block owns",
+        "-   its hover and focus palette; the header and footer retain the Home theme. */",
+        "-#main.home-page .home-color-block{",
+        "-  --moon-link-hover:var(--page-soft);"
       ]
     },
     {
@@ -230,7 +230,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47773779262",
-  "run_sha": "42a4192247e3b9d38dbd7ede3118976a3658fc6e",
+  "workflow_run_id": "47774033798",
+  "run_sha": "bb64bdf335cb7d5351f61ad79e77c8ad75682343",
   "exit_code": "1"
 }
