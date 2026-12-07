@@ -98,7 +98,8 @@ jobs:
           write(p,s)
           # Verify no remaining active page or registry references to removed article.
           refs=subprocess.run(['git','grep','-n','-E','update-u18\\.html|Refining My Research Questions','--','*.html','*.js','*.mjs','*.cjs','*.py','sitemap.xml','scripts/updates/routes.json'],capture_output=True,text=True)
-          assert not refs.stdout.strip(),refs.stdout[:3000]
+          unexpected=[line for line in refs.stdout.splitlines() if not (line.startswith('tests/editor-updates.spec.cjs:') and "expect(all).not.toContain('update-u18.html')" in line)]
+          assert not unexpected,unexpected[:10]
           print('35 headers corrected; 17 articles remain; archive baseline updated.')
           PY
           python scripts/updates/sync_archive.py --check
