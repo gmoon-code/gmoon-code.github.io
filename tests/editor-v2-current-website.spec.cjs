@@ -34,7 +34,6 @@ const PAGES=[
   "update-u15.html",
   "update-u16.html",
   "update-u17.html",
-  "update-u18.html"
 ];
 const SOURCE=new Map(PAGES.map(name=>[name,readFileSync(join(ROOT,name))]));
 const blobSha=bytes=>createHash('sha1')
@@ -67,7 +66,7 @@ async function installVerifiedCurrentSource(page,writes){
     });
 }
 
-test('Editor V2 page selector matches exactly the 36 current editable source files',async({page})=>{
+test('Editor V2 page selector matches exactly the 35 current editable source files',async({page})=>{
   const writes=[];
   await installVerifiedCurrentSource(page,writes);
   await page.goto(BASE+'/editor-v2.html',{waitUntil:'domcontentloaded'});

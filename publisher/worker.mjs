@@ -40,7 +40,6 @@ const ALLOWED_PAGES=new Set([
   "update-u15.html",
   "update-u16.html",
   "update-u17.html",
-  "update-u18.html"
 ]);
 const MAX_CONTENT=900000; // Keep in step with Editor V2's GitHub page byte bound.
 const MAX_MEDIA_BYTES=1572864;

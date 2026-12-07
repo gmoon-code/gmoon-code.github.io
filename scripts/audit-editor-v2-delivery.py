@@ -44,7 +44,6 @@ PAGES = [
   "update-u15.html",
   "update-u16.html",
   "update-u17.html",
-  "update-u18.html"
 ]
 RESOURCES = PAGES + [
     "editor-v2.html", "editor-v2.js", "editor-v2.css",

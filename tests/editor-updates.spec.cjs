@@ -6,7 +6,7 @@ const {join}=require('node:path');
 const {createHash}=require('node:crypto');
 const ROOT=join(__dirname,'..');
 const BASE=process.env.UPDATES_TEST_BASE||'http://127.0.0.1:8765';
-const ROUTES=['updates.html',...Array.from({length:18},(_,i)=>`update-u${String(i+1).padStart(2,'0')}.html`)];
+const ROUTES=['updates.html',...Array.from({length:17},(_,i)=>`update-u${String(i+1).padStart(2,'0')}.html`)];
 const source=new Map(ROUTES.map(n=>[n,readFileSync(join(ROOT,n))]));
 const sha=b=>createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex');
 test.setTimeout(90000);
@@ -25,6 +25,8 @@ test('Updates routes registered without removing existing editor pages',async({p
  const writes=[];await open(page,'updates.html',writes);
  const all=await page.locator('#page option').evaluateAll(nodes=>nodes.map(n=>n.value));
  expect(new Set(all).size).toBe(all.length);
+ expect(all).toHaveLength(35);
+ expect(all).not.toContain('update-u18.html');
  for(const n of ROUTES){expect(all).toContain(n);expect(existsSync(join(ROOT,n))).toBe(true)}
  for(const n of ['index.html','research.html','projects.html','teaching.html','interests.html','cv.html','contact.html','pungmul.html','research-action.html','research-scoping.html','writing-biological-classification.html','research-methods-studio.html','story-method.html','teaching-ap-biology.html','teaching-ap-chemistry.html','teaching-ap-evolution.html','teaching-osmosis-practice.html'])expect(all).toContain(n);
  expect(writes).toEqual([]);
@@ -46,7 +48,7 @@ test('Independent date edit, verified preview, separate page draft and reload',a
 
 test('Actual public archive navigation, filter and standalone interactive figure',async({page})=>{
  await page.goto(BASE+'/updates.html',{waitUntil:'domcontentloaded'});
- await expect(page.locator('section.feed > article:visible')).toHaveCount(18);
+ await expect(page.locator('section.feed > article:visible')).toHaveCount(17);
  await page.locator('[data-filter="Teaching & Projects"]').click();
  await expect(page.locator('section.feed > article[data-category="Science & Research"]:visible')).toHaveCount(0);
  await expect(page.locator('section.feed > article[data-category="Teaching & Projects"]:visible')).toHaveCount(5);
@@ -102,6 +104,8 @@ for (const width of [375,768,1280]) {
     const nav=page.locator('.site-nav');
     await expect(nav.locator('a')).toHaveCount(8);
     await expect(nav.getByRole('link',{name:'Updates',exact:true})).toBeVisible();
+    await expect(nav.getByRole('link',{name:'Updates',exact:true})).toHaveCSS('background-color','rgb(102, 245, 102)');
+    expect(await nav.getByRole('link',{name:'Contact',exact:true}).evaluate(n=>n.style.getPropertyValue('--nav-highlight').trim())).toBe('var(--section-blue)');
     const metrics=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,images:[...document.querySelectorAll('main img')].map(i=>({src:i.getAttribute('src'),alt:i.alt}))}));
     expect(metrics.scroll,`${name} ${mode} ${width}: document overflow`).toBeLessThanOrEqual(metrics.width+2);
     for (const f of metrics.images)expect(f.alt.trim().length,`${name} image ${f.src}`).toBeGreaterThan(0);
