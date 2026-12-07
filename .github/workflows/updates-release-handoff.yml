@@ -1,0 +1,104 @@
+name: Test exact Updates release input
+on:
+  push:
+    branches: [updates-release-handoff]
+    paths: [updates-release-input.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: updates-release-handoff
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/updates-release-handoff'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact handoff bytes and unpack into runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '2ddd26aa35a694073bb3fe201d2729249bc764cd9a5c70be1b98f9aae90d5562  updates-release-input.zip' | sha256sum --check
+          python - <<'PY'
+          import os, pathlib, zipfile
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'updates-input'
+          dest.mkdir()
+          with zipfile.ZipFile('updates-release-input.zip') as z:
+              names=z.namelist()
+              assert len(names)==52 and len(set(names))==52
+              assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in names)
+              assert len([n for n in names if n.startswith('site/')])==42
+              assert z.testzip() is None
+              z.extractall(dest)
+          PY
+          python -m pip install beautifulsoup4==4.14.3
+      - name: Prepare a clean checkout of the current main source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/updates-checkout" origin/main
+          python "$RUNNER_TEMP/updates-input/audit_release.py"
+          PYTHONPATH="$RUNNER_TEMP/updates-input" python - <<'PY'
+          import os,json,pathlib
+          from prepare_checkout import plan,apply,clean_checkout
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          root=temp/'updates-checkout'
+          head=clean_checkout(root)
+          changes=plan(root,connect_navigation=True)
+          assert clean_checkout(root)==head
+          assert len(changes)==68, len(changes)
+          apply(root,changes)
+          (temp/'updates-changed-paths').write_bytes(b''.join(n.encode()+b'\0' for n in sorted(changes)))
+          (temp/'updates-base-sha').write_text(head)
+          print('Integrated',len(changes),'exact planned paths from',head)
+          PY
+      - name: Install the repository's existing test dependencies
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/updates-checkout"
+          npm install --no-save --no-package-lock @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Run actual collection and Editor V2 checks
+        shell: bash
+        run: bash "$RUNNER_TEMP/updates-input/run_private_tests.sh" "$RUNNER_TEMP/updates-checkout"
+      - name: Check release metadata without activating it
+        shell: bash
+        run: |
+          launch_date="$(TZ=Asia/Seoul date +%F)"
+          python "$RUNNER_TEMP/updates-input/activate_release.py" "$RUNNER_TEMP/updates-checkout" --launch-date "$launch_date"
+      - name: Commit only the tested integration changes to a separate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/updates-checkout"
+          git add --pathspec-from-file="$RUNNER_TEMP/updates-changed-paths" --pathspec-file-nul
+          git diff --cached --name-only -z > "$RUNNER_TEMP/staged-paths"
+          python - <<'PY'
+          import os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])
+          def paths(n): return set((p/n).read_bytes().split(b'\0'))-{b''}
+          assert paths('updates-changed-paths')==paths('staged-paths')
+          assert not any(x.startswith(b'.github/') for x in paths('staged-paths'))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Integrate tested Updates collection (pre-release)"
+          git push origin HEAD:refs/heads/updates-release-tested
+          printf '### Integration passed\n\nTested candidate: `%s`\n\nThe main branch is unchanged. Indexing and release-date activation are not performed.\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: updates-integration-failure
+          path: ${{ runner.temp }}/updates-checkout/test-results/
+          if-no-files-found: ignore
