@@ -55,8 +55,8 @@ html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{color:#ff9
 html[data-moon-theme="dark"] .site-nav a.cv-link:is(:hover,[aria-current="page"]){background:var(--section-magenta-soft)!important}
 
 /* Page-coloured text-link interaction states. */
-/* Resolve on the body so nested home section accents and link destinations
-   cannot replace the current page's colour. Keep existing resting link styles. */
+/* Default to the current page's colour, independent of link destination.
+   Home colour blocks override these tokens locally below. */
 body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){
   --moon-link-hover:var(--page-soft);
 }
@@ -86,4 +86,29 @@ body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta) .site-footer a:fo
 }
 @media(forced-colors:active){
   body:is(.theme-yellow,.theme-green,.theme-blue,.theme-magenta){--page-link-hover-ink:LinkText;--page-link-focus-ink:LinkText}
+}
+
+/* Home section link interaction states: each existing colour block owns
+   its hover and focus palette; the header and footer retain the Home theme. */
+#main.home-page .home-color-block{
+  --moon-link-hover:var(--page-soft);
+}
+#main.home-page .home-color-block.home-yellow{--page-link-hover-ink:#514500}
+#main.home-page .home-color-block.home-green{--page-link-hover-ink:#144c3b}
+#main.home-page .home-color-block.home-blue{--page-link-hover-ink:#14505a}
+#main.home-page .home-color-block.home-magenta{--page-link-hover-ink:#702457}
+html[data-moon-theme="dark"] #main.home-page .home-color-block{
+  --moon-link-hover:#303030;
+  --moon-link-hover:color-mix(in srgb,var(--page-highlight) 16%,var(--moon-paper));
+  --page-link-focus-ink:var(--page-highlight);
+}
+html[data-moon-theme="dark"] #main.home-page .home-color-block:is(.home-yellow,.home-green,.home-blue,.home-magenta){
+  --page-link-hover-ink:#fff;
+}
+@media(forced-colors:active){
+  #main.home-page .home-color-block:is(.home-yellow,.home-green,.home-blue,.home-magenta),
+  html[data-moon-theme="dark"] #main.home-page .home-color-block:is(.home-yellow,.home-green,.home-blue,.home-magenta){
+    --page-link-hover-ink:LinkText;
+    --page-link-focus-ink:LinkText;
+  }
 }
