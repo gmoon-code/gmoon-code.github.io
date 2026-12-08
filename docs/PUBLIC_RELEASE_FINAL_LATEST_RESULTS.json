@@ -1,12 +1,12 @@
 {
-  "sourceHead": "67ee3231ccf122658188d79efdfd55319e32263d",
+  "sourceHead": "040cc335983edba087eea2f99b85ed98b8e37d49",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 19,
+  "httpErrors": 5,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-67ee3231ccf1",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-040cc335983e",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,11 +14,14 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47953050141",
-      "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
+      "run": "47955331314",
+      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
       "exit": "1",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ],
       "failureCounts": {
         "problems": 17
@@ -26,26 +29,31 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47953050058",
-      "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
+      "run": "47955340709",
+      "head_sha": "cb70ad346b54637abfc209ac739359c45edcf4e1",
       "exit": "0",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ],
       "failureCounts": {
-        "issues": 41
+        "issues": 42
       },
       "counts": {
-        "reachable": 79,
-        "unverified": 41
+        "reachable": 78,
+        "unverified": 42
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47772151422",
-      "head_sha": "262715a4107e8c692e5bad0aa3ff3aea7f8cb287",
+      "run": "47955340649",
+      "head_sha": "cb70ad346b54637abfc209ac739359c45edcf4e1",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research-action.html",
+        "research-scoping.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -57,11 +65,11 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47953050097",
-      "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
+      "run": "47955358743",
+      "head_sha": "ef329f1e59d4055e191f8eb9da12add55edb40e2",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "research-methods-studio.html"
       ],
       "failureCounts": {
         "failures": 1
@@ -69,11 +77,14 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47953050313",
-      "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
+      "run": "47955331302",
+      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ],
       "failureCounts": {
         "failures": null
@@ -81,11 +92,14 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47953050205",
-      "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
+      "run": "47955331210",
+      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ],
       "failureCounts": {
         "failures": null,
@@ -94,11 +108,14 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47952986353",
-      "head_sha": "05e1f05ed8750c10b4dab0728ca8b17c7146b019",
+      "run": "47955331151",
+      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ],
       "failureCounts": {
         "failures": null,
@@ -116,42 +133,126 @@
     {
       "category": "links",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ]
     },
     {
       "category": "external",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "research-action.html",
+        "research-scoping.html"
       ]
     },
     {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "research-methods-studio.html"
       ]
     },
     {
       "category": "engines",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ]
     },
     {
       "category": "typography",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ]
     },
     {
       "category": "interactions",
       "sourceModifiedSinceAudit": [
-        "interests.html"
+        "cv.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html"
       ]
     }
   ],
   "pass": false,
   "errors": [
+    {
+      "path": "research-action.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -29,3 +29,3 @@\n",
+        "     <p>After an AP Biology assessment, my students corrected their explanations using feedback. I could see what they changed, but I could not tell which causal relationships they would be able to explain without that support. I introduced structured reflection and, later, an independent reconstruction of a photosynthesis mechanism. Comparing those records led me to different questions for individual students. It also made me more cautious about what I could claim from the changes in their answers.</p>",
+        "-    <p class=\"research-study-title\">Manuscript | <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em></p>",
+        "+    <p class=\"research-study-title\">Manuscript · <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em></p>",
+        "   </div>",
+        "@@ -130,3 +130,3 @@\n",
+        "       <p>S01's original answer concentrated on ATP. The later reconstruction also connected NADPH, carbon fixation, and sugar production, making the pathway more complete under that task's conditions.</p>",
+        "-      <p class=\"research-case-question\"><strong>Question for later assessment</strong> | Which newly expressed connections could the student explain in another setting?</p>",
+        "+      <p class=\"research-case-question\"><strong>Question for later assessment</strong> · Which newly expressed connections could the student explain in another setting?</p>",
+        "     </article>",
+        "@@ -136,3 +136,3 @@\n",
+        "       <p>S20's original answer included relationships involving the proton gradient, ATP, and reduced NADPH production, but the later reconstruction omitted them. The two answers made that omission visible while leaving uncertain whether those connections were unavailable to the student or simply unstated.</p>",
+        "-      <p class=\"research-case-question\"><strong>Question for later assessment</strong> | Can the student explain again the particular relationships expressed in the original answer?</p>",
+        "+      <p class=\"research-case-question\"><strong>Question for later assessment</strong> · Can the student explain again the particular relationships expressed in the original answer?</p>"
+      ]
+    },
+    {
+      "path": "research-scoping.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -73,3 +73,3 @@\n",
+        "     <p>I examined 20 empirical studies of multilingual learners in secondary science to understand how researchers moved from students' work to claims about what they understood. Written answers, classroom conversations, and models offered different kinds of evidence. Reading the studies together raised a further question about what each form of evidence allowed a researcher to conclude.</p>",
+        "-    <p class=\"research-study-title\">Study title | <em>Evidence Routes and Validity Risk in Claims About Multilingual Learners' Science Understanding in Secondary Science: A Scoping Review</em></p>",
+        "+    <p class=\"research-study-title\">Study title · <em>Evidence Routes and Validity Risk in Claims About Multilingual Learners' Science Understanding in Secondary Science: A Scoping Review</em></p>",
+        "     <p><a class=\"inline-link\" href=\"https://doi.org/10.35542/osf.io/kznvj_v1\" target=\"_blank\" rel=\"noopener noreferrer\">Read the 2026 preprint →<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p>",
+        "@@ -104,3 +104,3 @@\n",
+        "       <p>Assessment questions and scoring criteria shaped which scientific relationships a student could be expected to express. When an answer was brief, the report needed to show how the task's language demands and judgment rules supported the interpretation being made.</p>",
+        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Did the task give students a reasonable way to express the target concept?</p>",
+        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Did the task give students a reasonable way to express the target concept?</p>",
+        "     </article>",
+        "@@ -116,3 +116,3 @@\n",
+        "       <p>Models could make relations visible through the position, movement, or transformation of represented entities. Researchers needed to explain how those features expressed the science under investigation, rather than assume that producing a model demonstrated understanding.</p>",
+        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Which parts of the representation count as evidence, and why?</p>",
+        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Which parts of the representation count as evidence, and why?</p>"
+      ]
+    },
+    {
+      "path": "research-methods-studio.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -141,3 +141,3 @@\n",
+        "   <div class=\"project-preview-panel\" data-live-preview=\"methods\">",
+        "-    <div class=\"project-preview-heading\"><span>Live preview | Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
+        "+    <div class=\"project-preview-heading\"><span>Live preview · Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
+        "     <div class=\"project-preview-before\">"
+      ]
+    },
     {
       "path": "interests.html",
       "errors": [
@@ -174,41 +275,86 @@
       ]
     },
     {
+      "path": "cv.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -137,3 +137,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Bachelor of Science</h3><span class=\"resume-date\">Nov 2020</span></div>",
+        "-        <p class=\"resume-institution\">University of British Columbia | Major in Biology, Minor in Biochemistry</p>",
+        "+        <p class=\"resume-institution\">University of British Columbia · Major in Biology, Minor in Biochemistry</p>",
+        "       </div>",
+        "@@ -148,3 +148,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Scoping Review of Multilingual Learners’ Science Understanding</h3><span class=\"resume-date\">2026</span></div>",
+        "-        <p class=\"resume-citation\"><em>Manuscript under review</em> | Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
+        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
+        "         <ul class=\"resume-bullets\">",
+        "@@ -157,3 +157,3 @@\n",
+        "         <div class=\"resume-entry-heading\"><h3>Classroom Action Research in Biology</h3><span class=\"resume-date\">2026</span></div>",
+        "-        <p class=\"resume-citation\"><em>Manuscript under review</em> | Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
+        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>"
+      ]
+    },
+    {
       "sourceDrift": [
         {
           "category": "links",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "cv.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html"
           ]
         },
         {
           "category": "external",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "research-action.html",
+            "research-scoping.html"
           ]
         },
         {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "research-methods-studio.html"
           ]
         },
         {
           "category": "engines",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "cv.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html"
           ]
         },
         {
           "category": "typography",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "cv.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html"
           ]
         },
         {
           "category": "interactions",
           "sourceModifiedSinceAudit": [
-            "interests.html"
+            "cv.html",
+            "research-action.html",
+            "research-methods-studio.html",
+            "research-scoping.html"
           ]
         }
       ]
@@ -224,7 +370,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47955331190",
-  "run_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
+  "workflow_run_id": "47955429524",
+  "run_sha": "040cc335983edba087eea2f99b85ed98b8e37d49",
   "exit_code": "1"
 }
