@@ -23,7 +23,7 @@ body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman
 .site-nav a[href="updates.html"]::before{
   content:"*NEW";
   position:absolute;
-  bottom:calc(100% + 2px);
+  bottom:calc(100% - var(--nav-highlight-trim,6px) + 2px);
   left:-6px;
   color:#b4232b;
   font-family:Arial,Helvetica,sans-serif;
@@ -36,22 +36,67 @@ body,button,input,textarea,select,h1,h2,h3,h4,h5,h6{font-family:"Times New Roman
 }
 html[data-moon-theme="dark"] .site-nav a[href="updates.html"]::before{color:#ff9696}
 /* Allow the floating label to fit between rows when navigation wraps.
-   Single-row desktop spacing and standard full-height highlights are unchanged. */
+   Single-row desktop spacing and link target dimensions are unchanged. */
 .topbar .site-nav{row-gap:14px}
 @media(forced-colors:active){
   .site-nav a[href="updates.html"]::before{color:LinkText}
 }
 
-/* Eighth navigation item: magenta, following the four-colour cycle. */
-.site-nav a.cv-link{--nav-highlight:var(--section-magenta)!important}
-.site-nav a.cv-link:hover{border-color:var(--section-magenta-line)}
-.site-nav a.cv-link[aria-current="page"]{
-  background:var(--section-magenta-soft)!important;
-  border-color:var(--section-magenta-line);
-  border-bottom:3px solid var(--section-magenta-line);
+/* Visually shorter navigation accents; preserve the existing link boxes,
+   text metrics, padding, focus outlines and minimum touch-target heights. */
+.topbar .site-nav{--nav-highlight-trim:6px}
+@media(max-width:700px){
+  .topbar .site-nav{--nav-highlight-trim:8px}
 }
-.site-nav a.cv-link[aria-current="page"]:hover{background:var(--section-magenta-soft)!important}
-html[data-moon-theme="dark"] .site-nav a.cv-link:is(:hover,[aria-current="page"]){background:var(--section-magenta-soft)!important}
+.topbar .site-nav a:not(.cv-link):is(:hover,[aria-current="page"]){
+  background:linear-gradient(var(--nav-highlight,var(--section-yellow)),var(--nav-highlight,var(--section-yellow))) center / 100% calc(100% - var(--nav-highlight-trim) - var(--nav-highlight-trim)) no-repeat;
+}
+
+/* Eighth navigation item: magenta. Draw its shorter frame independently
+   from the actual link box, keeping the original border widths for layout. */
+.topbar .site-nav a.cv-link{
+  --nav-highlight:var(--section-magenta)!important;
+  --cv-frame-fill:#fff;
+  --cv-frame-line:var(--moon-rule-dark,#b7b7b7);
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+  border-color:transparent;
+}
+.topbar .site-nav a.cv-link::after{
+  content:"";
+  position:absolute;
+  inset:calc(var(--nav-highlight-trim) - 1px) -1px;
+  border:1px solid var(--cv-frame-line);
+  border-radius:2px;
+  background:var(--cv-frame-fill);
+  pointer-events:none;
+  z-index:-1;
+}
+.topbar .site-nav a.cv-link:hover{
+  --cv-frame-fill:#f5f5f5;
+  --cv-frame-line:var(--section-magenta-line);
+}
+.topbar .site-nav a.cv-link[aria-current="page"]{
+  --cv-frame-fill:var(--section-magenta-soft);
+  --cv-frame-line:var(--section-magenta-line);
+  border-bottom:3px solid transparent;
+}
+.topbar .site-nav a.cv-link[aria-current="page"]::after{
+  bottom:calc(var(--nav-highlight-trim) - 3px);
+  border-bottom-width:3px;
+}
+html[data-moon-theme="dark"] .topbar .site-nav a.cv-link{
+  --cv-frame-fill:var(--moon-paper);
+  background:transparent!important;
+}
+html[data-moon-theme="dark"] .topbar .site-nav a.cv-link:is(:hover,[aria-current="page"]){
+  --cv-frame-fill:var(--section-magenta-soft);
+}
+@media(forced-colors:active){
+  .topbar .site-nav a:not(.cv-link):is(:hover,[aria-current="page"]){text-decoration:underline}
+  .topbar .site-nav a.cv-link::after{border-color:LinkText}
+}
 
 /* Page-coloured text-link interaction states. */
 /* Default to the current page's colour, independent of link destination.
