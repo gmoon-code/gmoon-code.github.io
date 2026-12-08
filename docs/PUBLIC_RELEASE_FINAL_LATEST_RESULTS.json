@@ -1,12 +1,12 @@
 {
-  "sourceHead": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
+  "sourceHead": "55b62f47849ef32954aee9d55ffcdb854e72bc8e",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 15,
   "httpErrors": 9,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-c1b39a06a129",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-55b62f47849e",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,13 +14,10 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "47955331314",
-      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
+      "run": "47955430274",
+      "head_sha": "040cc335983edba087eea2f99b85ed98b8e37d49",
       "exit": "1",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html",
         "story-method.html",
         "teaching-ap-biology.html",
@@ -33,16 +30,10 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47955430288",
-      "head_sha": "040cc335983edba087eea2f99b85ed98b8e37d49",
+      "run": "47955923015",
+      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "issues": 41
       },
@@ -53,14 +44,10 @@
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47955446218",
-      "head_sha": "c0f63c3ca0ed38dbf5d141fc5774207bcffcdfad",
+      "run": "47955922970",
+      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "unverified": 0
       },
@@ -72,8 +59,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47955486109",
-      "head_sha": "3b96e75f2a125c13c602a064ea2aad5d8da95aca",
+      "run": "47955493958",
+      "head_sha": "986257902d4994c2afccb40984dfaa23f034a256",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "research-scoping.html"
@@ -84,24 +71,20 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47955525061",
-      "head_sha": "9e80d01fb254eaa2c0e85b8df81233800b60bfe7",
+      "run": "47955922913",
+      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47955525100",
-      "head_sha": "9e80d01fb254eaa2c0e85b8df81233800b60bfe7",
+      "run": "47955922977",
+      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -109,17 +92,10 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47955358714",
-      "head_sha": "ef329f1e59d4055e191f8eb9da12add55edb40e2",
+      "run": "47955930688",
+      "head_sha": "a73c48fda9e6ff2ef00d0c7d01135aab00e8e0a2",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -136,30 +112,9 @@
     {
       "category": "links",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html",
         "story-method.html",
         "teaching-ap-biology.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
-      ]
-    },
-    {
-      "category": "metadata",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html",
         "teaching-ap-evolution.html",
         "writing-biological-classification.html"
       ]
@@ -168,29 +123,6 @@
       "category": "reflow",
       "sourceModifiedSinceAudit": [
         "research-scoping.html"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "research-scoping.html"
-      ]
-    },
-    {
-      "category": "interactions",
-      "sourceModifiedSinceAudit": [
-        "research-methods-studio.html",
-        "research-scoping.html",
-        "story-method.html",
-        "teaching-ap-biology.html",
-        "teaching-ap-evolution.html",
-        "writing-biological-classification.html"
       ]
     }
   ],
@@ -378,30 +310,9 @@
         {
           "category": "links",
           "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research-action.html",
-            "research-methods-studio.html",
             "research-scoping.html",
             "story-method.html",
             "teaching-ap-biology.html",
-            "teaching-ap-evolution.html",
-            "writing-biological-classification.html"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "research-scoping.html",
-            "story-method.html",
-            "teaching-ap-biology.html",
-            "teaching-ap-evolution.html",
-            "writing-biological-classification.html"
-          ]
-        },
-        {
-          "category": "metadata",
-          "sourceModifiedSinceAudit": [
-            "research-scoping.html",
             "teaching-ap-evolution.html",
             "writing-biological-classification.html"
           ]
@@ -410,29 +321,6 @@
           "category": "reflow",
           "sourceModifiedSinceAudit": [
             "research-scoping.html"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "research-scoping.html"
-          ]
-        },
-        {
-          "category": "typography",
-          "sourceModifiedSinceAudit": [
-            "research-scoping.html"
-          ]
-        },
-        {
-          "category": "interactions",
-          "sourceModifiedSinceAudit": [
-            "research-methods-studio.html",
-            "research-scoping.html",
-            "story-method.html",
-            "teaching-ap-biology.html",
-            "teaching-ap-evolution.html",
-            "writing-biological-classification.html"
           ]
         }
       ]
@@ -448,7 +336,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47955922972",
-  "run_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
+  "workflow_run_id": "47956231825",
+  "run_sha": "55b62f47849ef32954aee9d55ffcdb854e72bc8e",
   "exit_code": "1"
 }
