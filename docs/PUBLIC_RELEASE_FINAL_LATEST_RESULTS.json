@@ -1,12 +1,12 @@
 {
-  "sourceHead": "f2fd6bd46e2c891269dbe16799d42c6a5247ca13",
+  "sourceHead": "67ee3231ccf122658188d79efdfd55319e32263d",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 24,
-  "httpErrors": 0,
+  "verifiedExactMatches": 23,
+  "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-f2fd6bd46e2c",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-67ee3231ccf1",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "47953050141",
       "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
       "exit": "1",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "problems": 17
       }
@@ -27,7 +29,9 @@
       "run": "47953050058",
       "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -56,7 +60,9 @@
       "run": "47953050097",
       "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -66,7 +72,9 @@
       "run": "47953050313",
       "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -76,7 +84,9 @@
       "run": "47953050205",
       "head_sha": "b056d2e56bdb0362fbf24cb10e0e356df8f08b93",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -87,7 +97,9 @@
       "run": "47952986353",
       "head_sha": "05e1f05ed8750c10b4dab0728ca8b17c7146b019",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -100,9 +112,107 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [],
+  "sourceDriftSinceAudits": [
+    {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "interests.html"
+      ]
+    }
+  ],
   "pass": false,
   "errors": [
+    {
+      "path": "interests.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -56,6 +56,6 @@\n",
+        "       <div class=\"section-head\"><h2>Books and media</h2></div>",
+        "-      <h3 class=\"shelf-heading\">Books</h3><div class=\"media-shelf\"><article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg\" alt=\"Cover of The Hobbit\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>The Hobbit</h4><p class=\"meta\">J. R. R. Tolkien [Fantasy]</p><p>The Shire is what I picture first when I think of <em>The Hobbit</em>. Its green hills and quiet countryside suggest a pace of life closely connected to nature. Tolkien's descriptions make those places vivid enough that I can imagine travelling far beyond my everyday surroundings. I enjoy the adventure as Bilbo encounters unfamiliar landscapes and people, gradually finding courage he did not know he had. What stays with me most, though, is his kindness and thoughtfulness, even as the journey changes him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/\" target=\"_blank\" rel=\"noopener noreferrer\">John D. Rateliff on <em>The Hobbit</em> at the Tolkien Estate<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "-<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780062951465-L.jpg\" alt=\"Cover of I'm Waiting for You\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>I'm Waiting for You</h4><p class=\"meta\">Kim Bo-young [Science fiction]</p><p>What moves me in <em>I'm Waiting for You</em> is how the desire to meet survives sudden changes in plans, difficult circumstances, and criticism from others. Even after their carefully made plans unravel, the letters keep returning to the possibility of meeting again. Kim Bo-young's scientific imagination lets these feelings unfold across extraordinary experiences of time and distance, while the hope and longing remain easy to understand. The final story, “On My Way to You,” is my favourite. I have always loved stories that celebrate love, and I especially appreciate how openly and tenderly this one does so.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://klwave.or.kr/klw/magazines/101/articleView.do\" target=\"_blank\" rel=\"noopener noreferrer\">Kim Bo-young on writing the story<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "-<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780918526526-L.jpg\" alt=\"Cover of Rose\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>Rose</h4><p class=\"meta\">Li-Young Lee [Poetry]</p><p>I return to Li-Young Lee's poems for the rhythm of his lines and the vivid images and emotions they carry. “From Blossoms” is my favourite, especially for the movement of its words and the joy I hear in them. I am also fond of “Persimmons” and the connections Lee traces among language, memory, and family. Growing up, I often helped my parents navigate English while still learning the language myself. Parts of the poem remind me of how difficult it can be to carry meaning between languages, even when the words themselves seem simple.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.poetryfoundation.org/poems/43012/from-blossoms\" target=\"_blank\" rel=\"noopener noreferrer\">Read Li-Young Lee’s “From Blossoms”<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Three book-cover thumbnails are provided by <a href=\"https://openlibrary.org/\">Open Library</a>.</p><h3 class=\"shelf-heading\">Shows</h3><div class=\"media-shelf media-shelf-shows\"><article class=\"media-entry\"><img class=\"media-cover media-logo\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Detective_Conan_logo.svg\" alt=\"Detective Conan series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Detective Conan</h4><p class=\"meta\">Anime [Mystery]</p><p>I enjoy <em>Detective Conan</em> for the different kinds of knowledge its characters bring to solving a mystery. Conan notices connections I would have missed, and following how he works through the clues is part of the pleasure. Dr. Agasa is my favourite character. His cheerfulness and care for Conan and the children make him especially endearing to me. I like that a scientist and inventor can bring so much warmth to the people around him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://tmsanime.com/detective-conan\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series at TMS Entertainment<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "-<article class=\"media-entry\"><img class=\"media-cover media-logo media-logo-inverse\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Dimension_20_logo_white.png\" alt=\"Dimension 20 series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Dimension 20</h4><p class=\"meta\">Actual-play [Fantasy, Comedy]</p><p>One of the things I love about <em>Dimension 20</em> is that I can recognise the themes of a campaign and still have no idea where the story will go. The players build it together, so an unexpected decision or exchange can change what happens next and how the characters develop. I enjoy the diversity of the characters and the different perspectives the cast brings to each situation. I especially enjoy their exchanges around the table, where the cast can make space for a serious moment and then surprise one another with something funny.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.dropout.tv/shows/dimension-20\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series on Dropout<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Series wordmarks for <a href=\"https://commons.wikimedia.org/wiki/File:Detective_Conan_logo.svg\">Detective Conan</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Dimension_20_logo_white.png\">Dimension 20</a> are from Wikimedia Commons.</p>",
+        "+      <h3 class=\"shelf-heading\">Books</h3><div class=\"media-shelf\"><article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg\" alt=\"Cover of The Hobbit\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>The Hobbit</h4><p class=\"meta\">J. R. R. Tolkien · Fantasy</p><p>The Shire is what I picture first when I think of <em>The Hobbit</em>. Its green hills and quiet countryside suggest a pace of life closely connected to nature. Tolkien's descriptions make those places vivid enough that I can imagine travelling far beyond my everyday surroundings. I enjoy the adventure as Bilbo encounters unfamiliar landscapes and people, gradually finding courage he did not know he had. What stays with me most, though, is his kindness and thoughtfulness, even as the journey changes him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/\" target=\"_blank\" rel=\"noopener noreferrer\">John D. Rateliff on <em>The Hobbit</em> at the Tolkien Estate<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "+<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780062951465-L.jpg\" alt=\"Cover of I'm Waiting for You\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>I'm Waiting for You</h4><p class=\"meta\">Kim Bo-young · Science fiction</p><p>What moves me in <em>I'm Waiting for You</em> is how the desire to meet survives sudden changes in plans, difficult circumstances, and criticism from others. Even after their carefully made plans unravel, the letters keep returning to the possibility of meeting again. Kim Bo-young's scientific imagination lets these feelings unfold across extraordinary experiences of time and distance, while the hope and longing remain easy to understand. The final story, “On My Way to You,” is my favourite. I have always loved stories that celebrate love, and I especially appreciate how openly and tenderly this one does so.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://klwave.or.kr/klw/magazines/101/articleView.do\" target=\"_blank\" rel=\"noopener noreferrer\">Kim Bo-young on writing the story<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "+<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780918526526-L.jpg\" alt=\"Cover of Rose\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>Rose</h4><p class=\"meta\">Li-Young Lee · Poetry</p><p>I return to Li-Young Lee's poems for the rhythm of his lines and the vivid images and emotions they carry. “From Blossoms” is my favourite, especially for the movement of its words and the joy I hear in them. I am also fond of “Persimmons” and the connections Lee traces among language, memory, and family. Growing up, I often helped my parents navigate English while still learning the language myself. Parts of the poem remind me of how difficult it can be to carry meaning between languages, even when the words themselves seem simple.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.poetryfoundation.org/poems/43012/from-blossoms\" target=\"_blank\" rel=\"noopener noreferrer\">Read Li-Young Lee’s “From Blossoms”<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Three book-cover thumbnails are provided by <a href=\"https://openlibrary.org/\">Open Library</a>.</p><h3 class=\"shelf-heading\">Shows</h3><div class=\"media-shelf media-shelf-shows\"><article class=\"media-entry\"><img class=\"media-cover media-logo\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Detective_Conan_logo.svg\" alt=\"Detective Conan series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Detective Conan</h4><p class=\"meta\">Anime · Mystery</p><p>I enjoy <em>Detective Conan</em> for the different kinds of knowledge its characters bring to solving a mystery. Conan notices connections I would have missed, and following how he works through the clues is part of the pleasure. Dr. Agasa is my favourite character. His cheerfulness and care for Conan and the children make him especially endearing to me. I like that a scientist and inventor can bring so much warmth to the people around him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://tmsanime.com/detective-conan\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series at TMS Entertainment<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
+        "+<article class=\"media-entry\"><img class=\"media-cover media-logo media-logo-inverse\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Dimension_20_logo_white.png\" alt=\"Dimension 20 series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Dimension 20</h4><p class=\"meta\">Actual-play · Fantasy · Comedy</p><p>One of the things I love about <em>Dimension 20</em> is that I can recognise the themes of a campaign and still have no idea where the story will go. The players build it together, so an unexpected decision or exchange can change what happens next and how the characters develop. I enjoy the diversity of the characters and the different perspectives the cast brings to each situation. I especially enjoy their exchanges around the table, where the cast can make space for a serious moment and then surprise one another with something funny.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.dropout.tv/shows/dimension-20\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series on Dropout<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Series wordmarks for <a href=\"https://commons.wikimedia.org/wiki/File:Detective_Conan_logo.svg\">Detective Conan</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Dimension_20_logo_white.png\">Dimension 20</a> are from Wikimedia Commons.</p>",
+        "     </section>"
+      ]
+    },
+    {
+      "sourceDrift": [
+        {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "interests.html"
+          ]
+        }
+      ]
+    },
     {
       "unresolvedAudits": [
         "links",
@@ -114,7 +224,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47953125417",
-  "run_sha": "f2fd6bd46e2c891269dbe16799d42c6a5247ca13",
+  "workflow_run_id": "47955331190",
+  "run_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
   "exit_code": "1"
 }
