@@ -39,7 +39,7 @@ for name,offset,ha in [('Korea',(5,9),'left'),('Japan',(5,-12),'left'),('B-S-J-Z
     if name == 'Korea':
         ax.annotate(name,(r[1],r[2]),xytext=(18,-23),textcoords='offset points',fontsize=10,ha='left',arrowprops=dict(arrowstyle='-',color='.4',lw=.55,shrinkA=2,shrinkB=3))
     else:
-        ax.annotate(name,(r[1],r[2]),xytext=offset,textcoords='offset points',fontsize=10,ha=ha)
+        ax.annotate('Vietnam' if name == 'Viet Nam' else name,(r[1],r[2]),xytext=offset,textcoords='offset points',fontsize=10,ha=ha)
 ax.set(xlabel='Mean environmental science score',ylabel='Students reporting ≥1 environmental activity (%)',xlim=(320,615),ylim=(50,100)); ax.set_xticks([350,400,450,500,550,600]); grid(ax); ax.legend(loc='lower left',ncol=1)
 save(fig,base/'pisa-notebook/scatter','Environmental science performance and participation','84 education systems. The vertical axis is the percentage of students reporting at least one of five environment-related activities. Open circles below 500; filled triangles at or above 500. Pearson r = -0.503 overall. System-level estimates.')
 thresholds=[None,400,450,475,490,500,510,520]; results=[]
