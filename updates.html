@@ -93,7 +93,7 @@ function render(){
    pageNumbers(page,m.pages).forEach(n=>{if(typeof n==='number')links.append(button(String(n),n,false,n===page,'Page '+n));else{const ellipsis=document.createElement('span');ellipsis.textContent=n;ellipsis.setAttribute('aria-hidden','true');links.append(ellipsis)}});
    links.append(button('›',page+1,page===m.pages,false,'Next page'));
  }
- range.textContent=m.matches.length?'Showing '+m.first+'–'+m.last+' of '+m.matches.length+' updates':'No updates in this category';
+ range.textContent=m.matches.length?'Showing '+m.first+'–'+m.last+' of '+m.matches.length:'No updates in this category';
  status.textContent=range.textContent+(m.pages>1?', page '+page+' of '+m.pages:'');
  toolbar.hidden=false;pager.hidden=false;
 }
