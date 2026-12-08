@@ -27,8 +27,19 @@ body.moon-updates{--ink:var(--moon-ink,#111);--muted:var(--moon-muted,#575757);-
 html[data-moon-theme=dark] body.moon-updates{--ink:var(--moon-ink,#eee);--muted:var(--moon-muted,#bdbdbd);--rule:var(--moon-rule,#303030);background:var(--moon-page,#0f0f0f);color:var(--ink)}
 
 html[data-moon-theme=dark] .moon-updates .filters button[aria-pressed=true]{background:#292929;color:var(--ink)}
-html[data-moon-theme=dark] .moon-updates .moon-format{background:#fff!important;color:#111!important;color-scheme:light;padding:12px}
-html[data-moon-theme=dark] .moon-updates .moon-format :is(p,figcaption,span,th,td,caption,table,thead,tbody,tr,a){color:#111!important;background:transparent!important;border-color:#111!important}
+/* Isolate scientific paper from inherited dark palette (including scroll wrappers).
+   Keep the original plot colours, thin table rules and dark ink in both themes. */
+html[data-moon-theme=dark] .moon-updates .moon-format{
+ --moon-page:#fff;--moon-paper:#fff;--moon-raised:#fff;
+ --moon-ink:#111;--moon-muted:#575757;--moon-rule:#d8d8d8;--moon-rule-dark:#b7b7b7;
+ --moon-link-ink:#111;--moon-link-visited:#111;--moon-link-accent:#111;--moon-link-hover:#eee;
+ --ink:#111;--muted:#575757;--rule:#d8d8d8;
+ background:#fff!important;color:#111!important;color-scheme:light;padding:12px
+}
+html[data-moon-theme=dark] .moon-updates .moon-format :is(figure,.table-scroll,.table-wrap,iframe){background:#fff!important;color:#111!important}
+html[data-moon-theme=dark] .moon-updates .moon-format :is(p,figcaption,span,th,td,caption,table,thead,tbody,tfoot,tr,a){color:#111!important;background:transparent!important;border-color:#111!important}
+html[data-moon-theme=dark] .moon-updates .moon-format a{text-decoration-color:#111!important}
+html[data-moon-theme=dark] .moon-updates .moon-format a:is(:hover,:focus-visible){background:#eee!important}
 html[data-moon-theme=dark] .moon-updates :focus-visible{outline-color:#eee}
 html[data-moon-theme=dark] .moon-updates .moon-format :focus-visible{outline-color:#111}
 
