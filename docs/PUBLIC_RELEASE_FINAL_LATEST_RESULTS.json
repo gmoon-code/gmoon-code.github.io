@@ -1,12 +1,12 @@
 {
-  "sourceHead": "cc7e271b7915c0f6d3eeaf5ee0998fc4013ffd5a",
+  "sourceHead": "a9641bee8a0ac865d17baf6f293ee09d7e171a8f",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-cc7e271b7915",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-a9641bee8a0a",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -62,8 +62,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47959009824",
-      "head_sha": "bafe086e18caef5fbed3de23200e7f766937775a",
+      "run": "47961621838",
+      "head_sha": "cc7e271b7915c0f6d3eeaf5ee0998fc4013ffd5a",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -74,8 +74,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47959009467",
-      "head_sha": "bafe086e18caef5fbed3de23200e7f766937775a",
+      "run": "47961621863",
+      "head_sha": "cc7e271b7915c0f6d3eeaf5ee0998fc4013ffd5a",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -86,8 +86,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47959009475",
-      "head_sha": "bafe086e18caef5fbed3de23200e7f766937775a",
+      "run": "47961621731",
+      "head_sha": "cc7e271b7915c0f6d3eeaf5ee0998fc4013ffd5a",
       "exit": "",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -170,20 +170,19 @@
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -25,3 +25,3 @@\n",
+        "@@ -25,8 +25,8 @@\n",
         "   position:absolute;",
-        "-  bottom:calc(100% - var(--nav-highlight-trim,6px) + 2px);",
-        "+  bottom:calc(100% + 2px);",
-        "   left:-6px;",
-        "@@ -38,3 +38,3 @@\n",
-        " /* Allow the floating label to fit between rows when navigation wraps.",
-        "-   Single-row desktop spacing and link target dimensions are unchanged. */",
-        "+   Single-row desktop spacing and standard full-height highlights are unchanged. */",
-        " .topbar .site-nav{row-gap:14px}",
-        "@@ -44,57 +44,12 @@\n",
-        " ",
-        "-/* Visually shorter navigation accents; preserve the existing link boxes,",
-        "-   text metrics, padding, focus outlines and minimum touch-target heights. */"
+        "-  bottom:calc(100% - var(--nav-highlight-trim,6px) + .5px);",
+        "-  left:-4.5px;",
+        "-  color:#d62828;",
+        "+  bottom:calc(100% - var(--nav-highlight-trim,6px) + 2px);",
+        "+  left:-6px;",
+        "+  color:#b4232b;",
+        "   font-family:Arial,Helvetica,sans-serif;",
+        "   font-size:10px;",
+        "-  font-weight:700;",
+        "+  font-weight:500;",
+        "   line-height:1;"
       ]
     },
     {
@@ -242,7 +241,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47961621768",
-  "run_sha": "cc7e271b7915c0f6d3eeaf5ee0998fc4013ffd5a",
+  "workflow_run_id": "47962503077",
+  "run_sha": "a9641bee8a0ac865d17baf6f293ee09d7e171a8f",
   "exit_code": "1"
 }
