@@ -1,12 +1,12 @@
 {
-  "sourceHead": "040cc335983edba087eea2f99b85ed98b8e37d49",
+  "sourceHead": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 19,
-  "httpErrors": 5,
+  "verifiedExactMatches": 15,
+  "httpErrors": 9,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-040cc335983e",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-c1b39a06a129",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -21,7 +21,11 @@
         "cv.html",
         "research-action.html",
         "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ],
       "failureCounts": {
         "problems": 17
@@ -29,30 +33,33 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "47955340709",
-      "head_sha": "cb70ad346b54637abfc209ac739359c45edcf4e1",
+      "run": "47955430288",
+      "head_sha": "040cc335983edba087eea2f99b85ed98b8e37d49",
       "exit": "0",
       "sourceModifiedSinceAudit": [
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ],
       "failureCounts": {
-        "issues": 42
+        "issues": 41
       },
       "counts": {
-        "reachable": 78,
-        "unverified": 42
+        "reachable": 79,
+        "unverified": 41
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "47955340649",
-      "head_sha": "cb70ad346b54637abfc209ac739359c45edcf4e1",
+      "run": "47955446218",
+      "head_sha": "c0f63c3ca0ed38dbf5d141fc5774207bcffcdfad",
       "exit": "0",
       "sourceModifiedSinceAudit": [
-        "research-action.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ],
       "failureCounts": {
         "unverified": 0
@@ -65,11 +72,11 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47955358743",
-      "head_sha": "ef329f1e59d4055e191f8eb9da12add55edb40e2",
+      "run": "47955486109",
+      "head_sha": "3b96e75f2a125c13c602a064ea2aad5d8da95aca",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "research-methods-studio.html"
+        "research-scoping.html"
       ],
       "failureCounts": {
         "failures": 1
@@ -77,13 +84,10 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47955331302",
-      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
+      "run": "47955525061",
+      "head_sha": "9e80d01fb254eaa2c0e85b8df81233800b60bfe7",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html"
       ],
       "failureCounts": {
@@ -92,13 +96,10 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47955331210",
-      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
+      "run": "47955525100",
+      "head_sha": "9e80d01fb254eaa2c0e85b8df81233800b60bfe7",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html"
       ],
       "failureCounts": {
@@ -108,14 +109,16 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "47955331151",
-      "head_sha": "67ee3231ccf122658188d79efdfd55319e32263d",
+      "run": "47955358714",
+      "head_sha": "ef329f1e59d4055e191f8eb9da12add55edb40e2",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
         "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ],
       "failureCounts": {
         "failures": null,
@@ -136,55 +139,58 @@
         "cv.html",
         "research-action.html",
         "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ]
     },
     {
       "category": "external",
       "sourceModifiedSinceAudit": [
-        "research-action.html",
-        "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ]
     },
     {
       "category": "metadata",
       "sourceModifiedSinceAudit": [
-        "research-action.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ]
     },
     {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
-        "research-methods-studio.html"
+        "research-scoping.html"
       ]
     },
     {
       "category": "engines",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html"
       ]
     },
     {
       "category": "typography",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
-        "research-methods-studio.html",
         "research-scoping.html"
       ]
     },
     {
       "category": "interactions",
       "sourceModifiedSinceAudit": [
-        "cv.html",
-        "research-action.html",
         "research-methods-studio.html",
-        "research-scoping.html"
+        "research-scoping.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-evolution.html",
+        "writing-biological-classification.html"
       ]
     }
   ],
@@ -232,10 +238,40 @@
         "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Did the task give students a reasonable way to express the target concept?</p>",
         "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Did the task give students a reasonable way to express the target concept?</p>",
         "     </article>",
-        "@@ -116,3 +116,3 @@\n",
-        "       <p>Models could make relations visible through the position, movement, or transformation of represented entities. Researchers needed to explain how those features expressed the science under investigation, rather than assume that producing a model demonstrated understanding.</p>",
-        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Which parts of the representation count as evidence, and why?</p>",
-        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Which parts of the representation count as evidence, and why?</p>"
+        "@@ -110,3 +110,3 @@\n",
+        "       <p>Researchers followed ideas as students proposed, clarified, or revised them in conversation. Whether an explanation became part of the group's work also depended on how peers and teachers responded, and on the linguistic resources students could use.</p>",
+        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Who had an opportunity to contribute, and how did the group respond?</p>",
+        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Who had an opportunity to contribute, and how did the group respond?</p>"
+      ]
+    },
+    {
+      "path": "writing-biological-classification.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -118,3 +118,3 @@\n",
+        "   <p class=\"research-example-disclaimer\">This essay is a critical reading of published scholarship written for this website. It is separate from the empirical studies and manuscripts described elsewhere on the site.</p>",
+        "-  <p class=\"teaching-return\"><a href=\"research.html\">← Back to Research</a> | <a href=\"cv.html\">CV</a></p>",
+        "+  <p class=\"teaching-return\"><a href=\"research.html\">← Back to Research</a> · <a href=\"cv.html\">CV</a></p>",
+        " </section>"
+      ]
+    },
+    {
+      "path": "story-method.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -100,3 +100,3 @@\n",
+        "   <div class=\"project-preview-panel\" data-live-preview=\"story\">",
+        "-    <div class=\"project-preview-heading\"><span>Live preview | The Story Method</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/memory-palace-u1-8/?unit=unit-1\">Open full-size Unit 1</a></div>",
+        "+    <div class=\"project-preview-heading\"><span>Live preview · The Story Method</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/memory-palace-u1-8/?unit=unit-1\">Open full-size Unit 1</a></div>",
+        "     <div class=\"project-preview-before\">"
       ]
     },
     {
@@ -251,6 +287,45 @@
         "-    <div class=\"project-preview-heading\"><span>Live preview | Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
         "+    <div class=\"project-preview-heading\"><span>Live preview · Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
         "     <div class=\"project-preview-before\">"
+      ]
+    },
+    {
+      "path": "teaching-ap-biology.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -24,3 +24,3 @@\n",
+        "   <div class=\"hero-copy\">",
+        "-    <p class=\"meta\">AP Biology | Documented classroom inquiry and proposed instructional follow-up</p>",
+        "+    <p class=\"meta\">AP Biology · Documented classroom inquiry and proposed instructional follow-up</p>",
+        "     <h1>Photosynthetic electron transport and plant function</h1>",
+        "@@ -37,3 +37,3 @@\n",
+        "   <div class=\"teaching-original-prompt\">",
+        "-    <p class=\"meta\">Unit 3 assessment | Wording reproduced in the research manuscript</p>",
+        "+    <p class=\"meta\">Unit 3 assessment · Wording reproduced in the research manuscript</p>",
+        "     <blockquote>Discuss how Bentazon binding at the plastoquinone-binding site of photosystem II inhibits electron transport and can lead to plant death.</blockquote>",
+        "@@ -137,3 +137,3 @@\n",
+        "   <div class=\"teaching-original-prompt\">",
+        "-    <p class=\"meta\">Student-facing extension | Independent analysis</p>",
+        "+    <p class=\"meta\">Student-facing extension · Independent analysis</p>"
+      ]
+    },
+    {
+      "path": "teaching-ap-evolution.html",
+      "errors": [
+        "deployed bytes differ from checked-out production source"
+      ],
+      "firstDiff": [
+        "--- source\n",
+        "+++ deployed\n",
+        "@@ -151,3 +151,3 @@\n",
+        " ",
+        "-<p class=\"teaching-return\"><a href=\"teaching.html\">← Back to Teaching</a> | <a href=\"teaching-ap-biology.html\">A documented assessment inquiry in cellular energetics</a></p>",
+        "+<p class=\"teaching-return\"><a href=\"teaching.html\">← Back to Teaching</a> · <a href=\"teaching-ap-biology.html\">A documented assessment inquiry in cellular energetics</a></p>",
+        " </section>"
       ]
     },
     {
@@ -306,55 +381,58 @@
             "cv.html",
             "research-action.html",
             "research-methods-studio.html",
-            "research-scoping.html"
+            "research-scoping.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-evolution.html",
+            "writing-biological-classification.html"
           ]
         },
         {
           "category": "external",
           "sourceModifiedSinceAudit": [
-            "research-action.html",
-            "research-methods-studio.html",
-            "research-scoping.html"
+            "research-scoping.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-evolution.html",
+            "writing-biological-classification.html"
           ]
         },
         {
           "category": "metadata",
           "sourceModifiedSinceAudit": [
-            "research-action.html",
-            "research-scoping.html"
+            "research-scoping.html",
+            "teaching-ap-evolution.html",
+            "writing-biological-classification.html"
           ]
         },
         {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
-            "research-methods-studio.html"
+            "research-scoping.html"
           ]
         },
         {
           "category": "engines",
           "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research-action.html",
-            "research-methods-studio.html",
             "research-scoping.html"
           ]
         },
         {
           "category": "typography",
           "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research-action.html",
-            "research-methods-studio.html",
             "research-scoping.html"
           ]
         },
         {
           "category": "interactions",
           "sourceModifiedSinceAudit": [
-            "cv.html",
-            "research-action.html",
             "research-methods-studio.html",
-            "research-scoping.html"
+            "research-scoping.html",
+            "story-method.html",
+            "teaching-ap-biology.html",
+            "teaching-ap-evolution.html",
+            "writing-biological-classification.html"
           ]
         }
       ]
@@ -370,7 +448,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47955429524",
-  "run_sha": "040cc335983edba087eea2f99b85ed98b8e37d49",
+  "workflow_run_id": "47955922972",
+  "run_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
   "exit_code": "1"
 }
