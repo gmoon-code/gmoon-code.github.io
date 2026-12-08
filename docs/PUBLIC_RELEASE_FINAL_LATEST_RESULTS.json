@@ -1,12 +1,12 @@
 {
-  "sourceHead": "55b62f47849ef32954aee9d55ffcdb854e72bc8e",
+  "sourceHead": "bafe086e18caef5fbed3de23200e7f766937775a",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 15,
-  "httpErrors": 9,
+  "verifiedExactMatches": 23,
+  "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-55b62f47849e",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bafe086e18ca",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -19,6 +19,7 @@
       "exit": "1",
       "sourceModifiedSinceAudit": [
         "research-scoping.html",
+        "site-theme.css",
         "story-method.html",
         "teaching-ap-biology.html",
         "teaching-ap-evolution.html",
@@ -33,7 +34,9 @@
       "run": "47955923015",
       "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -59,11 +62,11 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47955493958",
-      "head_sha": "986257902d4994c2afccb40984dfaa23f034a256",
+      "run": "47955930845",
+      "head_sha": "a73c48fda9e6ff2ef00d0c7d01135aab00e8e0a2",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "research-scoping.html"
+        "site-theme.css"
       ],
       "failureCounts": {
         "failures": 1
@@ -71,20 +74,24 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47955922913",
-      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
+      "run": "47955930769",
+      "head_sha": "a73c48fda9e6ff2ef00d0c7d01135aab00e8e0a2",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47955922977",
-      "head_sha": "c1b39a06a1294f27868c062d650ab3c4d44b3b6a",
+      "run": "47955930740",
+      "head_sha": "a73c48fda9e6ff2ef00d0c7d01135aab00e8e0a2",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -95,7 +102,9 @@
       "run": "47955930688",
       "head_sha": "a73c48fda9e6ff2ef00d0c7d01135aab00e8e0a2",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -113,6 +122,7 @@
       "category": "links",
       "sourceModifiedSinceAudit": [
         "research-scoping.html",
+        "site-theme.css",
         "story-method.html",
         "teaching-ap-biology.html",
         "teaching-ap-evolution.html",
@@ -120,189 +130,60 @@
       ]
     },
     {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ]
+    },
+    {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
-        "research-scoping.html"
+        "site-theme.css"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "site-theme.css"
       ]
     }
   ],
   "pass": false,
   "errors": [
     {
-      "path": "research-action.html",
+      "path": "site-theme.css",
       "errors": [
         "deployed bytes differ from checked-out production source"
       ],
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -29,3 +29,3 @@\n",
-        "     <p>After an AP Biology assessment, my students corrected their explanations using feedback. I could see what they changed, but I could not tell which causal relationships they would be able to explain without that support. I introduced structured reflection and, later, an independent reconstruction of a photosynthesis mechanism. Comparing those records led me to different questions for individual students. It also made me more cautious about what I could claim from the changes in their answers.</p>",
-        "-    <p class=\"research-study-title\">Manuscript | <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em></p>",
-        "+    <p class=\"research-study-title\">Manuscript · <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em></p>",
-        "   </div>",
-        "@@ -130,3 +130,3 @@\n",
-        "       <p>S01's original answer concentrated on ATP. The later reconstruction also connected NADPH, carbon fixation, and sugar production, making the pathway more complete under that task's conditions.</p>",
-        "-      <p class=\"research-case-question\"><strong>Question for later assessment</strong> | Which newly expressed connections could the student explain in another setting?</p>",
-        "+      <p class=\"research-case-question\"><strong>Question for later assessment</strong> · Which newly expressed connections could the student explain in another setting?</p>",
-        "     </article>",
-        "@@ -136,3 +136,3 @@\n",
-        "       <p>S20's original answer included relationships involving the proton gradient, ATP, and reduced NADPH production, but the later reconstruction omitted them. The two answers made that omission visible while leaving uncertain whether those connections were unavailable to the student or simply unstated.</p>",
-        "-      <p class=\"research-case-question\"><strong>Question for later assessment</strong> | Can the student explain again the particular relationships expressed in the original answer?</p>",
-        "+      <p class=\"research-case-question\"><strong>Question for later assessment</strong> · Can the student explain again the particular relationships expressed in the original answer?</p>"
-      ]
-    },
-    {
-      "path": "research-scoping.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -73,3 +73,3 @@\n",
-        "     <p>I examined 20 empirical studies of multilingual learners in secondary science to understand how researchers moved from students' work to claims about what they understood. Written answers, classroom conversations, and models offered different kinds of evidence. Reading the studies together raised a further question about what each form of evidence allowed a researcher to conclude.</p>",
-        "-    <p class=\"research-study-title\">Study title | <em>Evidence Routes and Validity Risk in Claims About Multilingual Learners' Science Understanding in Secondary Science: A Scoping Review</em></p>",
-        "+    <p class=\"research-study-title\">Study title · <em>Evidence Routes and Validity Risk in Claims About Multilingual Learners' Science Understanding in Secondary Science: A Scoping Review</em></p>",
-        "     <p><a class=\"inline-link\" href=\"https://doi.org/10.35542/osf.io/kznvj_v1\" target=\"_blank\" rel=\"noopener noreferrer\">Read the 2026 preprint →<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p>",
-        "@@ -104,3 +104,3 @@\n",
-        "       <p>Assessment questions and scoring criteria shaped which scientific relationships a student could be expected to express. When an answer was brief, the report needed to show how the task's language demands and judgment rules supported the interpretation being made.</p>",
-        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Did the task give students a reasonable way to express the target concept?</p>",
-        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Did the task give students a reasonable way to express the target concept?</p>",
-        "     </article>",
-        "@@ -110,3 +110,3 @@\n",
-        "       <p>Researchers followed ideas as students proposed, clarified, or revised them in conversation. Whether an explanation became part of the group's work also depended on how peers and teachers responded, and on the linguistic resources students could use.</p>",
-        "-      <p class=\"research-route-check\"><strong>Worth checking</strong> | Who had an opportunity to contribute, and how did the group respond?</p>",
-        "+      <p class=\"research-route-check\"><strong>Worth checking</strong> · Who had an opportunity to contribute, and how did the group respond?</p>"
-      ]
-    },
-    {
-      "path": "writing-biological-classification.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -118,3 +118,3 @@\n",
-        "   <p class=\"research-example-disclaimer\">This essay is a critical reading of published scholarship written for this website. It is separate from the empirical studies and manuscripts described elsewhere on the site.</p>",
-        "-  <p class=\"teaching-return\"><a href=\"research.html\">← Back to Research</a> | <a href=\"cv.html\">CV</a></p>",
-        "+  <p class=\"teaching-return\"><a href=\"research.html\">← Back to Research</a> · <a href=\"cv.html\">CV</a></p>",
-        " </section>"
-      ]
-    },
-    {
-      "path": "story-method.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -100,3 +100,3 @@\n",
-        "   <div class=\"project-preview-panel\" data-live-preview=\"story\">",
-        "-    <div class=\"project-preview-heading\"><span>Live preview | The Story Method</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/memory-palace-u1-8/?unit=unit-1\">Open full-size Unit 1</a></div>",
-        "+    <div class=\"project-preview-heading\"><span>Live preview · The Story Method</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/memory-palace-u1-8/?unit=unit-1\">Open full-size Unit 1</a></div>",
-        "     <div class=\"project-preview-before\">"
-      ]
-    },
-    {
-      "path": "research-methods-studio.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -141,3 +141,3 @@\n",
-        "   <div class=\"project-preview-panel\" data-live-preview=\"methods\">",
-        "-    <div class=\"project-preview-heading\"><span>Live preview | Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
-        "+    <div class=\"project-preview-heading\"><span>Live preview · Research Methods Studio</span><a class=\"inline-link\" href=\"https://gmoon-code.github.io/research-methods/\">Open the full workspace</a></div>",
-        "     <div class=\"project-preview-before\">"
-      ]
-    },
-    {
-      "path": "teaching-ap-biology.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -24,3 +24,3 @@\n",
-        "   <div class=\"hero-copy\">",
-        "-    <p class=\"meta\">AP Biology | Documented classroom inquiry and proposed instructional follow-up</p>",
-        "+    <p class=\"meta\">AP Biology · Documented classroom inquiry and proposed instructional follow-up</p>",
-        "     <h1>Photosynthetic electron transport and plant function</h1>",
-        "@@ -37,3 +37,3 @@\n",
-        "   <div class=\"teaching-original-prompt\">",
-        "-    <p class=\"meta\">Unit 3 assessment | Wording reproduced in the research manuscript</p>",
-        "+    <p class=\"meta\">Unit 3 assessment · Wording reproduced in the research manuscript</p>",
-        "     <blockquote>Discuss how Bentazon binding at the plastoquinone-binding site of photosystem II inhibits electron transport and can lead to plant death.</blockquote>",
-        "@@ -137,3 +137,3 @@\n",
-        "   <div class=\"teaching-original-prompt\">",
-        "-    <p class=\"meta\">Student-facing extension | Independent analysis</p>",
-        "+    <p class=\"meta\">Student-facing extension · Independent analysis</p>"
-      ]
-    },
-    {
-      "path": "teaching-ap-evolution.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -151,3 +151,3 @@\n",
-        " ",
-        "-<p class=\"teaching-return\"><a href=\"teaching.html\">← Back to Teaching</a> | <a href=\"teaching-ap-biology.html\">A documented assessment inquiry in cellular energetics</a></p>",
-        "+<p class=\"teaching-return\"><a href=\"teaching.html\">← Back to Teaching</a> · <a href=\"teaching-ap-biology.html\">A documented assessment inquiry in cellular energetics</a></p>",
-        " </section>"
-      ]
-    },
-    {
-      "path": "interests.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -56,6 +56,6 @@\n",
-        "       <div class=\"section-head\"><h2>Books and media</h2></div>",
-        "-      <h3 class=\"shelf-heading\">Books</h3><div class=\"media-shelf\"><article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg\" alt=\"Cover of The Hobbit\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>The Hobbit</h4><p class=\"meta\">J. R. R. Tolkien [Fantasy]</p><p>The Shire is what I picture first when I think of <em>The Hobbit</em>. Its green hills and quiet countryside suggest a pace of life closely connected to nature. Tolkien's descriptions make those places vivid enough that I can imagine travelling far beyond my everyday surroundings. I enjoy the adventure as Bilbo encounters unfamiliar landscapes and people, gradually finding courage he did not know he had. What stays with me most, though, is his kindness and thoughtfulness, even as the journey changes him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/\" target=\"_blank\" rel=\"noopener noreferrer\">John D. Rateliff on <em>The Hobbit</em> at the Tolkien Estate<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "-<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780062951465-L.jpg\" alt=\"Cover of I'm Waiting for You\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>I'm Waiting for You</h4><p class=\"meta\">Kim Bo-young [Science fiction]</p><p>What moves me in <em>I'm Waiting for You</em> is how the desire to meet survives sudden changes in plans, difficult circumstances, and criticism from others. Even after their carefully made plans unravel, the letters keep returning to the possibility of meeting again. Kim Bo-young's scientific imagination lets these feelings unfold across extraordinary experiences of time and distance, while the hope and longing remain easy to understand. The final story, “On My Way to You,” is my favourite. I have always loved stories that celebrate love, and I especially appreciate how openly and tenderly this one does so.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://klwave.or.kr/klw/magazines/101/articleView.do\" target=\"_blank\" rel=\"noopener noreferrer\">Kim Bo-young on writing the story<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "-<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780918526526-L.jpg\" alt=\"Cover of Rose\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>Rose</h4><p class=\"meta\">Li-Young Lee [Poetry]</p><p>I return to Li-Young Lee's poems for the rhythm of his lines and the vivid images and emotions they carry. “From Blossoms” is my favourite, especially for the movement of its words and the joy I hear in them. I am also fond of “Persimmons” and the connections Lee traces among language, memory, and family. Growing up, I often helped my parents navigate English while still learning the language myself. Parts of the poem remind me of how difficult it can be to carry meaning between languages, even when the words themselves seem simple.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.poetryfoundation.org/poems/43012/from-blossoms\" target=\"_blank\" rel=\"noopener noreferrer\">Read Li-Young Lee’s “From Blossoms”<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Three book-cover thumbnails are provided by <a href=\"https://openlibrary.org/\">Open Library</a>.</p><h3 class=\"shelf-heading\">Shows</h3><div class=\"media-shelf media-shelf-shows\"><article class=\"media-entry\"><img class=\"media-cover media-logo\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Detective_Conan_logo.svg\" alt=\"Detective Conan series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Detective Conan</h4><p class=\"meta\">Anime [Mystery]</p><p>I enjoy <em>Detective Conan</em> for the different kinds of knowledge its characters bring to solving a mystery. Conan notices connections I would have missed, and following how he works through the clues is part of the pleasure. Dr. Agasa is my favourite character. His cheerfulness and care for Conan and the children make him especially endearing to me. I like that a scientist and inventor can bring so much warmth to the people around him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://tmsanime.com/detective-conan\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series at TMS Entertainment<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "-<article class=\"media-entry\"><img class=\"media-cover media-logo media-logo-inverse\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Dimension_20_logo_white.png\" alt=\"Dimension 20 series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Dimension 20</h4><p class=\"meta\">Actual-play [Fantasy, Comedy]</p><p>One of the things I love about <em>Dimension 20</em> is that I can recognise the themes of a campaign and still have no idea where the story will go. The players build it together, so an unexpected decision or exchange can change what happens next and how the characters develop. I enjoy the diversity of the characters and the different perspectives the cast brings to each situation. I especially enjoy their exchanges around the table, where the cast can make space for a serious moment and then surprise one another with something funny.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.dropout.tv/shows/dimension-20\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series on Dropout<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Series wordmarks for <a href=\"https://commons.wikimedia.org/wiki/File:Detective_Conan_logo.svg\">Detective Conan</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Dimension_20_logo_white.png\">Dimension 20</a> are from Wikimedia Commons.</p>",
-        "+      <h3 class=\"shelf-heading\">Books</h3><div class=\"media-shelf\"><article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg\" alt=\"Cover of The Hobbit\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>The Hobbit</h4><p class=\"meta\">J. R. R. Tolkien · Fantasy</p><p>The Shire is what I picture first when I think of <em>The Hobbit</em>. Its green hills and quiet countryside suggest a pace of life closely connected to nature. Tolkien's descriptions make those places vivid enough that I can imagine travelling far beyond my everyday surroundings. I enjoy the adventure as Bilbo encounters unfamiliar landscapes and people, gradually finding courage he did not know he had. What stays with me most, though, is his kindness and thoughtfulness, even as the journey changes him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/\" target=\"_blank\" rel=\"noopener noreferrer\">John D. Rateliff on <em>The Hobbit</em> at the Tolkien Estate<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "+<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780062951465-L.jpg\" alt=\"Cover of I'm Waiting for You\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>I'm Waiting for You</h4><p class=\"meta\">Kim Bo-young · Science fiction</p><p>What moves me in <em>I'm Waiting for You</em> is how the desire to meet survives sudden changes in plans, difficult circumstances, and criticism from others. Even after their carefully made plans unravel, the letters keep returning to the possibility of meeting again. Kim Bo-young's scientific imagination lets these feelings unfold across extraordinary experiences of time and distance, while the hope and longing remain easy to understand. The final story, “On My Way to You,” is my favourite. I have always loved stories that celebrate love, and I especially appreciate how openly and tenderly this one does so.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://klwave.or.kr/klw/magazines/101/articleView.do\" target=\"_blank\" rel=\"noopener noreferrer\">Kim Bo-young on writing the story<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "+<article class=\"media-entry\"><img class=\"media-cover\" src=\"https://covers.openlibrary.org/b/isbn/9780918526526-L.jpg\" alt=\"Cover of Rose\" width=\"112\" height=\"168\" loading=\"eager\" decoding=\"async\"><div><h4>Rose</h4><p class=\"meta\">Li-Young Lee · Poetry</p><p>I return to Li-Young Lee's poems for the rhythm of his lines and the vivid images and emotions they carry. “From Blossoms” is my favourite, especially for the movement of its words and the joy I hear in them. I am also fond of “Persimmons” and the connections Lee traces among language, memory, and family. Growing up, I often helped my parents navigate English while still learning the language myself. Parts of the poem remind me of how difficult it can be to carry meaning between languages, even when the words themselves seem simple.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.poetryfoundation.org/poems/43012/from-blossoms\" target=\"_blank\" rel=\"noopener noreferrer\">Read Li-Young Lee’s “From Blossoms”<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Three book-cover thumbnails are provided by <a href=\"https://openlibrary.org/\">Open Library</a>.</p><h3 class=\"shelf-heading\">Shows</h3><div class=\"media-shelf media-shelf-shows\"><article class=\"media-entry\"><img class=\"media-cover media-logo\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Detective_Conan_logo.svg\" alt=\"Detective Conan series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Detective Conan</h4><p class=\"meta\">Anime · Mystery</p><p>I enjoy <em>Detective Conan</em> for the different kinds of knowledge its characters bring to solving a mystery. Conan notices connections I would have missed, and following how he works through the clues is part of the pleasure. Dr. Agasa is my favourite character. His cheerfulness and care for Conan and the children make him especially endearing to me. I like that a scientist and inventor can bring so much warmth to the people around him.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://tmsanime.com/detective-conan\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series at TMS Entertainment<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article>",
-        "+<article class=\"media-entry\"><img class=\"media-cover media-logo media-logo-inverse\" src=\"https://commons.wikimedia.org/wiki/Special:FilePath/Dimension_20_logo_white.png\" alt=\"Dimension 20 series wordmark\" width=\"112\" height=\"88\" loading=\"eager\" decoding=\"async\"><div><h4>Dimension 20</h4><p class=\"meta\">Actual-play · Fantasy · Comedy</p><p>One of the things I love about <em>Dimension 20</em> is that I can recognise the themes of a campaign and still have no idea where the story will go. The players build it together, so an unexpected decision or exchange can change what happens next and how the characters develop. I enjoy the diversity of the characters and the different perspectives the cast brings to each situation. I especially enjoy their exchanges around the table, where the cast can make space for a serious moment and then surprise one another with something funny.</p><p class=\"media-explore\"><span class=\"media-explore-label\">Explore further</span><a href=\"https://www.dropout.tv/shows/dimension-20\" target=\"_blank\" rel=\"noopener noreferrer\">Explore the series on Dropout<span class=\"new-tab-note\"> (opens in a new tab)</span></a></p></div></article></div><p class=\"media-cover-source\">Series wordmarks for <a href=\"https://commons.wikimedia.org/wiki/File:Detective_Conan_logo.svg\">Detective Conan</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Dimension_20_logo_white.png\">Dimension 20</a> are from Wikimedia Commons.</p>",
-        "     </section>"
-      ]
-    },
-    {
-      "path": "cv.html",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -137,3 +137,3 @@\n",
-        "         <div class=\"resume-entry-heading\"><h3>Bachelor of Science</h3><span class=\"resume-date\">Nov 2020</span></div>",
-        "-        <p class=\"resume-institution\">University of British Columbia | Major in Biology, Minor in Biochemistry</p>",
-        "+        <p class=\"resume-institution\">University of British Columbia · Major in Biology, Minor in Biochemistry</p>",
-        "       </div>",
-        "@@ -148,3 +148,3 @@\n",
-        "         <div class=\"resume-entry-heading\"><h3>Scoping Review of Multilingual Learners’ Science Understanding</h3><span class=\"resume-date\">2026</span></div>",
-        "-        <p class=\"resume-citation\"><em>Manuscript under review</em> | Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
-        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Evidence routes and validity risk in claims about multilingual learners’ science understanding in secondary science: A scoping review</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/kznvj_v1\">https://doi.org/10.35542/osf.io/kznvj_v1</a></p>",
-        "         <ul class=\"resume-bullets\">",
-        "@@ -157,3 +157,3 @@\n",
-        "         <div class=\"resume-entry-heading\"><h3>Classroom Action Research in Biology</h3><span class=\"resume-date\">2026</span></div>",
-        "-        <p class=\"resume-citation\"><em>Manuscript under review</em> | Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>",
-        "+        <p class=\"resume-citation\"><em>Manuscript under review</em> · Moon, Y. E. (2026). <em>Reconsidering assessment evidence and practitioner judgment through classroom action research in biology</em>. OSF Preprints. <a href=\"https://doi.org/10.35542/osf.io/4nj9r\">https://doi.org/10.35542/osf.io/4nj9r</a></p>"
+        "@@ -23,12 +23,13 @@\n",
+        " .site-nav a[href=\"updates.html\"]::before{",
+        "-  content:\"*NEW\";",
+        "+  content:\"NEW\";",
+        "   position:absolute;",
+        "   bottom:calc(100% + 2px);",
+        "-  left:-6px;",
+        "+  left:50%;",
+        "+  transform:translateX(-50%);",
+        "   color:#b4232b;",
+        "   font-family:Arial,Helvetica,sans-serif;",
+        "-  font-size:10px;",
+        "-  font-weight:500;",
+        "+  font-size:8px;"
       ]
     },
     {
@@ -311,6 +192,7 @@
           "category": "links",
           "sourceModifiedSinceAudit": [
             "research-scoping.html",
+            "site-theme.css",
             "story-method.html",
             "teaching-ap-biology.html",
             "teaching-ap-evolution.html",
@@ -318,9 +200,33 @@
           ]
         },
         {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "site-theme.css"
+          ]
+        },
+        {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
-            "research-scoping.html"
+            "site-theme.css"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "site-theme.css"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "site-theme.css"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "site-theme.css"
           ]
         }
       ]
@@ -336,7 +242,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47956231825",
-  "run_sha": "55b62f47849ef32954aee9d55ffcdb854e72bc8e",
+  "workflow_run_id": "47959009435",
+  "run_sha": "bafe086e18caef5fbed3de23200e7f766937775a",
   "exit_code": "1"
 }
