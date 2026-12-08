@@ -26,3 +26,10 @@
  .moon-format .figure-full-size a:focus-visible{outline:2px solid #111;outline-offset:3px}
 }
 @media print{.moon-format .figure-full-size{display:none!important}}
+
+/* U13: preserve readable column headings and natural word wrapping. */
+.moon-format .table-scroll table.interaction-contributions{min-width:580px;table-layout:fixed;}
+.moon-format table.interaction-contributions :is(th,td){overflow-wrap:normal;word-break:normal;}
+.moon-format table.interaction-contributions th:nth-child(1){width:16%;white-space:nowrap;}
+.moon-format table.interaction-contributions th:nth-child(2){width:32%;}
+.moon-format table.interaction-contributions th:nth-child(3){width:52%;}
