@@ -17,3 +17,12 @@
 .moon-format iframe{display:block;width:100%;border:0;}
 @media(max-width:480px){.moon-format th,.moon-format td{padding:.4rem .35rem;}.moon-format .figure-note,.moon-format .table-note{font-size:.85rem;}}
 @media print{.moon-format figure,.moon-format table{break-inside:avoid;}}
+
+/* Keep the full overview, with a direct vector view for narrow-screen readers. */
+.moon-format .figure-full-size{display:none}
+@media(max-width:600px){
+ .moon-format .figure-full-size{display:block;text-align:right;font-size:.85rem;line-height:1.45;margin:-.25rem 0 .7rem;}
+ .moon-format .figure-full-size a{color:#111;text-decoration:underline;text-underline-offset:3px}
+ .moon-format .figure-full-size a:focus-visible{outline:2px solid #111;outline-offset:3px}
+}
+@media print{.moon-format .figure-full-size{display:none!important}}
