@@ -1,12 +1,12 @@
 {
-  "sourceHead": "c8dd54145d48ae08c0503da9b0d2b746715bee4f",
+  "sourceHead": "db7cf31d7e96b29c3a4cdfd0fd534638c31c15d7",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 24,
+  "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-c8dd54145d48",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-db7cf31d7e96",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -62,36 +62,30 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "47962502827",
-      "head_sha": "a9641bee8a0ac865d17baf6f293ee09d7e171a8f",
+      "run": "47963688303",
+      "head_sha": "c8dd54145d48ae08c0503da9b0d2b746715bee4f",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": 1
       }
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "47962502895",
-      "head_sha": "a9641bee8a0ac865d17baf6f293ee09d7e171a8f",
+      "run": "47963688009",
+      "head_sha": "c8dd54145d48ae08c0503da9b0d2b746715bee4f",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "47962502751",
-      "head_sha": "a9641bee8a0ac865d17baf6f293ee09d7e171a8f",
+      "run": "47963688285",
+      "head_sha": "c8dd54145d48ae08c0503da9b0d2b746715bee4f",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -136,24 +130,6 @@
       ]
     },
     {
-      "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "site-theme.css"
-      ]
-    },
-    {
       "category": "interactions",
       "sourceModifiedSinceAudit": [
         "site-theme.css"
@@ -162,30 +138,6 @@
   ],
   "pass": false,
   "errors": [
-    {
-      "path": "site-theme.css",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -27,7 +27,6 @@\n",
-        "   left:-4.5px;",
-        "-  color:#e91616;",
-        "+  color:#d62828;",
-        "   font-family:Arial,Helvetica,sans-serif;",
-        "   font-size:10px;",
-        "-  font-weight:900;",
-        "-  -webkit-text-stroke:.2px currentColor;",
-        "+  font-weight:700;",
-        "   line-height:1;",
-        "@@ -37,3 +36,3 @@\n",
-        " }",
-        "-html[data-moon-theme=\"dark\"] .site-nav a[href=\"updates.html\"]::before{color:#ff6969}",
-        "+html[data-moon-theme=\"dark\"] .site-nav a[href=\"updates.html\"]::before{color:#ff9696}"
-      ]
-    },
     {
       "sourceDrift": [
         {
@@ -201,24 +153,6 @@
         },
         {
           "category": "external",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "site-theme.css"
-          ]
-        },
-        {
-          "category": "typography",
           "sourceModifiedSinceAudit": [
             "site-theme.css"
           ]
@@ -242,7 +176,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "47963688240",
-  "run_sha": "c8dd54145d48ae08c0503da9b0d2b746715bee4f",
+  "workflow_run_id": "47983119259",
+  "run_sha": "db7cf31d7e96b29c3a4cdfd0fd534638c31c15d7",
   "exit_code": "1"
 }
