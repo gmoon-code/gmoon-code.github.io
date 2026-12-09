@@ -1,12 +1,12 @@
 {
-  "sourceHead": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
+  "sourceHead": "2f94a240c0c493c7d5f64f7202b27c813f0c8b8b",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-6cdf1ba77aed",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-2f94a240c0c4",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -24,16 +24,16 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "48233110669",
-      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
+      "run": "48236474656",
+      "head_sha": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
       "exit": "0",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 42
+        "issues": 41
       },
       "counts": {
-        "reachable": 78,
-        "unverified": 42
+        "reachable": 79,
+        "unverified": 41
       }
     },
     "metadata": {
@@ -53,8 +53,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "48233110515",
-      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
+      "run": "48236474963",
+      "head_sha": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -73,8 +73,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "48232452502",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48236474666",
+      "head_sha": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -114,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "48236474646",
-  "run_sha": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
+  "workflow_run_id": "48236533132",
+  "run_sha": "2f94a240c0c493c7d5f64f7202b27c813f0c8b8b",
   "exit_code": "1"
 }
