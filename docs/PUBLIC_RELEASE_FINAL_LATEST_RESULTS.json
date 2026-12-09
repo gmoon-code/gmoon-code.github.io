@@ -1,12 +1,12 @@
 {
-  "sourceHead": "97aa336fecbf6429ac1501fc9d776539aee65f62",
+  "sourceHead": "6fcbdf06f44ca3324e2ce2311c77d0ea8fbae4e6",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-97aa336fecbf",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-6fcbdf06f44c",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -114,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "48021934613",
-  "run_sha": "97aa336fecbf6429ac1501fc9d776539aee65f62",
+  "workflow_run_id": "48197275632",
+  "run_sha": "6fcbdf06f44ca3324e2ce2311c77d0ea8fbae4e6",
   "exit_code": "1"
 }
