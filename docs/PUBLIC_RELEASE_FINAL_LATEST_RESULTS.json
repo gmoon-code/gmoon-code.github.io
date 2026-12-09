@@ -1,12 +1,12 @@
 {
-  "sourceHead": "37a43c467126b42ab7a179c64bcf397762eeecc9",
+  "sourceHead": "fd680fa01c026911e54679ce1875ad028ce6f47c",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-37a43c467126",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-fd680fa01c02",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,8 +14,8 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "48232452552",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48233110576",
+      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
       "exit": "1",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -24,16 +24,16 @@
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "48232452590",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48233110669",
+      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
       "exit": "0",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 41
+        "issues": 42
       },
       "counts": {
-        "reachable": 79,
-        "unverified": 41
+        "reachable": 78,
+        "unverified": 42
       }
     },
     "metadata": {
@@ -53,8 +53,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "48232452547",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48233110515",
+      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -63,8 +63,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "48232452507",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48233110537",
+      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -84,8 +84,8 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "48232452585",
-      "head_sha": "85da639bd69305bda7c76f1c02123a275b317889",
+      "run": "48233110569",
+      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -114,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "48233110572",
-  "run_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
+  "workflow_run_id": "48233208751",
+  "run_sha": "fd680fa01c026911e54679ce1875ad028ce6f47c",
   "exit_code": "1"
 }
