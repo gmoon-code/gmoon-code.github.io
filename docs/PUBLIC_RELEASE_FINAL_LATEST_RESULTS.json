@@ -1,12 +1,12 @@
 {
-  "sourceHead": "2f94a240c0c493c7d5f64f7202b27c813f0c8b8b",
+  "sourceHead": "ee1ba6e1d2471e9db07e7d9e8f5062704e10e552",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-2f94a240c0c4",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-ee1ba6e1d247",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -84,8 +84,8 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "48233110569",
-      "head_sha": "37a43c467126b42ab7a179c64bcf397762eeecc9",
+      "run": "48236474652",
+      "head_sha": "6cdf1ba77aed0f69ea88f56d9637e6672e514c53",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -114,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "48236533132",
-  "run_sha": "2f94a240c0c493c7d5f64f7202b27c813f0c8b8b",
+  "workflow_run_id": "48237570267",
+  "run_sha": "ee1ba6e1d2471e9db07e7d9e8f5062704e10e552",
   "exit_code": "1"
 }
