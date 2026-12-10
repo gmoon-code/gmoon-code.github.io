@@ -9,6 +9,8 @@ on:
       - "site-theme.css"
       - "appearance.js"
       - "scripts/audit-site-reflow.py"
+      - "scripts/audit-zoom-reflow.py"
+      - "moon-free-responsive.js"
       - ".github/workflows/audit-site-reflow.yml"
   workflow_dispatch:
 permissions:
@@ -33,7 +35,10 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/s4-site-http.log 2>&1 &
           set +e
           python scripts/audit-site-reflow.py 2>&1 | tee s4-accessibility.log
-          code=${PIPESTATUS[0]}
+          axe_code=${PIPESTATUS[0]}
+          python scripts/audit-zoom-reflow.py 2>&1 | tee -a s4-accessibility.log
+          zoom_code=${PIPESTATUS[0]}
+          code=$((axe_code != 0 || zoom_code != 0))
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           exit "$code"
       - name: Publish compact result
@@ -47,6 +52,10 @@ jobs:
           from pathlib import Path
           p=Path("accessibility-reflow-output/summary.json")
           s=json.loads(p.read_text()) if p.exists() else {"failures":[{"error":"script failed to produce summary"}]}
+          z=Path("accessibility-reflow-output/zoom/summary.json")
+          if z.exists():
+              zoom=json.loads(z.read_text())
+              s["zoom_reflow"]={k:zoom[k] for k in ("pages","cases","failedCases","failures")}
           s.update(workflow_run_id=os.getenv("GITHUB_RUN_ID"),head_sha=os.getenv("GITHUB_SHA"),exit_code=os.getenv("CODE"))
           Path("docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json").write_text(json.dumps(s,indent=2,ensure_ascii=False)+"\n")
           PY

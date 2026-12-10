@@ -1,27 +1,26 @@
-/* Restore the source reading order on phone and tablet screens without changing
-   free-positioned desktop coordinates. No credentials or external calls. */
+/* Keep public Home content in the source reading order at every width.
+   Restore editor coordinates only in explicit free-edit mode. No external calls. */
 (function(){
   "use strict";
   const media=window.matchMedia("(max-width:1140px)");
   const PREFIX="moon-free-slot:";
   const detachedPlaceholders=new Map();
-  // The homepage stores two photographs in a desktop free-positioned layer.
-  // Relocate the original nodes on narrow screens rather than cloning them,
-  // preserving their alt text, bytes, and editability in a single source.
+  // Home photo nodes are in their actual sections in the published source.
+  // Keep the original nodes and restore their editor layer only in free mode.
   let homePhotos=null;
   function arrangeHomePhotos(main){
     if(!main?.classList.contains("home-page"))return;
     const targetLayer=[...main.children].find(node=>node.hasAttribute?.("data-moon-v2-added-layer"));
     if(!targetLayer)return;
     if(!homePhotos){
-      const images=[...targetLayer.children].filter(node=>node.tagName==="IMG"&&node.hasAttribute("data-moon-v2-added-id"));
+      const images=["c2e948d6-fbe2-4cef-96df-725095eb0139","10954918-6ea3-4b9e-b6b1-b86e4ac50f97"].map(id=>main.querySelector(`img[data-moon-v2-added-id="${id}"]`)).filter(Boolean);
       if(images.length!==2)return;
       homePhotos={layer:targetLayer,portrait:images[0],performance:images[1]};
     }
     const hero=main.querySelector(".home-intro");
     const outside=main.querySelector(".home-outside-grid");
     if(!hero||!outside)return;
-    const mobile=media.matches&&!document.documentElement.classList.contains("moon-free-mode");
+    const mobile=!document.documentElement.classList.contains("moon-free-mode");
     if(mobile){
       if(homePhotos.portrait.parentNode!==hero)hero.append(homePhotos.portrait);
       if(homePhotos.performance.parentNode!==outside)outside.append(homePhotos.performance);
@@ -30,27 +29,15 @@
       if(homePhotos.performance.parentNode!==homePhotos.layer)homePhotos.layer.append(homePhotos.performance);
     }
   }
-  // The desktop performance image is absolute for editing, but visitors need
-  // it centred in its actual section even when preceding paragraphs reflow.
   function alignPerformancePhoto(main){
-    if(!main?.classList.contains("home-page")||!homePhotos)return;
-    const photo=homePhotos.performance;
-    if(media.matches||document.documentElement.classList.contains("moon-free-mode")){
-      photo.style.removeProperty("top");
-      return;
-    }
-    const section=main.querySelector("#outside-school");
-    if(!section)return;
-    const sectionBox=section.getBoundingClientRect();
-    const mainBox=main.getBoundingClientRect();
-    const photoBox=photo.getBoundingClientRect();
-    if(!sectionBox.height||!photoBox.height)return;
-    const centeredTop=sectionBox.top-mainBox.top+(sectionBox.height-photoBox.height)/2;
-    photo.style.setProperty("top",Math.round(centeredTop*100)/100+"px","important");
+    // Previous visitor layout used a computed top offset. Clear it; in-flow
+    // reading layout or saved editor geometry now supplies the position.
+    if(main?.classList.contains("home-page")&&homePhotos)
+      homePhotos.performance.style.removeProperty("top");
   }
   function reserveHeight(){
-    if(media.matches)return;
     const main=document.querySelector("main");
+    if(media.matches||(main?.classList.contains("home-page")&&!document.documentElement.classList.contains("moon-free-mode")))return;
     const layer=main&&[...main.children].find(node=>node.classList.contains("moon-free-layer"));
     if(!layer)return;
     let lowest=0;
@@ -70,6 +57,7 @@
     const main=document.querySelector("main");
     const layer=main&&[...main.children].find(element=>element.classList.contains("moon-free-layer"));
     if(!layer)return;
+    const flow=!document.documentElement.classList.contains("moon-free-mode")&&(media.matches||main.classList.contains("home-page"));
     const markers=new Map();
     const walker=document.createTreeWalker(main,NodeFilter.SHOW_COMMENT);
     while(walker.nextNode()){
@@ -83,14 +71,14 @@
     }
     for(const [slot,placeholder] of detachedPlaceholders){
       const marker=markers.get(slot);
-      if(media.matches)placeholder.remove();
+      if(flow)placeholder.remove();
       else if(marker?.parentNode&&placeholder.nextSibling!==marker)
         marker.parentNode.insertBefore(placeholder,marker);
     }
     const objects=[...main.querySelectorAll(".moon-free-absolute[data-moon-free-slot]")];
     for(const node of objects){
       const marker=markers.get(node.getAttribute("data-moon-free-slot"));
-      if(media.matches&&marker&&marker.parentNode){
+      if(flow&&marker&&marker.parentNode){
         if(node.nextSibling!==marker)marker.parentNode.insertBefore(node,marker);
       }else{
         // Keep the published Home introduction before its action links in
@@ -136,8 +124,9 @@
   });
   // Appearance changes can alter text wrapping and the section's height.
   // Re-centre the visitor image when Light/Dark/System or editor mode changes.
-  const appearanceObserver=new MutationObserver(()=>{
-    alignPerformancePhoto(document.querySelector("main"));
+  const appearanceObserver=new MutationObserver(records=>{
+    if(records.some(record=>record.attributeName==="class"))rearrange();
+    else alignPerformancePhoto(document.querySelector("main"));
   });
   appearanceObserver.observe(document.documentElement,{
     attributes:true,attributeFilter:["data-moon-theme","class"]

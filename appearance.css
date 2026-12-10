@@ -400,3 +400,20 @@ html[data-moon-theme="dark"] .teaching-bio-case .teaching-step-code{
     width:100%;
   }
 }
+
+
+/* At intermediate effective widths (including browser zoom), let the
+   navigation wrap before the brand and appearance controls collide. */
+@media screen and (min-width:901px) and (max-width:1140px){
+  html:not(.moon-free-mode) .topbar-inner:has(>.moon-appearance){
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto;align-items:center;
+    gap:10px 20px;min-height:0;padding:12px 0;
+  }
+  html:not(.moon-free-mode) .topbar-inner>.brand{grid-column:1;grid-row:1}
+  html:not(.moon-free-mode) .topbar-inner>.moon-appearance{grid-column:2;grid-row:1}
+  html:not(.moon-free-mode) .topbar-inner>.site-nav{
+    grid-column:1/-1;grid-row:2;width:100%;min-width:0;
+    justify-content:flex-start;flex-wrap:wrap;gap:clamp(12px,2.5vw,22px);
+  }
+}
