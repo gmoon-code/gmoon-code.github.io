@@ -28,6 +28,68 @@
   function clearVisitor() {
     try { localStorage.removeItem(VISITOR_KEY); } catch (e) {}
   }
+  /* Fixed event names only; never attach link URLs, text, form values or identifiers. */
+  function mountEngagement() {
+    if (window.__moonEngagementMounted) return;
+    window.__moonEngagementMounted = true;
+    var article = /^\/update-u[0-9]{2,6}\.html$/.test(location.pathname)
+      ? document.querySelector("article.reading") : null;
+    var ownWorks = ["/10.35542/osf.io/kznvj_v1", "/10.35542/osf.io/4nj9r"];
+    var sentScroll = new Set();
+    var count = 0;
+    function emit(name) {
+      if (window.__moonAnalyticsConsentDenied || privacySignal() || read() !== "accepted" ||
+          count >= 30 || !window.insightflare || typeof window.insightflare.track !== "function") return false;
+      try {
+        window.insightflare.track(name);
+        count++;
+        return true;
+      } catch (e) { return false; }
+    }
+    function handleClick(event) {
+      if (event.isTrusted !== true || (event.type === "auxclick" && event.button !== 1)) return;
+      var target = event.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (location.pathname === "/cv.html" && target.closest("button.resume-print")) {
+        emit("cv_print_pdf_click");
+        return;
+      }
+      var link = target.closest("a[href]");
+      if (!link) return;
+      var url;
+      try { url = new URL(link.href, location.href); } catch (e) { return; }
+      if (url.protocol !== "https:" && url.protocol !== "http:") return;
+      var doi = /^(doi\.org|dx\.doi\.org)$/.test(url.hostname.toLowerCase());
+      var doiPath = url.pathname.toLowerCase().replace(/\/$/, "");
+      if (doi && ownWorks.indexOf(doiPath) !== -1) {
+        emit("publication_link_click");
+      } else if (doi && (location.pathname === "/research.html" || location.pathname === "/cv.html" || (article && article.contains(link)))) {
+        emit("reference_doi_click");
+      } else if (article && article.contains(link) && url.origin !== location.origin) {
+        emit("article_source_link_click");
+      }
+    }
+    document.addEventListener("click", handleClick, true);
+    document.addEventListener("auxclick", handleClick, true);
+    if (article) {
+      var initialScroll = window.scrollY || 0;
+      var previousScroll = initialScroll;
+      function scrollProgress() {
+        var y = window.scrollY || 0;
+        var downward = y > previousScroll;
+        previousScroll = y;
+        if (!downward || y < initialScroll + 24 || document.visibilityState !== "visible") return;
+        var rect = article.getBoundingClientRect();
+        var viewport = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.height <= viewport || rect.height <= 0) return;
+        var depth = Math.max(0, Math.min(1, (viewport - rect.top) / rect.height));
+        [50, 90].forEach(function (pct) {
+          if (depth >= pct / 100 && !sentScroll.has(pct) && emit("article_scroll_" + pct)) sentScroll.add(pct);
+        });
+      }
+      window.addEventListener("scroll", scrollProgress, {passive:true});
+    }
+  }
   function load() {
     if (loaded || window.__moonAnalyticsConsentDenied || privacySignal() || read() !== "accepted") return;
     loaded = true;
@@ -36,6 +98,7 @@
     script.async = true;
     script.setAttribute("data-analytics-consent-key", KEY);
     script.referrerPolicy = "no-referrer";
+    script.onload = mountEngagement;
     script.onerror = function () { loaded = false; script.remove(); };
     document.head.appendChild(script);
   }

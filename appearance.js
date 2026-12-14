@@ -114,7 +114,7 @@
     var choice;
     try { choice = localStorage.getItem("moon-analytics-consent-v1"); } catch (e) { return; }
     if (choice === null || choice === "basic" || choice === "accepted") load("/portfolio-aggregate.js?v=20261214-2");
-    if (choice === "accepted") load("/portfolio-analytics.js?v=20261214-1");
+    if (choice === "accepted") load("/portfolio-analytics.js?v=20261214-3");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
   else mount();
