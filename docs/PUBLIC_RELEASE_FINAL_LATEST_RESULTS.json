@@ -1,12 +1,12 @@
 {
-  "sourceHead": "d6243b7c2666e6f858fc4f2adc2b15753d04c03f",
+  "sourceHead": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-d6243b7c2666",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bca00351afcd",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "49225331690",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "1",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "problems": 17
       }
@@ -27,7 +29,9 @@
       "run": "49225331892",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "issues": 42
       },
@@ -56,7 +60,9 @@
       "run": "49225331736",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "failures": 1
       }
@@ -66,7 +72,9 @@
       "run": "49225331712",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -76,7 +84,9 @@
       "run": "49225331665",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -87,7 +97,9 @@
       "run": "49225331623",
       "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -100,22 +112,99 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [],
+  "sourceDriftSinceAudits": [
+    {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    },
+    {
+      "category": "reflow",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "appearance.js"
+      ]
+    }
+  ],
   "pass": false,
   "errors": [
     {
-      "path": "index.html",
+      "path": "appearance.js",
       "errors": [
         "deployed bytes differ from checked-out production source"
       ],
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -74,3 +74,3 @@\n",
-        "     <h1>Ye Eun Moon</h1>",
-        "-    <p class=\"home-lead studio-unrestricted-size moon-free-object moon-free-absolute\" data-site-resize-original=\"{&quot;all&quot;:{&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;,&quot;min-height&quot;:&quot;&quot;,&quot;max-width&quot;:&quot;&quot;,&quot;margin-left&quot;:&quot;&quot;,&quot;margin-top&quot;:&quot;&quot;,&quot;object-fit&quot;:&quot;&quot;,&quot;display&quot;:&quot;&quot;,&quot;border-top-width&quot;:&quot;&quot;,&quot;border-top-style&quot;:&quot;&quot;,&quot;border-right-width&quot;:&quot;&quot;,&quot;border-right-style&quot;:&quot;&quot;,&quot;border-bottom-width&quot;:&quot;&quot;,&quot;border-bottom-style&quot;:&quot;&quot;,&quot;border-left-width&quot;:&quot;&quot;,&quot;border-left-style&quot;:&quot;&quot;,&quot;--studio-size-desktop-width&quot;:&quot;&quot;,&quot;--studio-size-desktop-height&quot;:&quot;&quot;,&quot;--studio-size-tablet-width&quot;:&quot;&quot;,&quot;--studio-size-tablet-height&quot;:&quot;&quot;,&quot;--studio-size-phone-width&quot;:&quot;&quot;,&quot;--studio-size-phone-height&quot;:&quot;&quot;,&quot;__hadFreeSize&quot;:false}}\" style=\"margin-bottom: 0px; --studio-size-desktop-width: 640px !important; font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 23px; font-weight: 400; line-height: 32.89px; text-align: start; translate: none; --moon-page-x: 0px; --moon-page-y: 188px; left: 0px; top: 188px; --moon-free-width: 651px; --moon-free-height: 362px; width: 651px; height: 362px; min-height: 362px; max-width: none; box-sizing: border-box;\" data-moon-free-footprint=\"%7B%22w%22%3A640%2C%22h%22%3A361.6%2C%22display%22%3A%22block%22%2C%22marginTop%22%3A%220px%22%2C%22marginRight%22%3A%220px%22%2C%22marginBottom%22%3A%220px%22%2C%22marginLeft%22%3A%220px%22%2C%22gridColumn%22%3A%22auto%22%2C%22gridRow%22%3A%22auto%22%2C%22gridArea%22%3A%22auto%22%2C%22flex%22%3A%220%201%20auto%22%2C%22order%22%3A%220%22%2C%22alignSelf%22%3A%22auto%22%2C%22justifySelf%22%3A%22auto%22%2C%22float%22%3A%22none%22%2C%22clear%22%3A%22none%22%2C%22verticalAlign%22%3A%22baseline%22%7D\" data-moon-free-slot=\"f1\">Hello!&nbsp;<br>I teach secondary biology and chemistry. Studying students' scientific explanations has made me more attentive to how educators interpret their understanding and how those interpretations shape what receives attention. I am interested in whose knowledge and questions are recognized in science learning, how students' contributions influence the direction of inquiry, and how educators develop their practices. These questions guide my growing interest in science education research, with a particular interest in justice-oriented approaches to teaching and learning.</p>",
-        "+    <p class=\"home-lead studio-unrestricted-size moon-free-object moon-free-absolute\" data-site-resize-original=\"{&quot;all&quot;:{&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;,&quot;min-height&quot;:&quot;&quot;,&quot;max-width&quot;:&quot;&quot;,&quot;margin-left&quot;:&quot;&quot;,&quot;margin-top&quot;:&quot;&quot;,&quot;object-fit&quot;:&quot;&quot;,&quot;display&quot;:&quot;&quot;,&quot;border-top-width&quot;:&quot;&quot;,&quot;border-top-style&quot;:&quot;&quot;,&quot;border-right-width&quot;:&quot;&quot;,&quot;border-right-style&quot;:&quot;&quot;,&quot;border-bottom-width&quot;:&quot;&quot;,&quot;border-bottom-style&quot;:&quot;&quot;,&quot;border-left-width&quot;:&quot;&quot;,&quot;border-left-style&quot;:&quot;&quot;,&quot;--studio-size-desktop-width&quot;:&quot;&quot;,&quot;--studio-size-desktop-height&quot;:&quot;&quot;,&quot;--studio-size-tablet-width&quot;:&quot;&quot;,&quot;--studio-size-tablet-height&quot;:&quot;&quot;,&quot;--studio-size-phone-width&quot;:&quot;&quot;,&quot;--studio-size-phone-height&quot;:&quot;&quot;,&quot;__hadFreeSize&quot;:false}}\" style=\"margin-bottom: 0px; --studio-size-desktop-width: 640px !important; font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 23px; font-weight: 400; line-height: 32.89px; text-align: start; translate: none; --moon-page-x: 0px; --moon-page-y: 188px; left: 0px; top: 188px; --moon-free-width: 651px; --moon-free-height: 362px; width: 651px; height: 362px; min-height: 362px; max-width: none; box-sizing: border-box;\" data-moon-free-footprint=\"%7B%22w%22%3A640%2C%22h%22%3A361.6%2C%22display%22%3A%22block%22%2C%22marginTop%22%3A%220px%22%2C%22marginRight%22%3A%220px%22%2C%22marginBottom%22%3A%220px%22%2C%22marginLeft%22%3A%220px%22%2C%22gridColumn%22%3A%22auto%22%2C%22gridRow%22%3A%22auto%22%2C%22gridArea%22%3A%22auto%22%2C%22flex%22%3A%220%201%20auto%22%2C%22order%22%3A%220%22%2C%22alignSelf%22%3A%22auto%22%2C%22justifySelf%22%3A%22auto%22%2C%22float%22%3A%22none%22%2C%22clear%22%3A%22none%22%2C%22verticalAlign%22%3A%22baseline%22%7D\" data-moon-free-slot=\"f1\">Hello!&nbsp;<br>I teach secondary biology and chemistry. Studying students' scientific explanations has made me more attentive to how educators interpret their understanding and how those interpretations shape what receives attention. I am interested in whose knowledge and questions are recognized in science learning, how students' contributions influence the direction of inquiry, and how educators develop their practices. These questions guide my growing interest in justice-oriented science education, particularly the relationships between recognition, educational authority, and opportunities for participation.</p>",
-        "     <!--moon-free-slot:f1--><div class=\"moon-free-placeholder\" data-moon-free-placeholder=\"f1\" aria-hidden=\"true\" style=\"display: block; box-sizing: border-box; width: 640px !important; height: 361.6px !important; min-width: 0px; min-height: 0px; max-width: none !important; max-height: none !important; margin: 0px; flex: 0 1 auto; order: 0; vertical-align: baseline; visibility: hidden; pointer-events: none;\"></div>"
+        "@@ -116,3 +116,3 @@\n",
+        "     if (choice === null || choice === \"basic\" || choice === \"accepted\") load(\"/portfolio-aggregate.js?v=20261214-2\");",
+        "-    if (choice === \"accepted\") load(\"/portfolio-analytics.js?v=20261214-3\");",
+        "+    if (choice === \"accepted\") load(\"/portfolio-analytics.js?v=20261214-1\");",
+        "   }"
+      ]
+    },
+    {
+      "sourceDrift": [
+        {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        },
+        {
+          "category": "reflow",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "appearance.js"
+          ]
+        }
       ]
     },
     {
@@ -129,7 +218,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "49225400614",
-  "run_sha": "d6243b7c2666e6f858fc4f2adc2b15753d04c03f",
+  "workflow_run_id": "49225680003",
+  "run_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
   "exit_code": "1"
 }
