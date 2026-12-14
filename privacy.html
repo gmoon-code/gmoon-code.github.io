@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy and analytics | Ye Eun Moon</title>
 <style>
-body{max-width:44rem;margin:3rem auto;padding:0 1.25rem;font:1rem/1.65 system-ui,sans-serif;color:#222;background:#fff}button{font:inherit;margin:.25rem .5rem .25rem 0;padding:.4rem .8rem}a{color:inherit}h1{line-height:1.2}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(prefers-color-scheme:dark){body{color:#eee;background:#191919}}
+body{max-width:44rem;margin:3rem auto;padding:0 1.25rem;font:1rem/1.65 system-ui,sans-serif;color:#222;background:#fff}button{font:inherit;margin:.25rem .5rem .25rem 0;padding:.4rem .8rem}a{color:inherit}h1,h2{line-height:1.2}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(prefers-color-scheme:dark){body{color:#eee;background:#191919}}
 </style>
-<script defer src="analytics-preferences.js"></script>
+<script defer src="analytics-preferences.js?v=20261214-2"></script>
 </head>
-<body>
-<main>
+<body><main>
 <p><a href="./">Back to website</a></p>
 <h1>Privacy and analytics</h1>
-<p>Optional website analytics help me understand readership. Analytics are off unless you choose to enable them. Your decision does not affect access to the website.</p>
-<p>If enabled, InsightFlare, hosted on Cloudflare, processes page visits, approximate location, referral sources, browser and device information, and engagement events. In some regions it stores a random identifier in your browser to recognise repeat visits. Analytics reports are private and are not used for advertising. Browser privacy signals (Do Not Track or Global Privacy Control) take precedence over your choice.</p>
-<p>You can withdraw permission here at any time. This stops new collection and removes the browser identifier where browser storage is available. Previously collected information is unaffected by changing your preference. Automatic expiry of detailed analytics records is not currently configured; you may contact me with a privacy or deletion request. For questions about privacy, please use the <a href="contact.html">contact page</a>.</p>
-<p id="analytics-status" role="status">Analytics are off unless enabled.</p>
-<button type="button" id="analytics-accept">Enable analytics</button>
-<button type="button" id="analytics-decline">Disable analytics</button>
+<h2>Basic readership statistics</h2>
+<p>This website uses basic audience measurement to understand which public pages are read. It counts page loads by day and separately totals approximate countries by month. The basic collector does not save IP addresses, individual visit records, browser identifiers, referral URLs or browsing histories. Cloudflare, the hosting provider for the analytics service, processes network information when handling requests and may process it in other countries. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>. These statistics do not identify unique readers and are not used for advertising.</p>
+<h2>Optional detailed analytics</h2>
+<p>You can separately choose to enable detailed InsightFlare analytics, hosted on Cloudflare. If enabled, it processes page visits, approximate location, referral sources, device and browser information, and engagement events. In some regions, a random browser identifier is stored to recognise repeat visits. Aggregate statistics are retained for historical readership comparisons. Detailed records do not currently expire automatically.</p>
+<h2>Your preferences</h2>
+<p>Basic measurement is enabled by default when the service is available, unless you decline. Detailed measurement requires your permission. Neither is required to use this website. Do Not Track and Global Privacy Control take precedence. Changing your preference stops the corresponding future collection on this browser and removes the detailed browser identifier where storage is available; it does not erase previously collected information.</p>
+<p id="analytics-status" role="status">Checking your analytics preference.</p>
+<button type="button" id="analytics-basic">Basic statistics only</button>
+<button type="button" id="analytics-accept">Enable detailed analytics</button>
+<button type="button" id="analytics-decline">Disable all analytics</button>
+<p>For questions about privacy or requests concerning previously collected information, please use the <a href="contact.html">contact page</a>.</p>
 <noscript><p>JavaScript is disabled; analytics cannot run.</p></noscript>
-</main>
-</body>
-</html>
+</main></body></html>

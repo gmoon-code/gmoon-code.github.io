@@ -87,17 +87,35 @@
   }
 })();
 
-/* Optional analytics: same-origin loader, no interface changes. */
+/* Basic aggregate measurement and separately consented detailed analytics. */
 (function () {
   "use strict";
   if (location.protocol !== "https:" || location.hostname !== "gmoon-code.github.io") return;
   var p = location.pathname;
   var allowed = ["/", "/index.html", "/research.html", "/cv.html", "/projects.html", "/interests.html", "/contact.html", "/updates.html", "/teaching.html", "/research-action.html", "/research-scoping.html", "/pungmul.html", "/writing-biological-classification.html"];
-  if (allowed.indexOf(p) === -1 && !/^\/update-u\d+\.html$/i.test(p)) return;
-  try { if (localStorage.getItem("moon-analytics-consent-v1") !== "accepted") return; } catch (e) { return; }
-  if (navigator.globalPrivacyControl === true || /^(1|yes)$/i.test(String(navigator.doNotTrack || "").trim())) return;
-  var script = document.createElement("script");
-  script.src = "/portfolio-analytics.js?v=20261214-1";
-  script.async = true;
-  document.head.appendChild(script);
+  if (allowed.indexOf(p) === -1 && !/^\/update-u[0-9]{2,6}\.html$/i.test(p)) return;
+  function load(src) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    document.head.appendChild(script);
+  }
+  function mount() {
+    // Reuse the existing footer; no panels, prompts, styles or new navigation.
+    var footer = document.querySelector("footer.site-footer");
+    if (!footer) return;
+    if (!footer.querySelector('a[href="privacy.html"],a[href="/privacy.html"]')) {
+      var link = document.createElement("a");
+      link.href = "/privacy.html";
+      link.textContent = "Privacy";
+      (footer.querySelector(".site-footer-links") || footer).appendChild(link);
+    }
+    if (navigator.globalPrivacyControl === true || /^(1|yes)$/i.test(String(navigator.doNotTrack || "").trim())) return;
+    var choice;
+    try { choice = localStorage.getItem("moon-analytics-consent-v1"); } catch (e) { return; }
+    if (choice === null || choice === "basic" || choice === "accepted") load("/portfolio-aggregate.js?v=20261214-2");
+    if (choice === "accepted") load("/portfolio-analytics.js?v=20261214-1");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once:true});
+  else mount();
 })();
