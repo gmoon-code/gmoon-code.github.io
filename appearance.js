@@ -86,3 +86,18 @@
     init();
   }
 })();
+
+/* Optional analytics: same-origin loader, no interface changes. */
+(function () {
+  "use strict";
+  if (location.protocol !== "https:" || location.hostname !== "gmoon-code.github.io") return;
+  var p = location.pathname;
+  var allowed = ["/", "/index.html", "/research.html", "/cv.html", "/projects.html", "/interests.html", "/contact.html", "/updates.html", "/teaching.html", "/research-action.html", "/research-scoping.html", "/pungmul.html", "/writing-biological-classification.html"];
+  if (allowed.indexOf(p) === -1 && !/^\/update-u\d+\.html$/i.test(p)) return;
+  try { if (localStorage.getItem("moon-analytics-consent-v1") !== "accepted") return; } catch (e) { return; }
+  if (navigator.globalPrivacyControl === true || /^(1|yes)$/i.test(String(navigator.doNotTrack || "").trim())) return;
+  var script = document.createElement("script");
+  script.src = "/portfolio-analytics.js?v=20261214-1";
+  script.async = true;
+  document.head.appendChild(script);
+})();
