@@ -1,12 +1,12 @@
 {
-  "sourceHead": "bd68c63d842207932ca217a6820e1b7a70bba00b",
+  "sourceHead": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-bd68c63d8422",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-9e1ac4de01bb",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -18,7 +18,8 @@
       "head_sha": "b8f8991e448986dc302a7651b1ed3c72b6d21291",
       "exit": "1",
       "sourceModifiedSinceAudit": [
-        "appearance.js"
+        "appearance.js",
+        "research.html"
       ],
       "failureCounts": {
         "problems": 17
@@ -29,7 +30,9 @@
       "run": "49221688374",
       "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "issues": 41
       },
@@ -43,7 +46,9 @@
       "run": "48456126340",
       "head_sha": "3478dc4662e74a9a21066a0323a3dfc91b7b041d",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "unverified": 0
       },
@@ -55,11 +60,11 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "49215666156",
-      "head_sha": "b8f8991e448986dc302a7651b1ed3c72b6d21291",
+      "run": "49221688157",
+      "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "",
       "sourceModifiedSinceAudit": [
-        "appearance.js"
+        "research.html"
       ],
       "failureCounts": {
         "failures": 1
@@ -70,7 +75,9 @@
       "run": "49221688286",
       "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -80,7 +87,9 @@
       "run": "49221688241",
       "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -91,7 +100,9 @@
       "run": "49221688123",
       "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -108,40 +119,71 @@
     {
       "category": "links",
       "sourceModifiedSinceAudit": [
-        "appearance.js"
+        "appearance.js",
+        "research.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "metadata",
+      "sourceModifiedSinceAudit": [
+        "research.html"
       ]
     },
     {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
-        "appearance.js"
+        "research.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "research.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "research.html"
       ]
     }
   ],
   "pass": false,
   "errors": [
     {
-      "path": "appearance.js",
+      "path": "research.html",
       "errors": [
         "deployed bytes differ from checked-out production source"
       ],
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -89,3 +89,3 @@\n",
-        " ",
-        "-/* Basic aggregate measurement and separately consented detailed analytics. */",
-        "+/* Optional analytics: same-origin loader, no interface changes. */",
-        " (function () {",
-        "@@ -95,27 +95,9 @@\n",
-        "   var allowed = [\"/\", \"/index.html\", \"/research.html\", \"/cv.html\", \"/projects.html\", \"/interests.html\", \"/contact.html\", \"/updates.html\", \"/teaching.html\", \"/research-action.html\", \"/research-scoping.html\", \"/pungmul.html\", \"/writing-biological-classification.html\"];",
-        "-  if (allowed.indexOf(p) === -1 && !/^\\/update-u[0-9]{2,6}\\.html$/i.test(p)) return;",
-        "-  function load(src) {",
-        "-    var script = document.createElement(\"script\");",
-        "-    script.src = src;",
-        "-    script.async = true;",
-        "-    document.head.appendChild(script);",
-        "-  }"
+        "@@ -49,8 +49,3 @@\n",
+        " @media (min-width:1281px), print and (min-width:1025px){:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}",
+        "-@media screen and (min-width:1025px) and (max-width:1280px){:root.moon-free-mode:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}</style><style id=\"model-adequacy-natural-flow\">",
+        "-/* Allow this expanded subsection to grow without legacy fixed-height paragraph boxes. */",
+        "-#scientific-representations #model-adequacy { height:auto!important; }",
+        "-#scientific-representations #model-adequacy > .research-essay-prose > p { height:auto!important; width:auto!important; translate:none!important; }",
+        "-</style>",
+        "-</head>",
+        "+@media screen and (min-width:1025px) and (max-width:1280px){:root.moon-free-mode:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}</style></head>",
+        " <body class=\"theme-green\">",
+        "@@ -185,4 +180,2 @@\n",
+        "     <p>The meaning of a representation also develops through the interactions surrounding its construction. During a seventh-grade inquiry into stress, students worked with physical and digital materials while developing names and identities for models through exchanges with peers and adults (<a href=\"#reading-krishnamoorthy-models\">Krishnamoorthy et al., 2023</a>). The work draws attention to the relationships and material practices through which representations acquire meaning within an investigation. Examining the finished model remains necessary for evaluating the scientific relationships it expresses. Following its development can provide additional evidence about how participants understood the representation and influenced the decisions that shaped it.</p>",
+        "-    <p>Interpreting a scientific representation may require learners to coordinate different forms of disciplinary reasoning. In biology, understanding a population growth curve involves considering how population size changes over time in relation to the processes contributing to that change. In a study of graphical interpretation, one participant explained carrying capacity through the balance between birth and death rates but reproduced the population size curve when asked to represent its growth rate (<a href=\"#reading-altindis\">Altindis et al., 2024</a>). The two responses reveal different aspects of her understanding.</p>",
+        "-    <p>This example raises a question about how teachers interpret difficulties in students' scientific representations. A student who struggles to distinguish a quantity from its rate of change may require different instructional support from one who has difficulty explaining the biological processes underlying the change. I am interested in how teachers examine the reasoning behind these representations and determine what further evidence would help them understand a student's explanation.</p>"
       ]
     },
     {
@@ -149,13 +191,44 @@
         {
           "category": "links",
           "sourceModifiedSinceAudit": [
-            "appearance.js"
+            "appearance.js",
+            "research.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "metadata",
+          "sourceModifiedSinceAudit": [
+            "research.html"
           ]
         },
         {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
-            "appearance.js"
+            "research.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "research.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "research.html"
           ]
         }
       ]
@@ -171,7 +244,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "49221740967",
-  "run_sha": "bd68c63d842207932ca217a6820e1b7a70bba00b",
+  "workflow_run_id": "49224369976",
+  "run_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
   "exit_code": "1"
 }
