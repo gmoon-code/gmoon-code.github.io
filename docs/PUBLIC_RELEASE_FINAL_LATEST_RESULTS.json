@@ -1,12 +1,12 @@
 {
-  "sourceHead": "8c0dbec26df0a5e9620358bcedde7cbd2e81ebab",
+  "sourceHead": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-8c0dbec26df0",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-e8f0a62e8abf",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -17,7 +17,9 @@
       "run": "49224370012",
       "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "1",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ],
       "failureCounts": {
         "problems": 17
       }
@@ -27,7 +29,9 @@
       "run": "49224369986",
       "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "0",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ],
       "failureCounts": {
         "issues": 42
       },
@@ -57,6 +61,7 @@
       "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
       "exit": "",
       "sourceModifiedSinceAudit": [
+        "index.html",
         "research.html"
       ],
       "failureCounts": {
@@ -68,7 +73,9 @@
       "run": "49224370155",
       "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ],
       "failureCounts": {
         "failures": null
       }
@@ -78,7 +85,9 @@
       "run": "49224370014",
       "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -89,7 +98,9 @@
       "run": "49224369954",
       "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [],
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -104,44 +115,97 @@
   },
   "sourceDriftSinceAudits": [
     {
+      "category": "links",
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ]
+    },
+    {
+      "category": "external",
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ]
+    },
+    {
       "category": "reflow",
       "sourceModifiedSinceAudit": [
+        "index.html",
         "research.html"
+      ]
+    },
+    {
+      "category": "engines",
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ]
+    },
+    {
+      "category": "typography",
+      "sourceModifiedSinceAudit": [
+        "index.html"
+      ]
+    },
+    {
+      "category": "interactions",
+      "sourceModifiedSinceAudit": [
+        "index.html"
       ]
     }
   ],
   "pass": false,
   "errors": [
     {
-      "path": "research.html",
+      "path": "index.html",
       "errors": [
         "deployed bytes differ from checked-out production source"
       ],
       "firstDiff": [
         "--- source\n",
         "+++ deployed\n",
-        "@@ -49,8 +49,3 @@\n",
-        " @media (min-width:1281px), print and (min-width:1025px){:root:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}",
-        "-@media screen and (min-width:1025px) and (max-width:1280px){:root.moon-free-mode:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}</style><style id=\"model-adequacy-natural-flow\">",
-        "-/* Allow this expanded subsection to grow without legacy fixed-height paragraph boxes. */",
-        "-#scientific-representations #model-adequacy { height:auto!important; }",
-        "-#scientific-representations #model-adequacy > .research-essay-prose > p { height:auto!important; width:auto!important; translate:none!important; }",
-        "-</style>",
-        "-</head>",
-        "+@media screen and (min-width:1025px) and (max-width:1280px){:root.moon-free-mode:not(#__moon_v2_box_priority):not(#__moon_v2_box_priority) main > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1){translate:0px -35px!important;scale:1 1!important;transform-origin:top left!important;width:757px!important;height:247px!important;box-sizing:border-box!important;min-width:0!important;flex-shrink:0!important;max-width:none!important;max-height:none!important;overflow:visible!important;}}</style></head>",
-        " <body class=\"theme-green\">",
-        "@@ -185,4 +180,2 @@\n",
-        "     <p>The meaning of a representation also develops through the interactions surrounding its construction. During a seventh-grade inquiry into stress, students worked with physical and digital materials while developing names and identities for models through exchanges with peers and adults (<a href=\"#reading-krishnamoorthy-models\">Krishnamoorthy et al., 2023</a>). The work draws attention to the relationships and material practices through which representations acquire meaning within an investigation. Examining the finished model remains necessary for evaluating the scientific relationships it expresses. Following its development can provide additional evidence about how participants understood the representation and influenced the decisions that shaped it.</p>",
-        "-    <p>Interpreting a scientific representation may require learners to coordinate different forms of disciplinary reasoning. In biology, understanding a population growth curve involves considering how population size changes over time in relation to the processes contributing to that change. In a study of graphical interpretation, one participant explained carrying capacity through the balance between birth and death rates but reproduced the population size curve when asked to represent its growth rate (<a href=\"#reading-altindis\">Altindis et al., 2024</a>). The two responses reveal different aspects of her understanding.</p>",
-        "-    <p>This example raises a question about how teachers interpret difficulties in students' scientific representations. A student who struggles to distinguish a quantity from its rate of change may require different instructional support from one who has difficulty explaining the biological processes underlying the change. I am interested in how teachers examine the reasoning behind these representations and determine what further evidence would help them understand a student's explanation.</p>"
+        "@@ -74,3 +74,3 @@\n",
+        "     <h1>Ye Eun Moon</h1>",
+        "-    <p class=\"home-lead studio-unrestricted-size moon-free-object moon-free-absolute\" data-site-resize-original=\"{&quot;all&quot;:{&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;,&quot;min-height&quot;:&quot;&quot;,&quot;max-width&quot;:&quot;&quot;,&quot;margin-left&quot;:&quot;&quot;,&quot;margin-top&quot;:&quot;&quot;,&quot;object-fit&quot;:&quot;&quot;,&quot;display&quot;:&quot;&quot;,&quot;border-top-width&quot;:&quot;&quot;,&quot;border-top-style&quot;:&quot;&quot;,&quot;border-right-width&quot;:&quot;&quot;,&quot;border-right-style&quot;:&quot;&quot;,&quot;border-bottom-width&quot;:&quot;&quot;,&quot;border-bottom-style&quot;:&quot;&quot;,&quot;border-left-width&quot;:&quot;&quot;,&quot;border-left-style&quot;:&quot;&quot;,&quot;--studio-size-desktop-width&quot;:&quot;&quot;,&quot;--studio-size-desktop-height&quot;:&quot;&quot;,&quot;--studio-size-tablet-width&quot;:&quot;&quot;,&quot;--studio-size-tablet-height&quot;:&quot;&quot;,&quot;--studio-size-phone-width&quot;:&quot;&quot;,&quot;--studio-size-phone-height&quot;:&quot;&quot;,&quot;__hadFreeSize&quot;:false}}\" style=\"margin-bottom: 0px; --studio-size-desktop-width: 640px !important; font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 23px; font-weight: 400; line-height: 32.89px; text-align: start; translate: none; --moon-page-x: 0px; --moon-page-y: 188px; left: 0px; top: 188px; --moon-free-width: 651px; --moon-free-height: 362px; width: 651px; height: 362px; min-height: 362px; max-width: none; box-sizing: border-box;\" data-moon-free-footprint=\"%7B%22w%22%3A640%2C%22h%22%3A361.6%2C%22display%22%3A%22block%22%2C%22marginTop%22%3A%220px%22%2C%22marginRight%22%3A%220px%22%2C%22marginBottom%22%3A%220px%22%2C%22marginLeft%22%3A%220px%22%2C%22gridColumn%22%3A%22auto%22%2C%22gridRow%22%3A%22auto%22%2C%22gridArea%22%3A%22auto%22%2C%22flex%22%3A%220%201%20auto%22%2C%22order%22%3A%220%22%2C%22alignSelf%22%3A%22auto%22%2C%22justifySelf%22%3A%22auto%22%2C%22float%22%3A%22none%22%2C%22clear%22%3A%22none%22%2C%22verticalAlign%22%3A%22baseline%22%7D\" data-moon-free-slot=\"f1\">Hello!&nbsp;<br>I teach secondary biology and chemistry. Studying students' scientific explanations has made me more attentive to how educators interpret their understanding and how those interpretations shape what receives attention. I am interested in whose knowledge and questions are recognized in science learning, how students' contributions influence the direction of inquiry, and how educators develop their practices. These questions guide my growing interest in science education research, with a particular interest in justice-oriented approaches to teaching and learning.</p>",
+        "+    <p class=\"home-lead studio-unrestricted-size moon-free-object moon-free-absolute\" data-site-resize-original=\"{&quot;all&quot;:{&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;,&quot;min-height&quot;:&quot;&quot;,&quot;max-width&quot;:&quot;&quot;,&quot;margin-left&quot;:&quot;&quot;,&quot;margin-top&quot;:&quot;&quot;,&quot;object-fit&quot;:&quot;&quot;,&quot;display&quot;:&quot;&quot;,&quot;border-top-width&quot;:&quot;&quot;,&quot;border-top-style&quot;:&quot;&quot;,&quot;border-right-width&quot;:&quot;&quot;,&quot;border-right-style&quot;:&quot;&quot;,&quot;border-bottom-width&quot;:&quot;&quot;,&quot;border-bottom-style&quot;:&quot;&quot;,&quot;border-left-width&quot;:&quot;&quot;,&quot;border-left-style&quot;:&quot;&quot;,&quot;--studio-size-desktop-width&quot;:&quot;&quot;,&quot;--studio-size-desktop-height&quot;:&quot;&quot;,&quot;--studio-size-tablet-width&quot;:&quot;&quot;,&quot;--studio-size-tablet-height&quot;:&quot;&quot;,&quot;--studio-size-phone-width&quot;:&quot;&quot;,&quot;--studio-size-phone-height&quot;:&quot;&quot;,&quot;__hadFreeSize&quot;:false}}\" style=\"margin-bottom: 0px; --studio-size-desktop-width: 640px !important; font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 23px; font-weight: 400; line-height: 32.89px; text-align: start; translate: none; --moon-page-x: 0px; --moon-page-y: 188px; left: 0px; top: 188px; --moon-free-width: 651px; --moon-free-height: 362px; width: 651px; height: 362px; min-height: 362px; max-width: none; box-sizing: border-box;\" data-moon-free-footprint=\"%7B%22w%22%3A640%2C%22h%22%3A361.6%2C%22display%22%3A%22block%22%2C%22marginTop%22%3A%220px%22%2C%22marginRight%22%3A%220px%22%2C%22marginBottom%22%3A%220px%22%2C%22marginLeft%22%3A%220px%22%2C%22gridColumn%22%3A%22auto%22%2C%22gridRow%22%3A%22auto%22%2C%22gridArea%22%3A%22auto%22%2C%22flex%22%3A%220%201%20auto%22%2C%22order%22%3A%220%22%2C%22alignSelf%22%3A%22auto%22%2C%22justifySelf%22%3A%22auto%22%2C%22float%22%3A%22none%22%2C%22clear%22%3A%22none%22%2C%22verticalAlign%22%3A%22baseline%22%7D\" data-moon-free-slot=\"f1\">Hello!&nbsp;<br>I teach secondary biology and chemistry. Studying students' scientific explanations has made me more attentive to how educators interpret their understanding and how those interpretations shape what receives attention. I am interested in whose knowledge and questions are recognized in science learning, how students' contributions influence the direction of inquiry, and how educators develop their practices. These questions guide my growing interest in justice-oriented science education, particularly the relationships between recognition, educational authority, and opportunities for participation.</p>",
+        "     <!--moon-free-slot:f1--><div class=\"moon-free-placeholder\" data-moon-free-placeholder=\"f1\" aria-hidden=\"true\" style=\"display: block; box-sizing: border-box; width: 640px !important; height: 361.6px !important; min-width: 0px; min-height: 0px; max-width: none !important; max-height: none !important; margin: 0px; flex: 0 1 auto; order: 0; vertical-align: baseline; visibility: hidden; pointer-events: none;\"></div>"
       ]
     },
     {
       "sourceDrift": [
         {
+          "category": "links",
+          "sourceModifiedSinceAudit": [
+            "index.html"
+          ]
+        },
+        {
+          "category": "external",
+          "sourceModifiedSinceAudit": [
+            "index.html"
+          ]
+        },
+        {
           "category": "reflow",
           "sourceModifiedSinceAudit": [
+            "index.html",
             "research.html"
+          ]
+        },
+        {
+          "category": "engines",
+          "sourceModifiedSinceAudit": [
+            "index.html"
+          ]
+        },
+        {
+          "category": "typography",
+          "sourceModifiedSinceAudit": [
+            "index.html"
+          ]
+        },
+        {
+          "category": "interactions",
+          "sourceModifiedSinceAudit": [
+            "index.html"
           ]
         }
       ]
@@ -157,7 +221,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "49224436061",
-  "run_sha": "8c0dbec26df0a5e9620358bcedde7cbd2e81ebab",
+  "workflow_run_id": "49225331688",
+  "run_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
   "exit_code": "1"
 }
