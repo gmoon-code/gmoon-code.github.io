@@ -1,12 +1,12 @@
 {
-  "sourceHead": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
+  "sourceHead": "8c0dbec26df0a5e9620358bcedde7cbd2e81ebab",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 23,
   "httpErrors": 1,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-9e1ac4de01bb",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-8c0dbec26df0",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,49 +14,42 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "49215665861",
-      "head_sha": "b8f8991e448986dc302a7651b1ed3c72b6d21291",
+      "run": "49224370012",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "1",
-      "sourceModifiedSinceAudit": [
-        "appearance.js",
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 17
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "49221688374",
-      "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
+      "run": "49224369986",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
-        "issues": 41
+        "issues": 42
       },
       "counts": {
         "reachable": 79,
-        "unverified": 41
+        "unverified": 42
       }
     },
     "metadata": {
       "report": "docs/RESEARCH_METADATA_LATEST_RESULTS.json",
-      "run": "48456126340",
-      "head_sha": "3478dc4662e74a9a21066a0323a3dfc91b7b041d",
+      "run": "49224369971",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "0",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "unverified": 0
       },
       "counts": {
         "inline-or-narrative": 2,
-        "consistent": 69
+        "consistent": 70
       },
-      "uniqueDoi": 63
+      "uniqueDoi": 64
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
@@ -72,24 +65,20 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "49221688286",
-      "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
+      "run": "49224370155",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null
       }
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "49221688241",
-      "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
+      "run": "49224370014",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "combinedStressFailures": null
@@ -97,12 +86,10 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "49221688123",
-      "head_sha": "bcad39ce8d63e7e8a2789dc754ed7e9ef6967588",
+      "run": "49224369954",
+      "head_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
       "exit": "",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "failures": null,
         "axeViolations": null
@@ -117,44 +104,7 @@
   },
   "sourceDriftSinceAudits": [
     {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "appearance.js",
-        "research.html"
-      ]
-    },
-    {
-      "category": "external",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "metadata",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
       "category": "reflow",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "engines",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "typography",
-      "sourceModifiedSinceAudit": [
-        "research.html"
-      ]
-    },
-    {
-      "category": "interactions",
       "sourceModifiedSinceAudit": [
         "research.html"
       ]
@@ -189,44 +139,7 @@
     {
       "sourceDrift": [
         {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "appearance.js",
-            "research.html"
-          ]
-        },
-        {
-          "category": "external",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "metadata",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
           "category": "reflow",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "engines",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "typography",
-          "sourceModifiedSinceAudit": [
-            "research.html"
-          ]
-        },
-        {
-          "category": "interactions",
           "sourceModifiedSinceAudit": [
             "research.html"
           ]
@@ -244,7 +157,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "49224369976",
-  "run_sha": "9e1ac4de01bb6bda78f5670107aec91c2c6035fd",
+  "workflow_run_id": "49224436061",
+  "run_sha": "8c0dbec26df0a5e9620358bcedde7cbd2e81ebab",
   "exit_code": "1"
 }
