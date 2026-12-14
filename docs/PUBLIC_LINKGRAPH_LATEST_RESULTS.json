@@ -1,11 +1,11 @@
 {
-  "workflow_run_id": "49069877031",
-  "head_sha": "472cebce54d68216048b79bbdafb0a2b4beb4526",
+  "workflow_run_id": "49215665861",
+  "head_sha": "b8f8991e448986dc302a7651b1ed3c72b6d21291",
   "exit_code": "1",
   "page_count": 19,
-  "link_count": 585,
+  "link_count": 586,
   "asset_references": 93,
-  "internal_links": 415,
+  "internal_links": 416,
   "external_or_special": 170,
   "problems": [
     {
@@ -109,7 +109,7 @@
     {
       "name": "contact.html",
       "h1": "I'd be glad to hear from you.",
-      "link_count": 16
+      "link_count": 17
     },
     {
       "name": "cv.html",
