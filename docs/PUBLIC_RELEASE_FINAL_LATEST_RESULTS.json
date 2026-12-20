@@ -1,12 +1,12 @@
 {
-  "sourceHead": "fb4b1a01138b9cee87c5bebb26633645f98c18e4",
+  "sourceHead": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
-  "verifiedExactMatches": 23,
-  "httpErrors": 1,
+  "verifiedExactMatches": 24,
+  "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-fb4b1a01138b",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-08f2c90c646f",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -113,21 +113,6 @@
   "pass": false,
   "errors": [
     {
-      "path": "appearance.js",
-      "errors": [
-        "deployed bytes differ from checked-out production source"
-      ],
-      "firstDiff": [
-        "--- source\n",
-        "+++ deployed\n",
-        "@@ -116,3 +116,3 @@\n",
-        "     if (choice === null || choice === \"basic\" || choice === \"accepted\") load(\"/portfolio-aggregate.js?v=20261214-2\");",
-        "-    if (choice === \"accepted\") load(\"/portfolio-analytics.js?v=20261214-3\");",
-        "+    if (choice === \"accepted\") load(\"/portfolio-analytics.js?v=20261214-1\");",
-        "   }"
-      ]
-    },
-    {
       "sourceDrift": [
         {
           "category": "links",
@@ -148,7 +133,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "49225761561",
-  "run_sha": "fb4b1a01138b9cee87c5bebb26633645f98c18e4",
+  "workflow_run_id": "50558940974",
+  "run_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
   "exit_code": "1"
 }
