@@ -54,6 +54,77 @@ def wait_article(page, article):
         expect(frame.locator(".swatch")).to_have_count(22)
         frame.locator("main").evaluate("() => document.fonts.ready")
 
+
+# The article's existing iframe load handler and ResizeObserver update its
+# height asynchronously. A fonts/swatch readiness check alone does not
+# prove the parent's geometry has settled. Preserve exact equality and
+# require the iframe to agree with its own existing sizing formula.
+ENLARGE_TEXT = """()=>{
+  const els=[...document.querySelectorAll('main h1,main h2,main p,main a,main th,main td')];
+  const sizes=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+  els.forEach((e,i)=>e.style.fontSize=(sizes[i]*2)+'px');
+  return [document.documentElement.scrollWidth,...els.map(e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})];
+}"""
+
+U17_STABLE_GEOMETRY = """async()=>{
+  const f=document.querySelector('.colour-frame'), d=f.contentDocument;
+  await Promise.all([document.fonts.ready,d.fonts.ready]);
+  const rect=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
+  const capture=()=>{
+    const b=d.body,cs=f.contentWindow.getComputedStyle(b),outer=getComputedStyle(f);
+    const marginTop=parseFloat(cs.marginTop),marginBottom=parseFloat(cs.marginBottom);
+    const expected=Math.ceil(b.getBoundingClientRect().height+marginTop+marginBottom+4);
+    const attr=Number(f.getAttribute('height'));
+    const iframe=rect(f);
+    return {
+      ready:document.readyState==='complete'&&d.readyState==='complete'&&
+        document.fonts.status==='loaded'&&d.fonts.status==='loaded'&&
+        d.querySelectorAll('.swatch').length===22,
+      sizingMatches:attr===expected&&iframe[3]===Math.max(expected,parseFloat(outer.minHeight)),
+      heightAttr:attr,expectedHeight:expected,iframe,
+      childBody:rect(b),childMargins:[marginTop,marginBottom],
+      childViewport:[f.contentWindow.innerWidth,f.contentWindow.innerHeight],
+      childScroll:[d.documentElement.scrollWidth,d.documentElement.scrollHeight,b.scrollHeight],
+      figure:rect(f.closest('figure')),resource:rect(document.querySelector('.resource-link')),
+      geometry:[document.documentElement.scrollWidth,
+        ...[...document.querySelectorAll('main h1,main h2,main p,main a,main th,main td')].map(rect)]
+    };
+  };
+  return await new Promise(resolve=>{
+    const start=performance.now();
+    let latest=null,previous=null,stableFrames=0,stableSince=start,samples=0,trace=[];
+    const finish=ok=>{clearTimeout(timer);cancelAnimationFrame(raf);
+      resolve({ok,samples,stableFrames,stableMs:Math.round(performance.now()-stableSince),
+        latest,trace});};
+    let raf=0;
+    const timer=setTimeout(()=>finish(false),5000);
+    const step=()=>{
+      const now=performance.now();
+      latest=capture();samples++;
+      const signature=JSON.stringify(latest);
+      if(signature!==previous){
+        previous=signature;stableFrames=1;stableSince=now;
+        const {geometry,...detail}=latest;
+        trace.push({ms:Math.round(now-start),...detail});
+      }else{
+        stableFrames++;
+      }
+      if(latest.ready&&latest.sizingMatches&&stableFrames>=5&&now-stableSince>=200){
+        finish(true);return;
+      }
+      raf=requestAnimationFrame(step);
+    };
+    step();
+  });
+}"""
+
+def stable_u17_geometry(page, label):
+    result = page.evaluate(U17_STABLE_GEOMETRY)
+    print(f"U17 sizing {label}: {json.dumps(result,sort_keys=True)}",flush=True)
+    assert result["ok"], f"U17 did not reach exact stable geometry: {label}: {result}"
+    # No geometry tolerance, fixed sleep, resize mutation, or retry-on-failure.
+    return result["latest"]
+
 class BatchChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -89,7 +160,7 @@ class BatchChecks(unittest.TestCase):
                 if req.method != "GET":
                     writes.append(req.method)
                     return route.abort()
-                if url.path == "/" + path_for(article) and baseline:
+                if url.path == "/" + path_for(article):
                     return route.fulfill(status=200, content_type="text/html; charset=utf-8", body=primary)
                 return route.continue_()
             if editor and url.netloc == "api.github.com":
@@ -300,17 +371,47 @@ class BatchChecks(unittest.TestCase):
                     self.assertTrue(page.url.endswith("updates.html#"+article))
                     expect(page.locator(ACTIVE)).to_have_count(0)
                 for width in (390,1280):
-                    results=[]
-                    for baseline in (True,False):
-                        with self.page(article,baseline=baseline,width=width) as (page,_):
-                            self.open(page,article)
-                            results.append(page.evaluate("""()=>{
-                              const els=[...document.querySelectorAll('main h1,main h2,main p,main a,main th,main td')];
-                              const sizes=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
-                              els.forEach((e,i)=>e.style.fontSize=(sizes[i]*2)+'px');
-                              return [document.documentElement.scrollWidth,...els.map(e=>{const b=e.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})];
-                            }"""))
-                    self.assertEqual(*results)
+                    if article != "U17":
+                        results=[]
+                        for baseline in (True,False):
+                            with self.page(article,baseline=baseline,width=width) as (page,_):
+                                self.open(page,article)
+                                results.append(page.evaluate(ENLARGE_TEXT))
+                        self.assertEqual(*results)
+                        continue
+
+                    # Four independent pairs per width, reversing order on
+                    # alternating pairs. Compare both versions to each other
+                    # and to their own previous settled measurements.
+                    reference={}
+                    for pair in range(4):
+                        with self.subTest(width=width,pair=pair+1):
+                            results={}
+                            for baseline in ((True,False) if pair%2==0 else (False,True)):
+                                version="baseline" if baseline else "pilot"
+                                label=f"{ENGINE}/{width}px/pair-{pair+1}/{version}"
+                                with self.page(article,baseline=baseline,width=width) as (page,_):
+                                    self.open(page,article)
+                                    before=stable_u17_geometry(page,label+"/before")
+                                    # Keep original doubling and immediate
+                                    # measurement as diagnostic evidence.
+                                    immediate=page.evaluate(ENLARGE_TEXT)
+                                    after=stable_u17_geometry(page,label+"/after")
+                                    print(f"U17 immediate {label}: {json.dumps(immediate)}; "
+                                          f"matches settled={immediate==after['geometry']}",flush=True)
+                                    state=(before,after)
+                                    if version in reference:
+                                        self.assertEqual(reference[version],state,
+                                                         label+" same-version repeat mismatch")
+                                    else:
+                                        reference[version]=state
+                                    results[version]=state
+                            # Exact comparison at both original and doubled
+                            # size, including all prior text rectangles and
+                            # actual iframe, body, figure and resource geometry.
+                            self.assertEqual(results["baseline"],results["pilot"],
+                                             f"U17 exact settled parity mismatch at {width}px pair {pair+1}")
+                            print(f"U17 exact settled parity: {width}px pair {pair+1}/4",flush=True)
                 print(f"{article}: fail-open, feed navigation and 200% simulated text enlargement parity",flush=True)
 
     @unittest.skipUnless(ENGINE == "chromium", "axe accessibility checker in Chromium")
