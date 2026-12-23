@@ -1,4 +1,4 @@
-"""Phase 4A/4B/4C checks: exact-source article pilots and their special content.
+"""Phase 4A/4B/4C/4D checks: exact-source article pilots and their special content.
 
 Run on the isolated feature branch, with no remote writes or live page requests.
 The Phase 2 fixture and U02 checks remain separate suites.
@@ -30,6 +30,9 @@ SPECS = {
     "U06": ("aacfb54f84d7dcffe41cd753014ccb7b6f1f1f45", 11, "2026-11-15"),
     "U07": ("2dba09633f15fe949f988398822e2d57d10224f0", 2, "2026-08-23"),
     "U08": ("8819da9c355d198feb33fb3e1809eba96db85625", 7, "2026-10-30"),
+    "U09": ("2e7639d76760c9dee9ade5030f7823579ba5b850", 12, "2026-09-06"),
+    "U10": ("2a85aff68d0ca00e9a4123e3c855986ff094c278", 22, "2026-11-10"),
+    "U11": ("5349bc080484b452d463c036d46f63e09bb6a8cc", 8, "2026-10-21"),
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
@@ -37,7 +40,34 @@ U06_FIGURE = "assets/updates/figures/U06-claim-approval.svg"
 U06_FIGURE_BLOB = "4988698a37ae18ea7d71edf5cfaf45e8f6798101"
 U06_FIGURE_ALT = "69 of 124 claims approved (55.6%) for large enterprises; 19 of 50 (38.0%) for small and medium-sized enterprises."
 U07_SOURCE = "https://www.research.autodesk.com/publications/same-stats-different-graphs/"
-U09_CONTROL_BLOB = "2e7639d76760c9dee9ade5030f7823579ba5b850"
+U12_CONTROL_BLOB = "62d5e525605982d4a7d052634ac6496dd768df7d"
+PHASE4D_FIGURES = {
+    "U09": (("assets/updates/figures/U09-periodic-table.svg", "6cb1cd69afa4b6c55216939ee1bce17f145fe9bc",
+             "Median 8/14 before and 13/14 after instruction.",
+             "Median periodic table assessment score", "One-group design; no comparison group",
+             "No comparison group or individual score distribution is shown."),),
+    "U10": (("assets/updates/pisa-notebook/scatter.svg", "e5561e53352da08642ade18c9ce867183cbae66d",
+             "Scatter plot of environmental science scores and reported participation; overall r = −.503.",
+             "Environmental science performance and participation", "System-level estimates.",
+             "descriptive analysis of 84 education systems, equally weighted."),
+            ("assets/updates/pisa-notebook/sensitivity.svg", "2ccaefbb2178c6cb5dcf684fd705bdb96a8e2a46",
+             "Pearson correlation is −.503 across 84 systems, +.758 at the 500-point threshold (13 systems), and peaks at +.787 at the 510-point threshold (11 systems).",
+             "Sensitivity to case selection", "Eight overlapping subsets",
+             "The subsets overlap; thresholds are displayed as ordered categories.")),
+}
+U10_DOWNLOADS = (
+    ("assets/updates/pisa-notebook/table_i8.csv", "b04eff336cd718d9061832a49b2b2c97c9f6d4c2", "Extracted data (CSV)"),
+    ("assets/updates/pisa-notebook/analyse.py", "4ef224c715ee1f29cf3c7a0d5fa26d8d0dff58ac", "Calculation script (Python)"),
+    ("assets/updates/pisa-notebook/threshold-results.csv", "3bb395dbdaf5bbe959db9f9f4c8feece429dfa95", "Threshold results (CSV)"),
+)
+PHASE4D_REFERENCES = {
+    "U09": ((13,("https://doi.org/10.1021/acs.jchemed.5c00018",)),
+            (14,("https://doi.org/10.1021/acs.jchemed.5c01832",))),
+    "U10": ((25,("https://doi.org/10.1787/73451bc5-en",
+                 "https://www.oecd.org/en/publications/pisa-2025-results-volume-i_73451bc5-en/full-report/executive-summary_3701b0ef.html")),
+            (26,("https://doi.org/10.1080/1743727X.2023.2210063",))),
+    "U11": ((9,("https://doi.org/10.17763/haer.79.3.n0016675661t3n15",)),(10,())),
+}
 # Exact, authorised U17 script substitution; no other historical bytes may change.
 U17_ORIGINAL_SCRIPT = b"""<script>const f=document.querySelector("iframe");f.addEventListener("load",()=>{try{const d=f.contentDocument;const fit=()=>{const cs=f.contentWindow.getComputedStyle(d.body);f.height=Math.ceil(d.body.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4)};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});</script>"""
 U17_REPAIRED_SCRIPT = b"""<script>
@@ -120,6 +150,11 @@ def wait_article(page, article):
         image = page.locator(".moon-format figure img")
         expect(image).to_have_count(1)
         image.evaluate("async el=>{await el.decode();if(!el.complete||!el.naturalWidth)throw Error('U06 figure not loaded')}")
+    if article in PHASE4D_FIGURES:
+        images=page.locator(".moon-format figure img")
+        expect(images).to_have_count(len(PHASE4D_FIGURES[article]))
+        for image in images.all():
+            image.evaluate("async el=>{await el.decode();if(!el.complete||!el.naturalWidth||!el.naturalHeight)throw Error('Phase 4D figure not loaded')}")
 
 
 # The article's existing iframe load handler and ResizeObserver update its
@@ -443,11 +478,18 @@ class BatchChecks(unittest.TestCase):
                     print(f"U17 repaired unprotected baseline blob {common.blob_hash(baseline)}",flush=True)
         self.assertEqual(MAP_BLOB, common.blob_hash((ROOT / MAP_PATH).read_bytes()))
         self.assertEqual(U06_FIGURE_BLOB, common.blob_hash((ROOT / U06_FIGURE).read_bytes()))
-        control=(ROOT / path_for("U09")).read_bytes()
-        self.assertEqual(U09_CONTROL_BLOB,common.blob_hash(control))
+        for figures in PHASE4D_FIGURES.values():
+            for asset,blob,*_ in figures:
+                self.assertEqual(blob,common.blob_hash((ROOT / asset).read_bytes()))
+                print(f"Phase 4D exact figure Git blob: {asset} {blob}",flush=True)
+        for asset,blob,_ in U10_DOWNLOADS:
+            self.assertEqual(blob,common.blob_hash((ROOT / asset).read_bytes()))
+            print(f"Phase 4D exact download Git blob: {asset} {blob}",flush=True)
+        control=(ROOT / path_for("U12")).read_bytes()
+        self.assertEqual(U12_CONTROL_BLOB,common.blob_hash(control))
         for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
             self.assertNotIn(marker,control)
-        print("U06: exact SVG Git blob; U09: exact unprotected control Git blob",flush=True)
+        print("U06: exact SVG Git blob; U12: exact unprotected control Git blob",flush=True)
 
     def test_02_selection_boundaries_and_exemptions(self):
         selectors = {
@@ -462,6 +504,13 @@ class BatchChecks(unittest.TestCase):
                     ".figure-note a", ".prose ul li a"],
             "U07": [".prose > p:last-child", ".prose > p:last-child a"],
             "U08": [".prose ul li a", ".prose ul li em"],
+            "U09": [".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
+                    ".prose > p:nth-of-type(13)", ".prose > p:last-child a"],
+            "U10": [".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
+                    ".prose > p:nth-of-type(23)", ".prose > p:nth-of-type(23) a",
+                    ".resource-link", ".resource-link code", ".prose > p:last-child a"],
+            "U11": [".prose > p:nth-of-type(9)", ".prose > p:nth-of-type(9) a",
+                    ".prose > p:last-child", ".prose > p:last-child em"],
         }
         for article, (_, count, date) in SPECS.items():
             with self.subTest(article=article), self.page(article) as (page, _):
@@ -509,7 +558,10 @@ class BatchChecks(unittest.TestCase):
                       "U05": (".related-update a", "Research Methods Studio"),
                       "U06": (".figure-note", "69 of 124 claims"),
                       "U07": (".prose > p:last-child a", "The Datasaurus Dozen"),
-                      "U08": (".prose ul li a", "National Gugak Center")}
+                      "U08": (".prose ul li a", "National Gugak Center"),
+                      "U09": (".figure-note", "No comparison group or individual score distribution is shown."),
+                      "U10": (".resource-link code", "python analyse.py"),
+                      "U11": (".prose > p:last-child", "For further reading: Gordon")}
         for article, (selector, excerpt) in exemptions.items():
             with self.subTest(article=article), self.page(article) as (page, _):
                 self.open(page, article)
@@ -812,7 +864,7 @@ class BatchChecks(unittest.TestCase):
                 self.assertTrue(requests)
                 live=page.frame_locator("#livePageFrame")
                 # Use plain-text prose for edits without flattening existing emphasis.
-                editor_index={"U01":1,"U06":1,"U08":5}.get(article,0)
+                editor_index={"U01":1,"U06":1,"U08":5,"U11":1}.get(article,0)
                 para=live.locator(PROSE).nth(editor_index)
                 expect(para).to_be_visible()
                 expect(live.locator(ACTIVE)).to_have_count(0)
@@ -862,6 +914,37 @@ class BatchChecks(unittest.TestCase):
                     expect(preview.locator(".prose > p:first-child em")).to_have_text(
                         ["Utdari, a regional pungmul style","pungmul, traditional Korean folk percussion"])
                     expect(preview.locator(".prose ul li a")).to_have_count(4)
+                elif article in ("U09","U10","U11"):
+                    total={"U09":14,"U10":26,"U11":10}[article]
+                    expect(preview.locator(".prose > p")).to_have_count(total)
+                    for index,urls in PHASE4D_REFERENCES[article]:
+                        ref=preview.locator(f".prose > p:nth-of-type({index})")
+                        expect(ref).not_to_have_attribute("data-moon-protect","text")
+                        expect(ref.locator("a")).to_have_count(len(urls))
+                        for number,url in enumerate(urls):
+                            expect(ref.locator("a").nth(number)).to_have_attribute("href",url)
+                    if article in PHASE4D_FIGURES:
+                        figures=preview.locator(".moon-format figure")
+                        expect(figures).to_have_count(len(PHASE4D_FIGURES[article]))
+                        for number,(asset,_,alt,_,_,note) in enumerate(PHASE4D_FIGURES[article]):
+                            fig=figures.nth(number)
+                            expect(fig.locator("img")).to_have_attribute("alt",alt)
+                            expect(fig.locator("img")).to_have_attribute("src",asset)
+                            expect(fig.locator(".figure-full-size a")).to_have_attribute("href",asset)
+                            expect(fig.locator(".figure-note")).to_contain_text(note)
+                    if article=="U09":
+                        expect(preview.locator(".prose > p:nth-of-type(2) em")).to_have_text("Journal of Chemical Education")
+                    elif article=="U10":
+                        expect(preview.locator(".resource-link code")).to_have_text("python analyse.py")
+                        downloads=preview.locator(".prose > p:nth-of-type(23) a")
+                        expect(downloads).to_have_count(3)
+                        for number,(asset,_,label) in enumerate(U10_DOWNLOADS):
+                            expect(downloads.nth(number)).to_have_attribute("href",asset)
+                            expect(downloads.nth(number)).to_have_attribute("download","")
+                            expect(downloads.nth(number)).to_have_text(label)
+                    else:
+                        expect(preview.locator(".prose > p:first-child em")).to_have_text("Suspending Damage")
+                        expect(preview.locator(".prose > p:last-child em")).to_have_text("Ghostly matters: Haunting and the sociological imagination")
                 else:
                     self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
@@ -1234,6 +1317,125 @@ class BatchChecks(unittest.TestCase):
                 result=self.u17_firefox_link_pixel_diff(pngs["green"],pngs[variant],size,bounds,True)
                 self.assertFalse(result["allowed"],variant+" unexpectedly accepted")
         print("U17 link exception guard: both documented colour directions accepted; outside-region, wrong-colour, wrong-coverage and missing-glyph pixel changes rejected",flush=True)
+
+    def test_16_phase4d_boundaries_figures_downloads_and_references(self):
+        # Every direct paragraph is checked individually. Reference paragraphs,
+        # all figure elements, download links and the reproduction command
+        # retain their original selectable text and normal interactions.
+        for article,total in (("U09",14),("U10",26),("U11",10)):
+            protected=SPECS[article][1]
+            for baseline in (True,False):
+                version="baseline" if baseline else "pilot"
+                with self.subTest(article=article,version=version),self.page(article,baseline=baseline,width=390) as (page,_):
+                    self.open(page,article)
+                    expect(page.locator(".prose > p")).to_have_count(total)
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                    def exempt(selector):
+                        loc=page.locator(selector)
+                        expect(loc).to_have_count(1)
+                        self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                        self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                        self.assertIn(common.select_style(loc),("auto","text","all"))
+                        select_copy(page,selector,False)
+                    for index in range(1,total+1):
+                        selector=f".prose > p:nth-of-type({index})"
+                        loc=page.locator(selector)
+                        active=not baseline and index<=protected
+                        if active:
+                            expect(loc).to_have_attribute("data-moon-protect","text")
+                            expect(loc).to_have_attribute("data-moon-protection-unit","active")
+                            self.assertEqual("none",common.select_style(loc))
+                            select_copy(page,selector,True)
+                        else:
+                            exempt(selector)
+                    for selector in ("a.back",".article-end a"):
+                        expect(page.locator(selector)).to_have_attribute("href","updates.html#"+article)
+                        exempt(selector)
+                    for index,urls in PHASE4D_REFERENCES[article]:
+                        ref=f".prose > p:nth-of-type({index})"
+                        exempt(ref)
+                        exempt(ref+" em")
+                        expect(page.locator(ref+" a")).to_have_count(len(urls))
+                        for number,url in enumerate(urls,1):
+                            selector=ref+f" a:nth-of-type({number})"
+                            exempt(selector)
+                            expect(page.locator(selector)).to_have_attribute("href",url)
+                    if article=="U09":
+                        emphasis=".prose > p:nth-of-type(2) em"
+                        expect(page.locator(emphasis)).to_have_text("Journal of Chemical Education")
+                        select_copy(page,emphasis,not baseline)
+                    if article=="U11":
+                        emphasis=".prose > p:first-child em"
+                        expect(page.locator(emphasis)).to_have_text("Suspending Damage")
+                        select_copy(page,emphasis,not baseline)
+                        expect(page.locator(".prose > p:last-child em")).to_have_text("Ghostly matters: Haunting and the sociological imagination")
+                    if article=="U10":
+                        exempt(".prose > p:nth-of-type(23)")
+                        exempt(".resource-link")
+                        exempt(".resource-link code")
+                        expect(page.locator(".resource-link code")).to_have_text("python analyse.py")
+                        expect(page.locator(".prose > p:nth-of-type(23) a")).to_have_count(3)
+                        for number,(asset,blob,label) in enumerate(U10_DOWNLOADS,1):
+                            selector=f".prose > p:nth-of-type(23) a:nth-of-type({number})"
+                            exempt(selector)
+                            link=page.locator(selector)
+                            expect(link).to_have_attribute("href",asset)
+                            expect(link).to_have_attribute("download","")
+                            expect(link).to_have_text(label)
+                            link.focus();expect(link).to_be_focused()
+                            with page.expect_download() as event:
+                                link.press("Enter")
+                            download=event.value
+                            self.assertEqual(Path(asset).name,download.suggested_filename)
+                            self.assertIsNone(download.failure())
+                            self.assertEqual(blob,common.blob_hash(download.path().read_bytes()))
+                            self.assertEqual(self.origin+"/"+path_for(article),page.url)
+                            print(f"Phase 4D U10 {version}: actual keyboard download {asset} exact Git blob {blob}",flush=True)
+                    if article in PHASE4D_FIGURES:
+                        expect(page.locator(".moon-format figure")).to_have_count(len(PHASE4D_FIGURES[article]))
+                        for asset,_,alt,title,desc,note in PHASE4D_FIGURES[article]:
+                            selector=f'.moon-format figure:has(img[src="{asset}"])'
+                            fig=page.locator(selector)
+                            expect(fig).to_have_count(1)
+                            for suffix in (" .figure-number"," .figure-title"," .figure-note"," .figure-note em"," .figure-full-size a"):
+                                exempt(selector+suffix)
+                            expect(fig.locator("img")).to_have_attribute("alt",alt)
+                            self.assertTrue(fig.locator("img").evaluate("el=>el.complete&&el.naturalWidth>0&&el.naturalHeight>0"))
+                            expect(fig.locator(".figure-note")).to_contain_text(note)
+                            link=fig.locator(".figure-full-size a")
+                            expect(link).to_have_attribute("href",asset)
+                            link.focus();expect(link).to_be_focused()
+                            link.press("Enter")
+                            self.assertEqual(self.origin+"/"+asset,page.url)
+                            expect(page.locator("svg")).to_have_attribute("role","img")
+                            expect(page.locator("svg")).to_have_attribute("aria-labelledby","figure-title figure-desc")
+                            expect(page.locator("#figure-title")).to_have_text(title)
+                            expect(page.locator("#figure-desc")).to_contain_text(desc)
+                            expect(page.locator(ACTIVE)).to_have_count(0)
+                            self.open(page,article)
+                            expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                            print(f"Phase 4D {article} {version}: full-size accessible figure {asset} verified",flush=True)
+                    # Verify ordinary keyboard navigation for one reference per
+                    # article. Only a local intercepted response is used; no
+                    # third-party requests or availability claims.
+                    index,urls=PHASE4D_REFERENCES[article][0]
+                    url=urls[0]
+                    selector=f".prose > p:nth-of-type({index}) a:first-of-type"
+                    link=page.locator(selector)
+                    expect(link).to_have_attribute("href",url)
+                    intercepted=[]
+                    def intercept(route):
+                        intercepted.append((route.request.method,route.request.url))
+                        route.fulfill(status=200,content_type="text/html",
+                            body='<html><head><title>Local source fixture</title></head><body><main id="source-fixture">Local source fixture</main></body></html>')
+                    page.route(url,intercept)
+                    link.focus();expect(link).to_be_focused()
+                    link.press("Enter")
+                    expect(page.locator("#source-fixture")).to_have_text("Local source fixture")
+                    self.assertEqual(url,page.url)
+                    self.assertEqual([("GET",url)],intercepted)
+                    expect(page.locator(ACTIVE)).to_have_count(0)
+                    print(f"Phase 4D {article} {version}: exact {protected} prose boundaries, exempt content and article-specific navigation verified",flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
