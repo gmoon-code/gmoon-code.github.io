@@ -6,8 +6,13 @@ on:
       - "content-protection.css"
       - "content-protection.js"
       - "update-u02.html"
+      - "update-u01.html"
+      - "update-u13.html"
+      - "update-u17.html"
       - "tests/content-protection-check.py"
       - "tests/content-protection-u02-check.py"
+      - "tests/content-protection-batch-check.py"
+      - "assets/updates/colour-map.html"
       - "tests/fixtures/content-protection/**"
       - ".github/workflows/content-protection-pilot.yml"
 permissions:
@@ -41,3 +46,6 @@ jobs:
         run: python tests/content-protection-check.py
       - name: Execute actual U02 article pilot checks
         run: python tests/content-protection-u02-check.py
+
+      - name: Execute Phase 4A article-specific checks
+        run: python tests/content-protection-batch-check.py

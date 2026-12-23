@@ -1,7 +1,7 @@
 # Isolated content protection fixture
 
-This is a branch-only prototype. U02 is the sole existing page opted in on
-the feature branch. No deployed page is changed. Do not expose the fixture
+This is a branch-only prototype. The only existing opt-ins are U02 and the Phase 4A
+articles U01, U13 and U17 on the feature branch. No deployed page is changed. Do not expose the fixture
 as public content.
 
 Activation requires the site-wide `MASTER_ENABLED` switch, an explicit
@@ -36,3 +36,12 @@ reconstructed from verified source. The branch workflow exercises Chromium,
 Firefox and WebKit; actual clipboard and Editor V2 checks run in Chromium.
 Physical touch devices and screen readers require separate verification. Text-selection-dependent accessibility features can be
 affected by any selection restriction.
+
+Phase 4A adds 4 U01, 14 U13 and 5 U17 prose units. The U13 table, table
+labels and note, U17 figure explanation, labels, embedded comparison and
+resource links are deliberately unmarked. The batch suite independently
+reconstructs each original Git blob, checks the original comparison asset,
+and checks selective copy, rendering, table scrolling, comparison controls,
+accessibility parity, editor editing/preview/undo and rollback. Run it with
+`python tests/content-protection-batch-check.py`. The workflow also reruns
+the unmodified Phase 2 and U02 checks.
