@@ -80,7 +80,11 @@ def prevented(page):
 
 
 def select_style(locator):
-    return locator.evaluate("el => getComputedStyle(el).userSelect")
+    return locator.evaluate("""el => {
+      const style = getComputedStyle(el);
+      return style.getPropertyValue('user-select') ||
+             style.getPropertyValue('-webkit-user-select');
+    }""")
 
 
 class ArticlePilot(unittest.TestCase):
@@ -174,7 +178,7 @@ class ArticlePilot(unittest.TestCase):
                 self.assertEqual("none", select_style(unit))
                 self.assertEqual("active", unit.get_attribute("data-moon-protection-unit"))
             for element in page.locator(REFERENCE + ", .prose h2, .article-head h1, .article-meta p, .prose a, a.back, .site-nav a, .article-end a, .site-footer a").all():
-                self.assertNotEqual("none", select_style(element))
+                self.assertIn(select_style(element), ("auto", "text", "all"))
                 self.assertIsNone(element.get_attribute("data-moon-protection-unit"))
             for selector, expected in ((PROSE, True), (REFERENCE, False), (".prose a", False),
                                        (".article-head h1", False), (".entry-date", False)):
