@@ -319,7 +319,13 @@ class ArticlePilot(unittest.TestCase):
             self.assertTrue(page.url.endswith("updates.html#U02"))
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
+            # U03 is explicitly opted in by Phase 4B. Keep the original
+            # zero-active assertion on a verified, still-unprotected article.
             page.goto(self.origin+"/update-u03.html",wait_until="load")
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+            expect(page.locator(ACTIVE)).to_have_count(2)
+            page.goto(self.origin+"/update-u07.html",wait_until="load")
+            self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
             self.assertEqual([],writes)
             self.assertEqual([],errors)
