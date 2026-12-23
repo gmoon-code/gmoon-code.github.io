@@ -6,6 +6,7 @@ The Phase 2 fixture and U02 checks remain separate, unchanged suites.
 import base64
 from contextlib import contextmanager
 import importlib.util
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -26,11 +27,60 @@ SPECS = {
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
+# Exact, authorised U17 script substitution; no other historical bytes may change.
+U17_ORIGINAL_SCRIPT = b"""<script>const f=document.querySelector("iframe");f.addEventListener("load",()=>{try{const d=f.contentDocument;const fit=()=>{const cs=f.contentWindow.getComputedStyle(d.body);f.height=Math.ceil(d.body.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4)};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});</script>"""
+U17_REPAIRED_SCRIPT = b"""<script>
+(function(){
+  "use strict";
+  const f=document.querySelector(".colour-frame");
+  if(!f)return;
+  let observedDocument=null,observedBody=null,observer=null;
+
+  function fit(d,b){
+    try{
+      if(f.contentDocument!==d||d.body!==b)return;
+      const cs=f.contentWindow.getComputedStyle(b);
+      const height=Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4);
+      if(Number.isFinite(height)&&height>0&&f.height!==String(height))f.height=height;
+    }catch(e){}
+  }
+
+  function initialise(){
+    try{
+      const d=f.contentDocument;
+      if(!d||!d.body||d.readyState!=="complete"||d.URL==="about:blank"||!d.querySelector("#plots"))return;
+      const b=d.body;
+      fit(d,b);
+      if(observedDocument!==d||observedBody!==b){
+        if(observer)observer.disconnect();
+        observedDocument=d;
+        observedBody=b;
+        observer=new ResizeObserver(()=>fit(d,b));
+        observer.observe(b);
+        if(d.fonts)d.fonts.ready.then(()=>fit(d,b)).catch(()=>{});
+      }
+    }catch(e){}
+  }
+
+  // Observe future frame loads, including reloads. Also initialise a frame
+  // whose load event occurred before this script ran.
+  f.addEventListener("load",initialise);
+  initialise();
+  window.addEventListener("load",initialise,{once:true});
+})();
+</script>"""
 ACTIVE, PROSE = common.ACTIVE, common.PROSE
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
 
 def path_for(article):
     return "update-" + article.lower() + ".html"
+
+def historical_source(article, baseline):
+    if article=="U17":
+        assert baseline.count(U17_REPAIRED_SCRIPT)==1
+        assert U17_ORIGINAL_SCRIPT not in baseline
+        return baseline.replace(U17_REPAIRED_SCRIPT,U17_ORIGINAL_SCRIPT,1)
+    return baseline
 
 def sources(article):
     blob, count, _ = SPECS[article]
@@ -38,8 +88,10 @@ def sources(article):
     assert pilot.count(common.PAGE_MARKER) == 1
     assert pilot.count(common.TEXT_MARKER) == count
     assert pilot.count(common.ASSETS) == 1
+    # The visitor baseline retains the repair, differing only in protection.
+    # Reverse the repair independently to verify the original historical blob.
     baseline = pilot.replace(common.PAGE_MARKER, b"").replace(common.TEXT_MARKER, b"").replace(common.ASSETS, b"")
-    assert common.blob_hash(baseline) == blob, article + " original HTML mismatch"
+    assert common.blob_hash(historical_source(article,baseline)) == blob, article + " original HTML mismatch"
     return pilot, baseline
 
 def select_copy(page, selector, blocked):
@@ -142,7 +194,7 @@ class BatchChecks(unittest.TestCase):
         cls.server.__exit__(None, None, None)
 
     @contextmanager
-    def page(self, article, *, baseline=False, width=1280, theme="light", editor=False, disabled=False):
+    def page(self, article, *, baseline=False, width=1280, theme="light", editor=False, disabled=False, late_u17_init=False):
         options = dict(viewport={"width": width, "height": 900}, java_script_enabled=not disabled)
         if ENGINE == "chromium":
             options["permissions"] = ["clipboard-read", "clipboard-write"]
@@ -152,6 +204,9 @@ class BatchChecks(unittest.TestCase):
         requests, writes, errors = [], [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
         primary = self.source[article][1 if baseline else 0]
+        if late_u17_init:
+            assert article=="U17" and primary.count(U17_REPAIRED_SCRIPT)==1
+            primary=primary.replace(U17_REPAIRED_SCRIPT,b"",1)
 
         def route_request(route):
             req = route.request
@@ -202,9 +257,12 @@ class BatchChecks(unittest.TestCase):
         for article, (blob, count, _) in SPECS.items():
             with self.subTest(article=article):
                 pilot, baseline = self.source[article]
-                self.assertEqual(blob, common.blob_hash(baseline))
+                self.assertEqual(blob, common.blob_hash(historical_source(article,baseline)))
                 self.assertEqual(count, pilot.count(common.TEXT_MARKER))
                 print(f"{article}: exact original Git blob {blob}; {count} opt-ins", flush=True)
+                if article=="U17":
+                    self.assertEqual(1,baseline.count(U17_REPAIRED_SCRIPT))
+                    print(f"U17 repaired unprotected baseline blob {common.blob_hash(baseline)}",flush=True)
         self.assertEqual(MAP_BLOB, common.blob_hash((ROOT / MAP_PATH).read_bytes()))
 
     def test_02_selection_boundaries_and_exemptions(self):
@@ -279,20 +337,81 @@ class BatchChecks(unittest.TestCase):
         for article in SPECS:
             for width in (320,390,768,1280):
                 for theme in ("light","dark"):
-                    with self.subTest(article=article,width=width,theme=theme):
-                        results=[]
-                        for baseline in (True, False):
-                            with self.page(article, baseline=baseline, width=width, theme=theme) as (page,_):
-                                self.open(page,article)
-                                expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
-                                data=page.evaluate(snapshot)
-                                tree=page.locator("main").aria_snapshot()
-                                picture=page.screenshot(full_page=True,animations="disabled")
-                                results.append((data,tree,picture))
-                        self.assertEqual(results[0][0],results[1][0])
-                        self.assertEqual(results[0][1],results[1][1])
-                        self.assertTrue(results[0][2]==results[1][2],"Screenshot bytes changed")
-                        print(f"{article}: identical layout, screenshot and main accessibility tree at {width}px {theme}; scroll width {results[1][0]['width']}",flush=True)
+                    # Previous screenshot/layout discrepancies occurred in
+                    # these three U17 configurations. Retest independently,
+                    # alternating order and retaining exact byte equality.
+                    repeats=3 if article=="U17" and (width,theme) in ((390,"light"),(1280,"light"),(1280,"dark")) else 1
+                    reference={}
+                    for pair in range(repeats):
+                        with self.subTest(article=article,width=width,theme=theme,pair=pair+1):
+                            results={}
+                            order=(True,False) if pair%2==0 else (False,True)
+                            for baseline in order:
+                                version="baseline" if baseline else "pilot"
+                                with self.page(article, baseline=baseline, width=width, theme=theme) as (page,_):
+                                    self.open(page,article)
+                                    expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
+                                    label=f"{ENGINE}/{width}px/{theme}/screenshot-{pair+1}/{version}"
+                                    if article=="U17":
+                                        before=stable_u17_geometry(page,label+"/before")
+                                    data=page.evaluate(snapshot)
+                                    tree=page.locator("main").aria_snapshot()
+                                    picture=page.screenshot(full_page=True,animations="disabled")
+                                    if article=="U17":
+                                        after=stable_u17_geometry(page,label+"/after")
+                                        self.assertEqual(before,after,label+" geometry changed during screenshot")
+                                        self.assertEqual(data,page.evaluate(snapshot),label+" layout changed during screenshot")
+                                    result=(data,tree,picture)
+                                    if version in reference:
+                                        self.assertEqual(reference[version][0:2],result[0:2],label+" same-version layout/ARIA mismatch")
+                                        self.assert_screenshot_equal(reference[version][2],picture,label+" same-version screenshot mismatch")
+                                    else:
+                                        reference[version]=result
+                                    results[version]=result
+                            self.assertEqual(results["baseline"][0],results["pilot"][0])
+                            self.assertEqual(results["baseline"][1],results["pilot"][1])
+                            self.assert_screenshot_equal(results["baseline"][2],results["pilot"][2],f"{article} {width}px {theme} pair {pair+1}")
+                            print(f"{article}: identical layout, screenshot and main accessibility tree at {width}px {theme}; pair {pair+1}/{repeats}; scroll width {results['pilot'][0]['width']}",flush=True)
+
+    def assert_screenshot_equal(self, original, candidate, label):
+        if original!=candidate:
+            # Diagnostic only; no tolerant image comparison can pass this test.
+            def png_info(data):
+                return {"sha256":sha256(data).hexdigest(),"bytes":len(data),
+                        "size":[int.from_bytes(data[16:20],"big"),int.from_bytes(data[20:24],"big")]}
+            print(f"Screenshot mismatch {label}: {png_info(original)} vs {png_info(candidate)}",flush=True)
+            context=self.browser.new_context()
+            try:
+                page=context.new_page()
+                diff=page.evaluate("""async images=>{
+                  const decode=async b64=>{
+                    const img=new Image();
+                    img.src='data:image/png;base64,'+b64;
+                    await img.decode();
+                    const canvas=document.createElement('canvas');
+                    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+                    const ctx=canvas.getContext('2d');
+                    ctx.drawImage(img,0,0);
+                    return [canvas.width,canvas.height,ctx.getImageData(0,0,canvas.width,canvas.height).data];
+                  };
+                  const [a,b]=await Promise.all(images.map(decode));
+                  if(a[0]!==b[0]||a[1]!==b[1])return {dimensionsDiffer:true};
+                  let count=0,minX=a[0],minY=a[1],maxX=-1,maxY=-1;
+                  for(let i=0;i<a[2].length;i+=4){
+                    if(a[2][i]!==b[2][i]||a[2][i+1]!==b[2][i+1]||a[2][i+2]!==b[2][i+2]||a[2][i+3]!==b[2][i+3]){
+                      const x=(i/4)%a[0],y=Math.floor(i/4/a[0]);
+                      count++;minX=Math.min(minX,x);minY=Math.min(minY,y);
+                      maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+                    }
+                  }
+                  return {differingPixels:count,bounds:count?[minX,minY,maxX,maxY]:null};
+                }""",[base64.b64encode(original).decode(),base64.b64encode(candidate).decode()])
+                print(f"Screenshot pixel diagnostic {label}: {json.dumps(diff)}",flush=True)
+            except Exception as error:
+                print(f"Screenshot pixel diagnostic unavailable {label}: {error}",flush=True)
+            finally:
+                context.close()
+        self.assertTrue(original==candidate,"Screenshot bytes changed: "+label)
 
     def test_05_table_and_caption_exempt_and_scrollable(self):
         results=[]
@@ -465,6 +584,55 @@ class BatchChecks(unittest.TestCase):
                 page.locator("#closePreview").click();page.locator("#undo").click()
                 expect(para).to_have_text(original)
                 print(f"{article}: actual Editor V2 source/edit/preview/undo and special content verified",flush=True)
+
+    def test_10_u17_late_initialisation_reload_and_observer(self):
+        # Deliberately omit the sizing script from the intercepted, in-memory
+        # response, then execute its exact authorised bytes after frame load.
+        # This independently exercises the path a missed load event requires.
+        for baseline in (True,False):
+            version="baseline" if baseline else "pilot"
+            with self.subTest(version=version),self.page("U17",baseline=baseline,width=390,late_u17_init=True) as (page,_):
+                self.open(page,"U17")
+                frame=page.frame_locator(".colour-frame")
+                expect(page.locator(".colour-frame")).to_have_attribute("height","640")
+                needed=page.evaluate("""()=>{
+                  const f=document.querySelector('.colour-frame'),b=f.contentDocument.body;
+                  const cs=f.contentWindow.getComputedStyle(b);
+                  return Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4);
+                }""")
+                self.assertNotEqual(640,needed,"Late-load test must exercise a required height change")
+                page.add_script_tag(content=U17_REPAIRED_SCRIPT.decode()[8:-9])
+                first=stable_u17_geometry(page,version+"/late-loaded")
+                self.assertNotEqual(640,first["heightAttr"])
+                # Repeated initialisation on the same frame must preserve geometry.
+                page.locator(".colour-frame").evaluate("el=>el.dispatchEvent(new Event('load'))")
+                self.assertEqual(first,stable_u17_geometry(page,version+"/repeated-load"))
+                # Reload the real embedded document after initialisation.
+                page.evaluate("""()=>{
+                  const f=document.querySelector('.colour-frame');
+                  window.__u17PreviousDocument=f.contentDocument;
+                  f.src=f.getAttribute('src');
+                }""")
+                page.wait_for_function("""()=>{
+                  const d=document.querySelector('.colour-frame').contentDocument;
+                  return d&&d!==window.__u17PreviousDocument&&d.readyState==='complete'&&d.querySelectorAll('.swatch').length===22;
+                }""")
+                wait_article(page,"U17")
+                page.evaluate("()=>{window.scrollTo(0,0);document.querySelector(\'.colour-frame\').contentWindow.scrollTo(0,0)}")
+                reloaded=stable_u17_geometry(page,version+"/reloaded")
+                self.assertEqual(first,reloaded,version+" reloaded geometry mismatch")
+                # Existing checkbox changes figure body height, requiring the
+                # observer to remain active after the frame reload.
+                frame.locator("#values").uncheck()
+                expect(frame.locator(".value")).to_have_count(0)
+                page.evaluate("()=>{window.scrollTo(0,0);document.querySelector(\'.colour-frame\').contentWindow.scrollTo(0,0)}")
+                smaller=stable_u17_geometry(page,version+"/values-hidden")
+                self.assertNotEqual(reloaded["heightAttr"],smaller["heightAttr"])
+                frame.locator("#values").check()
+                expect(frame.locator(".value")).to_have_count(22)
+                page.evaluate("()=>{window.scrollTo(0,0);document.querySelector(\'.colour-frame\').contentWindow.scrollTo(0,0)}")
+                self.assertEqual(reloaded,stable_u17_geometry(page,version+"/values-restored"))
+                print(f"U17 {version}: loaded before init, repeated load, reload and observer response verified",flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

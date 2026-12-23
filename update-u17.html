@@ -13,4 +13,43 @@
 <li><a href="https://www.fabiocrameri.ch/colourmaps/">Scientific Colour Maps</a></li>
 <li><a href="https://colorbrewer2.org/">ColorBrewer — Colour schemes for data visualisation</a></li>
 </ul>
-</div><p class="article-end"><a href="updates.html#U17">Back to Updates</a></p></article></main><footer class="shell footer site-footer"><span>Ye Eun Moon</span><a href="#page-top">Back to top ↑</a></footer><script>const f=document.querySelector("iframe");f.addEventListener("load",()=>{try{const d=f.contentDocument;const fit=()=>{const cs=f.contentWindow.getComputedStyle(d.body);f.height=Math.ceil(d.body.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4)};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});</script></body></html>
+</div><p class="article-end"><a href="updates.html#U17">Back to Updates</a></p></article></main><footer class="shell footer site-footer"><span>Ye Eun Moon</span><a href="#page-top">Back to top ↑</a></footer><script>
+(function(){
+  "use strict";
+  const f=document.querySelector(".colour-frame");
+  if(!f)return;
+  let observedDocument=null,observedBody=null,observer=null;
+
+  function fit(d,b){
+    try{
+      if(f.contentDocument!==d||d.body!==b)return;
+      const cs=f.contentWindow.getComputedStyle(b);
+      const height=Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4);
+      if(Number.isFinite(height)&&height>0&&f.height!==String(height))f.height=height;
+    }catch(e){}
+  }
+
+  function initialise(){
+    try{
+      const d=f.contentDocument;
+      if(!d||!d.body||d.readyState!=="complete"||d.URL==="about:blank"||!d.querySelector("#plots"))return;
+      const b=d.body;
+      fit(d,b);
+      if(observedDocument!==d||observedBody!==b){
+        if(observer)observer.disconnect();
+        observedDocument=d;
+        observedBody=b;
+        observer=new ResizeObserver(()=>fit(d,b));
+        observer.observe(b);
+        if(d.fonts)d.fonts.ready.then(()=>fit(d,b)).catch(()=>{});
+      }
+    }catch(e){}
+  }
+
+  // Observe future frame loads, including reloads. Also initialise a frame
+  // whose load event occurred before this script ran.
+  f.addEventListener("load",initialise);
+  initialise();
+  window.addEventListener("load",initialise,{once:true});
+})();
+</script></body></html>
