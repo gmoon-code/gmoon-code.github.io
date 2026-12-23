@@ -177,6 +177,82 @@ def stable_u17_geometry(page, label):
     # No geometry tolerance, fixed sleep, resize mutation, or retry-on-failure.
     return result["latest"]
 
+APPEARANCE_SNAPSHOT = """() => ({
+          text:document.querySelector('main').innerText, title:document.title,
+          theme:document.documentElement.dataset.moonTheme, width:document.documentElement.scrollWidth,
+          links:[...document.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href')]),
+          boxes:[...document.querySelectorAll('header,nav,main,footer,h1,h2,p,a,table,th,td,figure,iframe')].map(e=>{
+            const b=e.getBoundingClientRect(),s=getComputedStyle(e);
+            return [b.x,b.y,b.width,b.height,s.fontFamily,s.fontSize,s.color,s.backgroundColor,s.lineHeight];
+          })
+        })"""
+
+
+# Link diagnostics are observational: no injected style, selection, hover,
+# focus, history preference or screenshot filter is used by acceptance checks.
+U17_LINK_STATE = """()=>{
+  const a=document.querySelector('.resource-link a'),s=getComputedStyle(a);
+  const r=a.getBoundingClientRect(),root=getComputedStyle(document.documentElement);
+  const selection=getSelection(),active=document.activeElement;
+  const properties=['color','background-color','text-decoration-color',
+    'text-decoration-line','text-decoration-thickness','text-underline-offset',
+    'font-family','font-size','font-style','font-weight','font-stretch',
+    'font-variation-settings','font-feature-settings','line-height','letter-spacing',
+    'word-spacing','text-rendering','user-select','outline-color','outline-style',
+    'outline-width','outline-offset','opacity','visibility','transform'];
+  return {
+    href:a.href,frameURL:document.querySelector('.colour-frame').contentDocument.URL,
+    text:a.textContent,rect:[r.x+scrollX,r.y+scrollY,r.width,r.height],
+    styles:Object.fromEntries(properties.map(p=>[p,s.getPropertyValue(p)])),
+    cssColours:Object.fromEntries(['--moon-link-ink','--moon-link-visited',
+      '--moon-link-accent','--moon-link-hover'].map(p=>[p,root.getPropertyValue(p).trim()])),
+    fontStatus:document.fonts.status,
+    fontCheck:document.fonts.check(s.fontSize+' '+s.fontFamily,a.textContent),
+    fontFaces:[...document.fonts].map(f=>[f.family,f.status]),
+    hover:a.matches(':hover'),focus:a.matches(':focus'),
+    focusVisible:a.matches(':focus-visible'),active:a.matches(':active'),
+    activeElement:active&&[active.tagName,active.id,active.className],
+    documentFocused:document.hasFocus(),
+    selection:{ranges:selection.rangeCount,collapsed:selection.isCollapsed,
+      text:selection.toString()},
+    protectionAncestor:!!a.closest('[data-moon-protection-unit="active"]'),
+    historyLength:history.length,historyState:history.state,
+    viewport:[innerWidth,innerHeight,scrollX,scrollY,devicePixelRatio,
+      document.documentElement.scrollWidth],
+    timeMs:Math.round(performance.now())
+  };
+}"""
+
+# Inspect only the saved local fixture screenshot. RGB counts and PNG hashes
+# support diagnosis; they are never a substitute for exact PNG equality.
+U17_LINK_PIXELS = """async ({png,state})=>{
+  const img=new Image();img.src='data:image/png;base64,'+png;await img.decode();
+  const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+  const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+  const scale=c.width/state.viewport[5],r=state.rect;
+  const x=Math.max(0,Math.floor(r[0]*scale)),y=Math.max(0,Math.floor(r[1]*scale));
+  const w=Math.min(c.width,Math.ceil((r[0]+r[2])*scale))-x;
+  const h=Math.min(c.height,Math.ceil((r[1]+r[3])*scale))-y;
+  if(w<=0||h<=0)throw Error('resource link outside full-page screenshot');
+  const data=ctx.getImageData(x,y,w,h).data,counts=new Map();
+  for(let i=0;i<data.length;i+=4){
+    const key='#'+[data[i],data[i+1],data[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('');
+    counts.set(key,(counts.get(key)||0)+1);
+  }
+  const colours=Object.fromEntries(Object.entries(state.cssColours).map(([name,value])=>
+    [name,{value,pixels:counts.get(value.toLowerCase())||0}]));
+  return {size:[c.width,c.height],crop:[x,y,w,h],colours,
+    mostCommon:[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12)};
+}"""
+
+def log_u17_link_capture(page, picture, label, state):
+    result = page.evaluate(U17_LINK_PIXELS, {
+        "png":base64.b64encode(picture).decode(), "state":state})
+    print("U17 LINK "+json.dumps({"label":label,"sha256":sha256(picture).hexdigest(),
+        "bytes":len(picture),"state":state,"pixels":result},sort_keys=True),flush=True)
+    return result
+
+
 class BatchChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -325,15 +401,7 @@ class BatchChecks(unittest.TestCase):
                 self.assertIn(excerpt, page.evaluate("navigator.clipboard.readText()"))
 
     def test_04_responsive_appearance_and_accessibility_tree(self):
-        snapshot = """() => ({
-          text:document.querySelector('main').innerText, title:document.title,
-          theme:document.documentElement.dataset.moonTheme, width:document.documentElement.scrollWidth,
-          links:[...document.querySelectorAll('a')].map(a=>[a.textContent,a.getAttribute('href')]),
-          boxes:[...document.querySelectorAll('header,nav,main,footer,h1,h2,p,a,table,th,td,figure,iframe')].map(e=>{
-            const b=e.getBoundingClientRect(),s=getComputedStyle(e);
-            return [b.x,b.y,b.width,b.height,s.fontFamily,s.fontSize,s.color,s.backgroundColor,s.lineHeight];
-          })
-        })"""
+        snapshot = APPEARANCE_SNAPSHOT
         for article in SPECS:
             for width in (320,390,768,1280):
                 for theme in ("light","dark"):
@@ -361,6 +429,8 @@ class BatchChecks(unittest.TestCase):
                                         after=stable_u17_geometry(page,label+"/after")
                                         self.assertEqual(before,after,label+" geometry changed during screenshot")
                                         self.assertEqual(data,page.evaluate(snapshot),label+" layout changed during screenshot")
+                                        if ENGINE=="firefox" and width==320 and theme=="light":
+                                            log_u17_link_capture(page,picture,label+"/original-gate",page.evaluate(U17_LINK_STATE))
                                     result=(data,tree,picture)
                                     if version in reference:
                                         self.assertEqual(reference[version][0:2],result[0:2],label+" same-version layout/ARIA mismatch")
@@ -633,6 +703,90 @@ class BatchChecks(unittest.TestCase):
                 page.evaluate("()=>{window.scrollTo(0,0);document.querySelector(\'.colour-frame\').contentWindow.scrollTo(0,0)}")
                 self.assertEqual(reloaded,stable_u17_geometry(page,version+"/values-restored"))
                 print(f"U17 {version}: loaded before init, repeated load, reload and observer response verified",flush=True)
+
+
+    @unittest.skipUnless(ENGINE == "firefox", "isolated Firefox resource-link diagnostics")
+    def test_11_u17_firefox_resource_link_diagnostics(self):
+        # Use genuinely independent contexts and the same local document URL,
+        # with original rendering/preferences intact. The first state has no
+        # explicit top-level visit; the iframe can still affect browser history.
+        # The second state explicitly visits the same target before the article.
+        # Do not infer :visited from getComputedStyle (browsers conceal it).
+        samples={}
+        for history_state in ("fresh-context","target-visited"):
+            for pair in range(4):
+                for baseline in ((True,False) if pair%2==0 else (False,True)):
+                    version="baseline" if baseline else "pilot"
+                    key=(history_state,pair,version)
+                    label=f"firefox/320px/light/{history_state}/pair-{pair+1}/{version}"
+                    with self.subTest(history=history_state,pair=pair+1,version=version), self.page("U17",baseline=baseline,width=320,theme="light") as (page,_):
+                        if history_state=="target-visited":
+                            target=self.origin+"/"+MAP_PATH
+                            page.goto(target,wait_until="load")
+                            self.assertEqual(target,page.url)
+                            expect(page.locator(".swatch")).to_have_count(22)
+                            page.evaluate("document.fonts.ready")
+                        self.open(page,"U17")
+                        expect(page.locator("html")).to_have_attribute("data-moon-theme","light")
+                        before=stable_u17_geometry(page,label+"/before")
+                        data=page.evaluate(APPEARANCE_SNAPSHOT)
+                        tree=page.locator("main").aria_snapshot()
+                        pre=page.evaluate(U17_LINK_STATE)
+                        picture=page.screenshot(full_page=True,animations="disabled")
+                        first_state=page.evaluate(U17_LINK_STATE)
+                        first_pixels=log_u17_link_capture(page,picture,label+"/first",first_state)
+                        print("U17 LINK PRE "+json.dumps({"label":label,"state":pre},sort_keys=True),flush=True)
+                        # A second screenshot of the same document is diagnostic
+                        # and must also match exactly. No retry can replace the
+                        # first screenshot or make a failure pass.
+                        page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                        second=page.screenshot(full_page=True,animations="disabled")
+                        second_state=page.evaluate(U17_LINK_STATE)
+                        second_pixels=log_u17_link_capture(page,second,label+"/second",second_state)
+                        after=stable_u17_geometry(page,label+"/after")
+                        self.assertEqual(before,after,label+" geometry changed during screenshots")
+                        self.assertEqual(data,page.evaluate(APPEARANCE_SNAPSHOT),label+" layout changed during screenshots")
+                        self.assertEqual(tree,page.locator("main").aria_snapshot(),label+" accessibility changed during screenshots")
+                        for state in (pre,first_state,second_state):
+                            self.assertEqual(state["href"],state["frameURL"],label+" target and iframe URL differ")
+                            self.assertFalse(state["protectionAncestor"],label+" resource link became protected")
+                        samples[key]=(data,tree,picture,before,second,first_pixels,second_pixels)
+        # Capture every independent context first; one screenshot mismatch
+        # must not prevent collecting the other version or later pairs.
+        self.assertEqual(16,len(samples),"missing resource-link captures")
+        for history_state in ("fresh-context","target-visited"):
+            for pair in range(4):
+                for version in ("baseline","pilot"):
+                    key=(history_state,pair,version)
+                    current=samples[key]
+                    label=f"{history_state}/pair-{pair+1}/{version}"
+                    with self.subTest(history=history_state,pair=pair+1,version=version,comparison="same-document"):
+                        self.assert_screenshot_equal(current[2],current[4],label+" same-document")
+                        print("U17 LINK PASS "+label+" same-document",flush=True)
+                    if pair:
+                        reference=samples[(history_state,0,version)]
+                        with self.subTest(history=history_state,pair=pair+1,version=version,comparison="same-version"):
+                            self.assertEqual(reference[:2],current[:2],label+" same-version layout/ARIA mismatch")
+                            self.assertEqual(reference[3],current[3],label+" same-version geometry mismatch")
+                            self.assert_screenshot_equal(reference[2],current[2],label+" same-version")
+                            print("U17 LINK PASS "+label+" same-version",flush=True)
+                baseline=samples[(history_state,pair,"baseline")]
+                pilot=samples[(history_state,pair,"pilot")]
+                with self.subTest(history=history_state,pair=pair+1,comparison="baseline-pilot"):
+                    self.assertEqual(baseline[:2],pilot[:2],history_state+" layout/ARIA mismatch")
+                    self.assertEqual(baseline[3],pilot[3],history_state+" geometry mismatch")
+                    self.assert_screenshot_equal(baseline[2],pilot[2],f"{history_state}/pair-{pair+1} baseline-pilot")
+                    print(f"U17 LINK PASS {history_state}/pair-{pair+1} baseline-pilot",flush=True)
+        # Cross-history colour comparisons are observations only: a genuinely
+        # visited link is allowed to look different to an unvisited link.
+        # Full strict comparisons above remain mandatory within each state.
+        for pair in range(4):
+            for version in ("baseline","pilot"):
+                a=samples[("fresh-context",pair,version)]
+                b=samples[("target-visited",pair,version)]
+                print("U17 LINK HISTORY "+json.dumps({"pair":pair+1,"version":version,
+                    "samePNG":a[2]==b[2],"freshColours":a[5]["colours"],
+                    "visitedColours":b[5]["colours"]},sort_keys=True),flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
