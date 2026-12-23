@@ -1,0 +1,29 @@
+name: Isolated content protection pilot
+on:
+  push:
+    branches: ["feature/content-protection-pilot"]
+    paths:
+      - "content-protection.css"
+      - "content-protection.js"
+      - "tests/content-protection-check.py"
+      - "tests/fixtures/content-protection/**"
+      - ".github/workflows/content-protection-pilot.yml"
+permissions:
+  contents: read
+jobs:
+  fixture-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser test runtime
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Execute isolated fixture checks
+        run: python tests/content-protection-check.py

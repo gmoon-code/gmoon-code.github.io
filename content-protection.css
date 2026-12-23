@@ -1,0 +1,18 @@
+/* Opt-in only. The controller enables validated text units at runtime. */
+html[data-moon-content-protection-active="true"] [data-moon-protection-unit="active"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Fail open for any editable or explicitly exempt descendants, even while
+   a DOM change is waiting for the controller's eligibility recheck. */
+html[data-moon-content-protection-active="true"] [data-moon-protection-unit="active"] :is(
+  a, button, input, textarea, select, option, label, form, [contenteditable],
+  [data-moon-protection-exempt], [role="textbox"], [role="button"],
+  [role="link"], [role="combobox"], [tabindex], code, kbd, samp
+) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}

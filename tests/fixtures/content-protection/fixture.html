@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-moon-content-protection="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Isolated content-protection test fixture</title>
+  <link rel="stylesheet" href="/content-protection.css">
+  <script defer src="/content-protection.js"></script>
+  <style>
+    body { font: 17px/1.55 system-ui, sans-serif; margin: 1rem; }
+    main { max-width: 44rem; margin: auto; }
+    input, textarea { font: inherit; max-width: 90%; }
+    iframe { display: block; width: 90%; height: 120px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #171717; color: #eee; }
+      a { color: #a9d2ff; }
+    }
+  </style>
+</head>
+<body>
+<header><p id="header-marked" data-moon-protect="text">Selectable navigation header.</p></header>
+<main tabindex="-1">
+  <h1>Isolated fixture only</h1>
+  <article>
+    <p id="ordinary">Unrestricted paragraph for the baseline copy test.</p>
+    <p id="protected" data-moon-protect="text">Original sample paragraph with <em>nested emphasis</em> and a final phrase.</p>
+    <p id="mixed" data-moon-protect="text">This whole paragraph stays open because it contains a <a id="inline-link" href="#target">resource link</a>.</p>
+    <p id="split"><span id="protected-span" data-moon-protect="text">Separately opted-in narrative.</span> <a id="exempt-link" href="#target">Selectable reference link.</a></p>
+    <div id="invalid-container" data-moon-protect="text"><p id="container-child">Broad container opt-ins are rejected.</p></div>
+    <section data-moon-protection-exempt>
+      <h2>References</h2>
+      <p id="reference" data-moon-protect="text">Citation text remains selectable.</p>
+    </section>
+    <figure><figcaption id="caption" data-moon-protect="text">Figure caption is exempt.</figcaption></figure>
+    <table><caption>Data</caption><tbody><tr><td><span id="table-cell" data-moon-protect="text">42 specimens</span></td></tr></tbody></table>
+    <blockquote><p id="quote" data-moon-protect="text">Quoted source text is exempt.</p></blockquote>
+    <details id="disclosure"><summary id="details-summary">Open a resource</summary><p id="detail" data-moon-protect="text">Disclosure text remains selectable.</p></details>
+    <p id="editable" contenteditable="true" data-moon-protect="text">Editable original text.</p>
+    <label for="input">Input</label><input id="input" value="Editable field text">
+    <label for="area">Textarea</label><textarea id="area">Textarea content.</textarea>
+    <p id="dynamic" data-moon-protect="text">Dynamically changing paragraph.</p>
+    <p id="nested-parent" data-moon-protect="text">Outer text <span id="nested-child" data-moon-protect="text">inner explicit unit.</span></p>
+    <p id="after">Selectable text after the protected content.</p>
+    <button id="target" type="button">Focusable destination</button>
+  </article>
+  <iframe id="preview" title="Simulated embedded editor preview"></iframe>
+  <script>
+    // Prevent recursion: same opt-in document inside an iframe, as in an editor.
+    if (window.self === window.top) document.getElementById("preview").src = location.pathname + "?embedded";
+  </script>
+</main>
+</body>
+</html>
