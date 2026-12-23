@@ -1,4 +1,4 @@
-"""Phase 4A checks: three exact-source article pilots and their special content.
+"""Phase 4A/4B checks: exact-source article pilots and their special content.
 
 Run on the isolated feature branch, with no remote writes or live page requests.
 The Phase 2 fixture and U02 checks remain separate, unchanged suites.
@@ -24,6 +24,9 @@ SPECS = {
     "U01": ("f84641dc51ddfc8b1bb333b952e823b5a3df285a", 4, "2026-10-25"),
     "U13": ("052e91ce88e049535db934fa9f33f02dd4b914a8", 14, "2026-11-18"),
     "U17": ("cfb091342d347cdcd0c6983f923a1956f88eb0df", 5, "2026-11-29"),
+    "U03": ("f86a1d375657b6dff9eae422625c6b6e3bf37a1c", 2, "2026-12-04"),
+    "U04": ("cdab2c061cec32850c82256e6bf6b62bf631dfdf", 11, "2026-10-11"),
+    "U05": ("9cfd0893e07a0b8d466c1a23b2c83c98af6a8a83", 2, "2026-12-05"),
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
@@ -346,6 +349,9 @@ class BatchChecks(unittest.TestCase):
             "U01": [".related-update a", ".article-head h1", ".entry-date"],
             "U13": [".table-number", ".table-title", ".table-note", "table th", "table td", ".prose h2:last-of-type + p", ".prose a"],
             "U17": [".prose > p:first-child", ".figure-number", ".figure-title", ".resource-link a", ".prose ul li a"],
+            "U03": ["a.back", ".entry-category"],
+            "U04": [".prose > p:last-child", ".prose > p:last-child em", ".prose > p:last-child a"],
+            "U05": [".related-update a", "a.back", ".entry-category"],
         }
         for article, (_, count, date) in SPECS.items():
             with self.subTest(article=article), self.page(article) as (page, _):
@@ -387,7 +393,10 @@ class BatchChecks(unittest.TestCase):
     @unittest.skipUnless(ENGINE == "chromium", "actual clipboard via Chromium")
     def test_03_real_clipboard(self):
         exemptions = {"U01": (".related-update a", "Pungmul"), "U13": (".table-note", "fictional students"),
-                      "U17": (".figure-title", "Comparison of two scientific colour maps")}
+                      "U17": (".figure-title", "Comparison of two scientific colour maps"),
+                      "U03": (".entry-date", "December 4, 2026"),
+                      "U04": (".prose > p:last-child", "Haraway, D. (1988)"),
+                      "U05": (".related-update a", "Research Methods Studio")}
         for article, (selector, excerpt) in exemptions.items():
             with self.subTest(article=article), self.page(article) as (page, _):
                 self.open(page, article)
@@ -648,9 +657,22 @@ class BatchChecks(unittest.TestCase):
                 elif article=="U13":
                     expect(preview.locator("table tbody td")).to_have_count(12)
                     expect(preview.locator(".table-note")).to_contain_text("fictional students")
-                else:
+                elif article=="U17":
                     expect(preview.locator(".colour-frame")).to_have_count(1)
                     expect(preview.locator(".prose ul li")).to_have_count(3)
+                elif article=="U03":
+                    expect(preview.locator(".prose > p")).to_have_count(2)
+                    expect(preview.locator(".article-end a")).to_have_attribute("href","updates.html#U03")
+                elif article=="U04":
+                    expect(preview.locator(".prose > p")).to_have_count(12)
+                    expect(preview.locator(".prose > p:nth-of-type(2) em")).to_have_text("Situated Knowledges")
+                    expect(preview.locator(".prose > p:last-child a")).to_have_attribute("href","https://doi.org/10.2307/3178066")
+                    expect(preview.locator(".prose > p:last-child")).not_to_have_attribute("data-moon-protect","text")
+                elif article=="U05":
+                    expect(preview.locator(".prose > p")).to_have_count(2)
+                    expect(preview.locator(".related-update a")).to_have_attribute("href","research-methods-studio.html")
+                else:
+                    self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
                 expect(para).to_have_text(original)
                 print(f"{article}: actual Editor V2 source/edit/preview/undo and special content verified",flush=True)
@@ -787,6 +809,78 @@ class BatchChecks(unittest.TestCase):
                 print("U17 LINK HISTORY "+json.dumps({"pair":pair+1,"version":version,
                     "samePNG":a[2]==b[2],"freshColours":a[5]["colours"],
                     "visitedColours":b[5]["colours"]},sort_keys=True),flush=True)
+
+
+    def test_12_phase4b_paragraphs_references_and_project_navigation(self):
+        # Check every new prose paragraph, not just the first. The sole
+        # bibliography paragraph in U04 is intentionally excluded in full.
+        # Compare ordinary visitor navigation in baseline and pilot;
+        # the DOI response is an in-memory local test interception, never a
+        # live outbound request or an assertion about third-party availability.
+        for article in ("U03","U04","U05"):
+            count=SPECS[article][1]
+            for baseline in (True,False):
+                version="baseline" if baseline else "pilot"
+                with self.subTest(article=article,version=version),self.page(article,baseline=baseline,width=390) as (page,_):
+                    self.open(page,article)
+                    expect(page.locator(".prose > p")).to_have_count(count+(1 if article=="U04" else 0))
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else count)
+                    for index in range(1,count+1):
+                        selector=f".prose > p:nth-of-type({index})"
+                        loc=page.locator(selector)
+                        if baseline:
+                            self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                            self.assertIn(common.select_style(loc),("auto","text","all"))
+                        else:
+                            expect(loc).to_have_attribute("data-moon-protect","text")
+                            expect(loc).to_have_attribute("data-moon-protection-unit","active")
+                            self.assertEqual("none",common.select_style(loc))
+                        select_copy(page,selector,not baseline)
+                    for selector in ("a.back",".article-end a"):
+                        expect(page.locator(selector)).to_have_attribute("href","updates.html#"+article)
+                        select_copy(page,selector,False)
+                    if article=="U04":
+                        emphasis=".prose > p:nth-of-type(2) em"
+                        expect(page.locator(emphasis)).to_have_text("Situated Knowledges")
+                        select_copy(page,emphasis,not baseline)
+                        reference=".prose > p:last-child"
+                        for selector in (reference,reference+" em",reference+" a"):
+                            loc=page.locator(selector)
+                            self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                            self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                            self.assertIn(common.select_style(loc),("auto","text","all"))
+                            select_copy(page,selector,False)
+                        expect(page.locator(reference+" em")).to_have_text("Feminist Studies, 14")
+                        doi="https://doi.org/10.2307/3178066"
+                        link=page.locator(reference+" a")
+                        expect(link).to_have_attribute("href",doi)
+                        expect(link).to_have_text(doi)
+                        intercepted=[]
+                        def intercept_doi(route):
+                            intercepted.append((route.request.method,route.request.url))
+                            route.fulfill(status=200,content_type="text/html",
+                                body='<html><head><title>Local DOI fixture</title></head><body><main id="doi-fixture">Local DOI fixture</main></body></html>')
+                        page.route(doi,intercept_doi)
+                        link.focus();expect(link).to_be_focused()
+                        link.press("Enter")
+                        expect(page.locator("#doi-fixture")).to_have_text("Local DOI fixture")
+                        self.assertEqual(doi,page.url)
+                        self.assertEqual([("GET",doi)],intercepted)
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+                    elif article=="U05":
+                        link=page.locator(".related-update a")
+                        expect(link).to_have_attribute("href","research-methods-studio.html")
+                        select_copy(page,".related-update a",False)
+                        link.focus();expect(link).to_be_focused()
+                        link.press("Enter")
+                        expect(page.locator("h1")).to_have_text("Research Methods Studio")
+                        self.assertEqual(self.origin+"/research-methods-studio.html",page.url)
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+                    else:
+                        page.locator(".article-end a").click()
+                        self.assertTrue(page.url.endswith("updates.html#U03"))
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+                    print(f"Phase 4B {article} {version}: all {count} prose boundaries, exempt links and article-specific navigation verified",flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
