@@ -344,6 +344,37 @@ class BatchChecks(unittest.TestCase):
         if not disabled:
             wait_article(page, article)
 
+    def visit_u17_colour_map(self, page):
+        # Genuine local top-level navigation in this independent browser context.
+        # Do not change link URLs, history preferences or visited-link styling.
+        target=self.origin+"/"+MAP_PATH
+        page.goto(target,wait_until="load")
+        self.assertEqual(target,page.url)
+        expect(page.locator(".swatch")).to_have_count(22)
+        page.evaluate("document.fonts.ready")
+
+    def assert_u17_history_paint(self, state, pixels, label, *, target_visited):
+        # Actual screenshot pixels, not computedStyle(:visited), establish
+        # that the first capture has the intended paint state. Fail if an
+        # explicitly visited target has not been painted as visited.
+        self.assertEqual(self.origin+"/"+MAP_PATH,state["href"],label+" resource target changed")
+        self.assertEqual(state["href"],state["frameURL"],label+" iframe target changed")
+        self.assertFalse(state["protectionAncestor"],label+" resource link became protected")
+        self.assertEqual(2 if target_visited else 1,state["historyLength"],label+" unexpected navigation history")
+        self.assertFalse(any(state[key] for key in ("hover","focus","focusVisible","active")),label+" link interaction state changed")
+        self.assertEqual(0,state["selection"]["ranges"],label+" selection altered link paint")
+        self.assertEqual("loaded",state["fontStatus"],label+" fonts not ready")
+        self.assertTrue(state["fontCheck"],label+" resource font not ready")
+        colours=pixels["colours"]
+        ink=colours["--moon-link-ink"]["pixels"]
+        visited=colours["--moon-link-visited"]["pixels"]
+        self.assertEqual(0,colours["--moon-link-hover"]["pixels"],label+" unexpected hover colour")
+        self.assertTrue((ink>0)!=(visited>0),label+" could not distinguish actual link paint")
+        if target_visited:
+            self.assertGreater(visited,0,label+" explicit visit did not produce visited-link paint")
+            self.assertEqual(0,ink,label+" explicitly visited link still has unvisited-link paint")
+        print(f"U17 HISTORY PAINT {label}: ink={ink}, visited={visited}, explicit_visit={target_visited}",flush=True)
+
     def test_01_exact_original_sources_and_figure_asset(self):
         for article, (blob, count, _) in SPECS.items():
             with self.subTest(article=article):
@@ -444,6 +475,10 @@ class BatchChecks(unittest.TestCase):
                     # these three U17 configurations. Retest independently,
                     # alternating order and retaining exact byte equality.
                     repeats=3 if article=="U17" and (width,theme) in ((390,"light"),(1280,"light"),(1280,"dark")) else 1
+                    # Only the two failing Firefox light-mode configurations
+                    # use a matched, genuine visited history precondition.
+                    # All first screenshots and strict comparisons remain.
+                    controlled_history=article=="U17" and ENGINE=="firefox" and theme=="light" and width in (390,1280)
                     reference={}
                     for pair in range(repeats):
                         with self.subTest(article=article,width=width,theme=theme,pair=pair+1):
@@ -452,6 +487,8 @@ class BatchChecks(unittest.TestCase):
                             for baseline in order:
                                 version="baseline" if baseline else "pilot"
                                 with self.page(article, baseline=baseline, width=width, theme=theme) as (page,_):
+                                    if controlled_history:
+                                        self.visit_u17_colour_map(page)
                                     self.open(page,article)
                                     expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
                                     label=f"{ENGINE}/{width}px/{theme}/screenshot-{pair+1}/{version}"
@@ -466,6 +503,10 @@ class BatchChecks(unittest.TestCase):
                                         self.assertEqual(data,page.evaluate(snapshot),label+" layout changed during screenshot")
                                         if ENGINE=="firefox" and width==320 and theme=="light":
                                             log_u17_link_capture(page,picture,label+"/original-gate",page.evaluate(U17_LINK_STATE))
+                                        if controlled_history:
+                                            state=page.evaluate(U17_LINK_STATE)
+                                            pixels=log_u17_link_capture(page,picture,label+"/controlled-history-gate",state)
+                                            self.assert_u17_history_paint(state,pixels,label,target_visited=True)
                                     result=(data,tree,picture)
                                     if version in reference:
                                         self.assertEqual(reference[version][0:2],result[0:2],label+" same-version layout/ARIA mismatch")
@@ -772,6 +813,9 @@ class BatchChecks(unittest.TestCase):
 
     @unittest.skipUnless(ENGINE == "firefox", "isolated Firefox resource-link diagnostics")
     def test_11_u17_firefox_resource_link_diagnostics(self):
+        self.check_u17_firefox_resource_link_diagnostics(320)
+
+    def check_u17_firefox_resource_link_diagnostics(self, width):
         # Use genuinely independent contexts and the same local document URL,
         # with original rendering/preferences intact. The first state has no
         # explicit top-level visit; the iframe can still affect browser history.
@@ -783,14 +827,10 @@ class BatchChecks(unittest.TestCase):
                 for baseline in ((True,False) if pair%2==0 else (False,True)):
                     version="baseline" if baseline else "pilot"
                     key=(history_state,pair,version)
-                    label=f"firefox/320px/light/{history_state}/pair-{pair+1}/{version}"
-                    with self.subTest(history=history_state,pair=pair+1,version=version), self.page("U17",baseline=baseline,width=320,theme="light") as (page,_):
+                    label=f"firefox/{width}px/light/{history_state}/pair-{pair+1}/{version}"
+                    with self.subTest(width=width,history=history_state,pair=pair+1,version=version), self.page("U17",baseline=baseline,width=width,theme="light") as (page,_):
                         if history_state=="target-visited":
-                            target=self.origin+"/"+MAP_PATH
-                            page.goto(target,wait_until="load")
-                            self.assertEqual(target,page.url)
-                            expect(page.locator(".swatch")).to_have_count(22)
-                            page.evaluate("document.fonts.ready")
+                            self.visit_u17_colour_map(page)
                         self.open(page,"U17")
                         expect(page.locator("html")).to_have_attribute("data-moon-theme","light")
                         before=stable_u17_geometry(page,label+"/before")
@@ -815,33 +855,40 @@ class BatchChecks(unittest.TestCase):
                         for state in (pre,first_state,second_state):
                             self.assertEqual(state["href"],state["frameURL"],label+" target and iframe URL differ")
                             self.assertFalse(state["protectionAncestor"],label+" resource link became protected")
+                        if width in (390,1280):
+                            # Report and verify actual paint in both history
+                            # states. Fresh contexts may already be visited
+                            # via the iframe; never use colour to omit a pair.
+                            self.assert_u17_history_paint(first_state,first_pixels,label+"/first",target_visited=history_state=="target-visited")
+                            self.assert_u17_history_paint(second_state,second_pixels,label+"/second",target_visited=history_state=="target-visited")
                         samples[key]=(data,tree,picture,before,second,first_pixels,second_pixels)
         # Capture every independent context first; one screenshot mismatch
         # must not prevent collecting the other version or later pairs.
         self.assertEqual(16,len(samples),"missing resource-link captures")
+        comparison_prefix="" if width==320 else f"{width}px/"
         for history_state in ("fresh-context","target-visited"):
             for pair in range(4):
                 for version in ("baseline","pilot"):
                     key=(history_state,pair,version)
                     current=samples[key]
-                    label=f"{history_state}/pair-{pair+1}/{version}"
-                    with self.subTest(history=history_state,pair=pair+1,version=version,comparison="same-document"):
+                    label=f"{comparison_prefix}{history_state}/pair-{pair+1}/{version}"
+                    with self.subTest(width=width,history=history_state,pair=pair+1,version=version,comparison="same-document"):
                         self.assert_screenshot_equal(current[2],current[4],label+" same-document")
                         print("U17 LINK PASS "+label+" same-document",flush=True)
                     if pair:
                         reference=samples[(history_state,0,version)]
-                        with self.subTest(history=history_state,pair=pair+1,version=version,comparison="same-version"):
+                        with self.subTest(width=width,history=history_state,pair=pair+1,version=version,comparison="same-version"):
                             self.assertEqual(reference[:2],current[:2],label+" same-version layout/ARIA mismatch")
                             self.assertEqual(reference[3],current[3],label+" same-version geometry mismatch")
                             self.assert_screenshot_equal(reference[2],current[2],label+" same-version")
                             print("U17 LINK PASS "+label+" same-version",flush=True)
                 baseline=samples[(history_state,pair,"baseline")]
                 pilot=samples[(history_state,pair,"pilot")]
-                with self.subTest(history=history_state,pair=pair+1,comparison="baseline-pilot"):
+                with self.subTest(width=width,history=history_state,pair=pair+1,comparison="baseline-pilot"):
                     self.assertEqual(baseline[:2],pilot[:2],history_state+" layout/ARIA mismatch")
                     self.assertEqual(baseline[3],pilot[3],history_state+" geometry mismatch")
-                    self.assert_screenshot_equal(baseline[2],pilot[2],f"{history_state}/pair-{pair+1} baseline-pilot")
-                    print(f"U17 LINK PASS {history_state}/pair-{pair+1} baseline-pilot",flush=True)
+                    self.assert_screenshot_equal(baseline[2],pilot[2],f"{comparison_prefix}{history_state}/pair-{pair+1} baseline-pilot")
+                    print(f"U17 LINK PASS {comparison_prefix}{history_state}/pair-{pair+1} baseline-pilot",flush=True)
         # Cross-history colour comparisons are observations only: a genuinely
         # visited link is allowed to look different to an unvisited link.
         # Full strict comparisons above remain mandatory within each state.
@@ -849,7 +896,7 @@ class BatchChecks(unittest.TestCase):
             for version in ("baseline","pilot"):
                 a=samples[("fresh-context",pair,version)]
                 b=samples[("target-visited",pair,version)]
-                print("U17 LINK HISTORY "+json.dumps({"pair":pair+1,"version":version,
+                print("U17 LINK HISTORY "+json.dumps({"width":width,"pair":pair+1,"version":version,
                     "samePNG":a[2]==b[2],"freshColours":a[5]["colours"],
                     "visitedColours":b[5]["colours"]},sort_keys=True),flush=True)
 
@@ -1028,6 +1075,15 @@ class BatchChecks(unittest.TestCase):
                         source=".prose ul li:last-child a"
                         reference_navigation(source,"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001203784")
                     print(f"Phase 4C {article} {version}: exact {len(protected)} prose boundaries, exempt content and article-specific navigation verified",flush=True)
+
+    @unittest.skipUnless(ENGINE == "firefox", "isolated Firefox resource-link history diagnostics")
+    def test_14_u17_firefox_affected_width_history_diagnostics(self):
+        # Retain all strict same-document, independent same-version and
+        # baseline/pilot comparisons in BOTH fresh and explicitly visited
+        # contexts. A fresh-context discrepancy is still a failure.
+        for width in (390,1280):
+            with self.subTest(width=width):
+                self.check_u17_firefox_resource_link_diagnostics(width)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
