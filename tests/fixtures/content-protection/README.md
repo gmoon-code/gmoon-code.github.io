@@ -1,7 +1,8 @@
 # Isolated content protection fixture
 
-This is a test-only prototype. No existing public page includes either new
-asset. Do not expose the fixture as public content.
+This is a branch-only prototype. U02 is the sole existing page opted in on
+the feature branch. No deployed page is changed. Do not expose the fixture
+as public content.
 
 Activation requires the site-wide `MASTER_ENABLED` switch, an explicit
 `data-moon-content-protection="on"` page marker, and individual
@@ -30,6 +31,8 @@ The test uses a loopback HTTP server and Chromium through Playwright.
 The branch-only workflow has read-only permissions and no deployment,
 publishing or artifact-upload steps. It must not be merged as-is; remove
 the fixture and branch-only workflow from any eventual public deployment.
-Physical touch devices, screen readers and other engines require separate
-verification. Text-selection-dependent accessibility features can be
+The U02 checks run against the actual branch article and original HTML
+reconstructed from verified source. The branch workflow exercises Chromium,
+Firefox and WebKit; actual clipboard and Editor V2 checks run in Chromium.
+Physical touch devices and screen readers require separate verification. Text-selection-dependent accessibility features can be
 affected by any selection restriction.

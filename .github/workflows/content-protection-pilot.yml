@@ -5,15 +5,23 @@ on:
     paths:
       - "content-protection.css"
       - "content-protection.js"
+      - "update-u02.html"
       - "tests/content-protection-check.py"
+      - "tests/content-protection-u02-check.py"
       - "tests/fixtures/content-protection/**"
       - ".github/workflows/content-protection-pilot.yml"
 permissions:
   contents: read
 jobs:
-  fixture-chromium:
+  article-pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      CONTENT_PROTECTION_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,9 +29,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install browser test runtime
+      - name: Install selected browser test runtime
         run: |
           python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium
-      - name: Execute isolated fixture checks
+          python -m playwright install --with-deps "$CONTENT_PROTECTION_ENGINE"
+      - name: Install pinned accessibility checker
+        if: matrix.engine == 'chromium'
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund axe-core@4.14.0
+      - name: Execute isolated fixture regression checks
+        if: matrix.engine == 'chromium'
         run: python tests/content-protection-check.py
+      - name: Execute actual U02 article pilot checks
+        run: python tests/content-protection-u02-check.py
