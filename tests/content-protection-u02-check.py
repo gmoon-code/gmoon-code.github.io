@@ -324,9 +324,24 @@ class ArticlePilot(unittest.TestCase):
             page.goto(self.origin+"/update-u03.html",wait_until="load")
             expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
             expect(page.locator(ACTIVE)).to_have_count(2)
+            # U07 is now explicitly opted in. Move the unchanged zero-active
+            # assertion to U09, verified unprotected before Phase 4C.
             page.goto(self.origin+"/update-u07.html",wait_until="load")
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+            expect(page.locator(ACTIVE)).to_have_count(2)
+            expect(page.locator(".prose > p[data-moon-protect='text']")).to_have_count(2)
+            for index in (1,2):
+                expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
+            self.assertIsNone(page.locator(".prose > p:nth-of-type(3)").get_attribute("data-moon-protect"))
+            self.assertIsNone(page.locator(".prose > p:nth-of-type(3) a").get_attribute("data-moon-protection-unit"))
+            page.goto(self.origin+"/update-u09.html",wait_until="load")
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
+            self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection"))
+            expect(page.locator("[data-moon-protect]")).to_have_count(0)
+            select_range(page,".prose > p:first-child")
+            self.assertFalse(prevented(page))
+            self.assertIn(select_style(page.locator(".prose > p:first-child")),("auto","text","all"))
             self.assertEqual([],writes)
             self.assertEqual([],errors)
 

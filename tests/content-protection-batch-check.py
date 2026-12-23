@@ -1,7 +1,7 @@
-"""Phase 4A/4B checks: exact-source article pilots and their special content.
+"""Phase 4A/4B/4C checks: exact-source article pilots and their special content.
 
 Run on the isolated feature branch, with no remote writes or live page requests.
-The Phase 2 fixture and U02 checks remain separate, unchanged suites.
+The Phase 2 fixture and U02 checks remain separate suites.
 """
 import base64
 from contextlib import contextmanager
@@ -27,9 +27,17 @@ SPECS = {
     "U03": ("f86a1d375657b6dff9eae422625c6b6e3bf37a1c", 2, "2026-12-04"),
     "U04": ("cdab2c061cec32850c82256e6bf6b62bf631dfdf", 11, "2026-10-11"),
     "U05": ("9cfd0893e07a0b8d466c1a23b2c83c98af6a8a83", 2, "2026-12-05"),
+    "U06": ("aacfb54f84d7dcffe41cd753014ccb7b6f1f1f45", 11, "2026-11-15"),
+    "U07": ("2dba09633f15fe949f988398822e2d57d10224f0", 2, "2026-08-23"),
+    "U08": ("8819da9c355d198feb33fb3e1809eba96db85625", 7, "2026-10-30"),
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
+U06_FIGURE = "assets/updates/figures/U06-claim-approval.svg"
+U06_FIGURE_BLOB = "4988698a37ae18ea7d71edf5cfaf45e8f6798101"
+U06_FIGURE_ALT = "69 of 124 claims approved (55.6%) for large enterprises; 19 of 50 (38.0%) for small and medium-sized enterprises."
+U07_SOURCE = "https://www.research.autodesk.com/publications/same-stats-different-graphs/"
+U09_CONTROL_BLOB = "2e7639d76760c9dee9ade5030f7823579ba5b850"
 # Exact, authorised U17 script substitution; no other historical bytes may change.
 U17_ORIGINAL_SCRIPT = b"""<script>const f=document.querySelector("iframe");f.addEventListener("load",()=>{try{const d=f.contentDocument;const fit=()=>{const cs=f.contentWindow.getComputedStyle(d.body);f.height=Math.ceil(d.body.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)+4)};fit();new ResizeObserver(fit).observe(d.body)}catch(e){}});</script>"""
 U17_REPAIRED_SCRIPT = b"""<script>
@@ -108,6 +116,10 @@ def wait_article(page, article):
         frame = page.frame_locator(".colour-frame")
         expect(frame.locator(".swatch")).to_have_count(22)
         frame.locator("main").evaluate("() => document.fonts.ready")
+    if article == "U06":
+        image = page.locator(".moon-format figure img")
+        expect(image).to_have_count(1)
+        image.evaluate("async el=>{await el.decode();if(!el.complete||!el.naturalWidth)throw Error('U06 figure not loaded')}")
 
 
 # The article's existing iframe load handler and ResizeObserver update its
@@ -343,6 +355,12 @@ class BatchChecks(unittest.TestCase):
                     self.assertEqual(1,baseline.count(U17_REPAIRED_SCRIPT))
                     print(f"U17 repaired unprotected baseline blob {common.blob_hash(baseline)}",flush=True)
         self.assertEqual(MAP_BLOB, common.blob_hash((ROOT / MAP_PATH).read_bytes()))
+        self.assertEqual(U06_FIGURE_BLOB, common.blob_hash((ROOT / U06_FIGURE).read_bytes()))
+        control=(ROOT / path_for("U09")).read_bytes()
+        self.assertEqual(U09_CONTROL_BLOB,common.blob_hash(control))
+        for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
+            self.assertNotIn(marker,control)
+        print("U06: exact SVG Git blob; U09: exact unprotected control Git blob",flush=True)
 
     def test_02_selection_boundaries_and_exemptions(self):
         selectors = {
@@ -352,6 +370,11 @@ class BatchChecks(unittest.TestCase):
             "U03": ["a.back", ".entry-category"],
             "U04": [".prose > p:last-child", ".prose > p:last-child em", ".prose > p:last-child a"],
             "U05": [".related-update a", "a.back", ".entry-category"],
+            "U06": [".prose > p:nth-of-type(3)", ".prose > p:nth-of-type(3) a",
+                    ".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
+                    ".figure-note a", ".prose ul li a"],
+            "U07": [".prose > p:last-child", ".prose > p:last-child a"],
+            "U08": [".prose ul li a", ".prose ul li em"],
         }
         for article, (_, count, date) in SPECS.items():
             with self.subTest(article=article), self.page(article) as (page, _):
@@ -396,7 +419,10 @@ class BatchChecks(unittest.TestCase):
                       "U17": (".figure-title", "Comparison of two scientific colour maps"),
                       "U03": (".entry-date", "December 4, 2026"),
                       "U04": (".prose > p:last-child", "Haraway, D. (1988)"),
-                      "U05": (".related-update a", "Research Methods Studio")}
+                      "U05": (".related-update a", "Research Methods Studio"),
+                      "U06": (".figure-note", "69 of 124 claims"),
+                      "U07": (".prose > p:last-child a", "The Datasaurus Dozen"),
+                      "U08": (".prose ul li a", "National Gugak Center")}
         for article, (selector, excerpt) in exemptions.items():
             with self.subTest(article=article), self.page(article) as (page, _):
                 self.open(page, article)
@@ -637,7 +663,9 @@ class BatchChecks(unittest.TestCase):
                 expect(page.locator("#liveAssetStatus")).to_contain_text("GitHub main source verified",timeout=35000)
                 self.assertTrue(requests)
                 live=page.frame_locator("#livePageFrame")
-                para=live.locator(PROSE).nth(1 if article=="U01" else 0)
+                # Use plain-text prose for edits without flattening existing emphasis.
+                editor_index={"U01":1,"U06":1,"U08":5}.get(article,0)
+                para=live.locator(PROSE).nth(editor_index)
                 expect(para).to_be_visible()
                 expect(live.locator(ACTIVE)).to_have_count(0)
                 original=para.text_content()
@@ -650,7 +678,7 @@ class BatchChecks(unittest.TestCase):
                 expect(para).to_have_text(replacement)
                 page.locator("#preview").click();expect(page.locator("#previewDialog")).to_be_visible()
                 preview=page.frame_locator("#previewFrame")
-                expect(preview.locator(PROSE).nth(1 if article=="U01" else 0)).to_have_text(replacement)
+                expect(preview.locator(PROSE).nth(editor_index)).to_have_text(replacement)
                 expect(preview.locator(ACTIVE)).to_have_count(0)
                 if article=="U01":
                     expect(preview.locator(".prose > p").first.locator("em")).to_have_count(3)
@@ -671,6 +699,21 @@ class BatchChecks(unittest.TestCase):
                 elif article=="U05":
                     expect(preview.locator(".prose > p")).to_have_count(2)
                     expect(preview.locator(".related-update a")).to_have_attribute("href","research-methods-studio.html")
+                elif article=="U06":
+                    expect(preview.locator(".prose > p").first.locator("em")).to_have_text("SHARPS")
+                    expect(preview.locator(".prose > p:nth-of-type(3) a")).to_have_attribute("href","https://sharps.or.kr/english/?bmode=view&idx=14420528")
+                    expect(preview.locator(".moon-format figure img")).to_have_attribute("alt",U06_FIGURE_ALT)
+                    expect(preview.locator(".moon-format figure img")).to_have_attribute("src",U06_FIGURE)
+                    expect(preview.locator(".figure-full-size a")).to_have_attribute("href",U06_FIGURE)
+                    expect(preview.locator(".figure-note")).to_contain_text("Rates refer to submitted claims, not disease incidence.")
+                elif article=="U07":
+                    expect(preview.locator(".prose > p")).to_have_count(3)
+                    expect(preview.locator(".prose > p:last-child a")).to_have_attribute("href",U07_SOURCE)
+                    expect(preview.locator(".prose > p:last-child")).not_to_have_attribute("data-moon-protect","text")
+                elif article=="U08":
+                    expect(preview.locator(".prose > p:first-child em")).to_have_text(
+                        ["Utdari, a regional pungmul style","pungmul, traditional Korean folk percussion"])
+                    expect(preview.locator(".prose ul li a")).to_have_count(4)
                 else:
                     self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
@@ -881,6 +924,110 @@ class BatchChecks(unittest.TestCase):
                         self.assertTrue(page.url.endswith("updates.html#U03"))
                         expect(page.locator(ACTIVE)).to_have_count(0)
                     print(f"Phase 4B {article} {version}: all {count} prose boundaries, exempt links and article-specific navigation verified",flush=True)
+
+    def test_13_phase4c_exact_boundaries_figure_and_resources(self):
+        # Explicit ordinals from the original article structures. U06 retains
+        # its whole linked citation paragraph, U07 its whole source paragraph.
+        boundaries={"U06":(12,(1,2,4,5,6,7,8,9,10,11,12)),
+                    "U07":(3,(1,2)),
+                    "U08":(7,(1,2,3,4,5,6,7))}
+        for article,(total,protected) in boundaries.items():
+            for baseline in (True,False):
+                version="baseline" if baseline else "pilot"
+                with self.subTest(article=article,version=version),self.page(article,baseline=baseline,width=390) as (page,_):
+                    self.open(page,article)
+                    expect(page.locator(".prose > p")).to_have_count(total)
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else len(protected))
+                    for index in range(1,total+1):
+                        selector=f".prose > p:nth-of-type({index})"
+                        loc=page.locator(selector)
+                        active=not baseline and index in protected
+                        if active:
+                            expect(loc).to_have_attribute("data-moon-protect","text")
+                            expect(loc).to_have_attribute("data-moon-protection-unit","active")
+                            self.assertEqual("none",common.select_style(loc))
+                        else:
+                            self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                            self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                            self.assertIn(common.select_style(loc),("auto","text","all"))
+                        select_copy(page,selector,active)
+
+                    def exempt(selector):
+                        loc=page.locator(selector)
+                        expect(loc).to_have_count(1)
+                        self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                        self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                        self.assertIn(common.select_style(loc),("auto","text","all"))
+                        select_copy(page,selector,False)
+
+                    def reference_navigation(selector,url):
+                        # In-memory response only; no third-party network request.
+                        link=page.locator(selector)
+                        expect(link).to_have_attribute("href",url)
+                        intercepted=[]
+                        def intercept(route):
+                            intercepted.append((route.request.method,route.request.url))
+                            route.fulfill(status=200,content_type="text/html",
+                                body='<html><head><title>Local source fixture</title></head><body><main id="source-fixture">Local source fixture</main></body></html>')
+                        page.route(url,intercept)
+                        link.focus();expect(link).to_be_focused()
+                        link.press("Enter")
+                        expect(page.locator("#source-fixture")).to_have_text("Local source fixture")
+                        self.assertEqual(url,page.url)
+                        self.assertEqual([("GET",url)],intercepted)
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+
+                    for selector in ("a.back",".article-end a"):
+                        expect(page.locator(selector)).to_have_attribute("href","updates.html#"+article)
+                        exempt(selector)
+                    if article=="U06":
+                        citation=".prose > p:nth-of-type(3)"
+                        for selector in (citation,citation+" a",citation+" a em",
+                                         ".figure-number",".figure-title",".figure-note",
+                                         ".figure-note a",".figure-full-size a"):
+                            exempt(selector)
+                        expect(page.locator(citation+" a")).to_have_attribute("href","https://sharps.or.kr/english/?bmode=view&idx=14420528")
+                        expect(page.locator(".figure-note a")).to_have_attribute("href","https://doi.org/10.35371/aoem.2025.37.e6")
+                        expect(page.locator(".figure-note")).to_contain_text("Rates refer to submitted claims, not disease incidence.")
+                        expect(page.locator(".prose ul li")).to_have_count(3)
+                        for index in range(1,4):
+                            for suffix in (""," a"):
+                                exempt(f".prose ul li:nth-child({index})"+suffix)
+                        emphasis=".prose > p:first-child em"
+                        expect(page.locator(emphasis)).to_have_text("SHARPS")
+                        select_copy(page,emphasis,not baseline)
+                        image=page.locator(".moon-format figure img")
+                        expect(image).to_have_attribute("src",U06_FIGURE)
+                        expect(image).to_have_attribute("alt",U06_FIGURE_ALT)
+                        self.assertTrue(image.evaluate("el=>el.complete&&el.naturalWidth>0&&el.naturalHeight>0"))
+                        link=page.locator(".figure-full-size a")
+                        expect(link).to_have_attribute("href",U06_FIGURE)
+                        link.focus();expect(link).to_be_focused()
+                        link.press("Enter")
+                        self.assertEqual(self.origin+"/"+U06_FIGURE,page.url)
+                        expect(page.locator("svg")).to_have_attribute("role","img")
+                        expect(page.locator("svg")).to_have_attribute("aria-labelledby","figure-title figure-desc")
+                        expect(page.locator("#figure-title")).to_have_text("Occupational disease compensation claim approval")
+                        expect(page.locator("#figure-desc")).to_contain_text("Percent of submitted claims approved, not disease incidence.")
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+                    elif article=="U07":
+                        expect(page.locator(".article-head h1")).to_have_text("Visualising Statistical Data")
+                        source=".prose > p:nth-of-type(3) a"
+                        exempt(source)
+                        expect(page.locator(source)).to_have_text("The Datasaurus Dozen — Matejka & Fitzmaurice (2017)")
+                        reference_navigation(source,U07_SOURCE)
+                    else:
+                        expect(page.locator(".prose > p:first-child em")).to_have_text(
+                            ["Utdari, a regional pungmul style","pungmul, traditional Korean folk percussion"])
+                        for index in (1,2):
+                            select_copy(page,f".prose > p:first-child em:nth-of-type({index})",not baseline)
+                        expect(page.locator(".prose ul li")).to_have_count(4)
+                        for index in range(1,5):
+                            for suffix in (""," a"," a em:first-of-type"):
+                                exempt(f".prose ul li:nth-child({index})"+suffix)
+                        source=".prose ul li:last-child a"
+                        reference_navigation(source,"https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001203784")
+                    print(f"Phase 4C {article} {version}: exact {len(protected)} prose boundaries, exempt content and article-specific navigation verified",flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
