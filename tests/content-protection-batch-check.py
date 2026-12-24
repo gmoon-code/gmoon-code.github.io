@@ -1,4 +1,4 @@
-"""Phase 4A/4B/4C/4D/4E checks: exact-source article pilots and their special content.
+"""Phase 4A/4B/4C/4D/4E/4F checks: exact-source article pilots and their special content.
 
 Run on the isolated feature branch, with no remote writes or live page requests.
 The Phase 2 fixture and U02 checks remain separate suites.
@@ -36,6 +36,7 @@ SPECS = {
     "U12": ("62d5e525605982d4a7d052634ac6496dd768df7d", 2, "2026-10-21"),
     "U14": ("6c081656a3bc93a14d6e0a6c398d592be46afde2", 7, "2026-09-07"),
     "U15": ("bed02e12db016a4f57bfcc1dff39e48a23644a55", 7, "2026-08-25"),
+    "U16": ("1037be4ef1327303f569bc517c11d79de62a02e7", 17, "2026-09-28"),
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
@@ -43,7 +44,23 @@ U06_FIGURE = "assets/updates/figures/U06-claim-approval.svg"
 U06_FIGURE_BLOB = "4988698a37ae18ea7d71edf5cfaf45e8f6798101"
 U06_FIGURE_ALT = "69 of 124 claims approved (55.6%) for large enterprises; 19 of 50 (38.0%) for small and medium-sized enterprises."
 U07_SOURCE = "https://www.research.autodesk.com/publications/same-stats-different-graphs/"
-U16_CONTROL_BLOB = "1037be4ef1327303f569bc517c11d79de62a02e7"
+U18_CONTROL_BLOB = "840ce7805fe031a564a55c0a05438a9b7439c965"
+U16_FIGURE = "assets/updates/figures/U16-emissions-pathways.svg"
+U16_FIGURE_BLOB = "0f1830c70638b856366195c13dddc784a237d77b"
+U16_FIGURE_ALT = "Both paths reach zero in 2050; the delayed reductions path has greater cumulative emissions."
+U16_NOTE = "Illustrative model, not Korean legislative targets or projections."
+U16_HEADINGS = ("Intergenerational climate justice", "Developments following the decision",
+                "Youth participation in climate action", "Further reading")
+U16_REFERENCES = (
+    ("https://www.idea.int/publications/catalogue/html/role-youth-climate-litigation-republic-korea",
+     "Youn, S. (2026). The Role of Youth in Climate Litigation in the Republic of Korea. International IDEA.", ()),
+    ("https://youth4climateaction.org/climate-litigation",
+     "청소년기후행동 (Youth 4 Climate Action) — 기후 헌법소원 (Climate Constitutional Complaint)",
+     ("Youth 4 Climate Action","Climate Constitutional Complaint")),
+    ("https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289283",
+     "국가법령정보센터 (Korean Law Information Center) — 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법 (Framework Act on Carbon Neutrality and Green Growth for Coping with Climate Crisis)",
+     ("Korean Law Information Center","Framework Act on Carbon Neutrality and Green Growth for Coping with Climate Crisis")),
+)
 U12_SOURCE = "https://www.reelworks.org/blog/2013/02/14/honoring-black-history-month-for-youth-by-youth"
 U15_SOURCE = "https://doi.org/10.1016/j.cell.2023.05.004"
 U14_SOURCES = (
@@ -182,6 +199,10 @@ def wait_article(page, article):
         image=page.locator(".moon-format figure img")
         expect(image).to_have_count(1)
         image.evaluate("async el=>{await el.decode();if(!el.complete||!el.naturalWidth||!el.naturalHeight)throw Error('Phase 4E figure not loaded')}")
+    if article == "U16":
+        image=page.locator(".moon-format figure img")
+        expect(image).to_have_count(1)
+        image.evaluate("async el=>{await el.decode();if(!el.complete||!el.naturalWidth||!el.naturalHeight)throw Error('U16 figure not loaded')}")
 
 
 # The article's existing iframe load handler and ResizeObserver update its
@@ -520,11 +541,13 @@ class BatchChecks(unittest.TestCase):
         for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
             self.assertNotIn(marker,activity)
         print(f"Phase 4E U14 exact unprotected activity Git blob: {U14_ACTIVITY_BLOB}",flush=True)
-        control=(ROOT / path_for("U16")).read_bytes()
-        self.assertEqual(U16_CONTROL_BLOB,common.blob_hash(control))
+        self.assertEqual(U16_FIGURE_BLOB,common.blob_hash((ROOT / U16_FIGURE).read_bytes()))
+        print(f"Phase 4F exact figure Git blob: {U16_FIGURE} {U16_FIGURE_BLOB}",flush=True)
+        control=(ROOT / path_for("U18")).read_bytes()
+        self.assertEqual(U18_CONTROL_BLOB,common.blob_hash(control))
         for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
             self.assertNotIn(marker,control)
-        print("U06: exact SVG Git blob; U16: exact unprotected control Git blob",flush=True)
+        print("U06: exact SVG Git blob; U18: exact unprotected control Git blob",flush=True)
 
     def test_02_selection_boundaries_and_exemptions(self):
         selectors = {
@@ -551,6 +574,8 @@ class BatchChecks(unittest.TestCase):
                     ".prose ul li a", ".prose ul li em", ".resource-link", ".resource-link a"],
             "U15": [".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
                     ".prose > p:last-child", ".prose > p:last-child a", ".prose > p:last-child em"],
+            "U16": [".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
+                    ".prose h2", ".prose ul li a", ".prose ul li em"],
         }
         for article, (_, count, date) in SPECS.items():
             with self.subTest(article=article), self.page(article) as (page, _):
@@ -604,7 +629,8 @@ class BatchChecks(unittest.TestCase):
                       "U11": (".prose > p:last-child", "For further reading: Gordon"),
                       "U12": (".prose > p:last-child a", "Reel Works"),
                       "U14": (".resource-link a", "bilingual proposed classroom activity"),
-                      "U15": (".figure-note", "Illustrative codon example")}
+                      "U15": (".figure-note", "Illustrative codon example"),
+                      "U16": (".figure-note", U16_NOTE)}
         for article, (selector, excerpt) in exemptions.items():
             with self.subTest(article=article), self.page(article) as (page, _):
                 self.open(page, article)
@@ -1015,6 +1041,23 @@ class BatchChecks(unittest.TestCase):
                             expect(preview.locator(".prose > p:nth-of-type(3) em")).to_have_text("Octopus bimaculoides")
                             expect(preview.locator(".prose > p:last-child a")).to_have_attribute("href",U15_SOURCE)
                             expect(preview.locator(".prose > p:last-child em")).to_have_text("Cell")
+                elif article=="U16":
+                    expect(preview.locator(".prose > p")).to_have_count(17)
+                    expect(preview.locator(".prose > p:nth-of-type(2) em")).to_have_text("Youth 4 Climate Action")
+                    expect(preview.locator(".prose > h2")).to_have_text(list(U16_HEADINGS))
+                    expect(preview.locator(".moon-format figure")).to_have_count(1)
+                    expect(preview.locator(".moon-format figure img")).to_have_attribute("src",U16_FIGURE)
+                    expect(preview.locator(".moon-format figure img")).to_have_attribute("alt",U16_FIGURE_ALT)
+                    expect(preview.locator(".figure-full-size a")).to_have_attribute("href",U16_FIGURE)
+                    expect(preview.locator(".figure-note")).to_contain_text(U16_NOTE)
+                    links=preview.locator(".prose ul li a")
+                    expect(links).to_have_count(3)
+                    for i,(url,label,glosses) in enumerate(U16_REFERENCES):
+                        expect(links.nth(i)).to_have_attribute("href",url)
+                        expect(links.nth(i)).to_have_text(label)
+                        expect(links.nth(i).locator("em")).to_have_count(len(glosses))
+                        if glosses:
+                            expect(links.nth(i).locator("em")).to_have_text(list(glosses))
                 else:
                     self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
@@ -1647,6 +1690,98 @@ class BatchChecks(unittest.TestCase):
                     self.assertEqual([("GET",url)],intercepted)
                     expect(page.locator(ACTIVE)).to_have_count(0)
                     print(f"Phase 4E {article} {version}: exact {protected} prose boundaries, exempt content and article-specific navigation verified",flush=True)
+
+
+    def test_18_phase4f_boundaries_figure_and_references(self):
+        article="U16"
+        protected=SPECS[article][1]
+        for baseline in (True,False):
+            version="baseline" if baseline else "pilot"
+            with self.subTest(version=version),self.page(article,baseline=baseline,width=390) as (page,_):
+                self.open(page,article)
+                expect(page.locator(".prose > p")).to_have_count(17)
+                expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                def exempt(selector):
+                    loc=page.locator(selector)
+                    expect(loc).to_have_count(1)
+                    self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                    self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                    self.assertIn(common.select_style(loc),("auto","text","all"))
+                    select_copy(page,selector,False)
+                for index in range(1,18):
+                    selector=f".prose > p:nth-of-type({index})"
+                    loc=page.locator(selector)
+                    if baseline:
+                        exempt(selector)
+                    else:
+                        expect(loc).to_have_attribute("data-moon-protect","text")
+                        expect(loc).to_have_attribute("data-moon-protection-unit","active")
+                        self.assertEqual("none",common.select_style(loc))
+                        select_copy(page,selector,True)
+                emphasis=".prose > p:nth-of-type(2) em"
+                expect(page.locator(emphasis)).to_have_text("Youth 4 Climate Action")
+                select_copy(page,emphasis,not baseline)
+                expect(page.locator(".prose > h2")).to_have_text(list(U16_HEADINGS))
+                for index in range(1,5):
+                    exempt(f".prose > h2:nth-of-type({index})")
+                for selector in ("a.back",".article-end a"):
+                    expect(page.locator(selector)).to_have_attribute("href","updates.html#U16")
+                    exempt(selector)
+                expect(page.locator(".moon-format figure")).to_have_count(1)
+                fig=page.locator(".moon-format figure")
+                for suffix in (".figure-number",".figure-title",".figure-note",".figure-note em",".figure-full-size a"):
+                    exempt(".moon-format figure "+suffix)
+                expect(fig.locator(".figure-title")).to_have_text("Hypothetical carbon dioxide emissions reduction pathways")
+                expect(fig.locator("img")).to_have_attribute("src",U16_FIGURE)
+                expect(fig.locator("img")).to_have_attribute("alt",U16_FIGURE_ALT)
+                self.assertTrue(fig.locator("img").evaluate("el=>el.complete&&el.naturalWidth>0&&el.naturalHeight>0"))
+                expect(fig.locator(".figure-note")).to_contain_text(U16_NOTE)
+                expect(fig.locator(".figure-note")).to_contain_text("The hatched area represents additional cumulative emissions associated with delayed reductions.")
+                link=fig.locator(".figure-full-size a")
+                expect(link).to_have_attribute("href",U16_FIGURE)
+                link.focus();expect(link).to_be_focused()
+                link.press("Enter")
+                self.assertEqual(self.origin+"/"+U16_FIGURE,page.url)
+                expect(page.locator("svg")).to_have_attribute("role","img")
+                expect(page.locator("svg")).to_have_attribute("aria-labelledby","figure-title figure-desc")
+                expect(page.locator("#figure-title")).to_have_text("Hypothetical emissions reduction pathways")
+                expect(page.locator("#figure-desc")).to_contain_text("Neither represents actual Korean targets.")
+                expect(page.locator(ACTIVE)).to_have_count(0)
+                self.open(page,article)
+                expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                print(f"Phase 4F U16 {version}: full-size accessible illustrative emissions figure verified",flush=True)
+                expect(page.locator(".prose ul li")).to_have_count(3)
+                for number,(url,label,glosses) in enumerate(U16_REFERENCES,1):
+                    selector=f".prose ul li:nth-child({number})"
+                    exempt(selector)
+                    exempt(selector+" a")
+                    link=page.locator(selector+" a")
+                    expect(link).to_have_attribute("href",url)
+                    expect(link).to_have_text(label)
+                    expect(link.locator("em")).to_have_count(len(glosses))
+                    for index,gloss in enumerate(glosses,1):
+                        item=selector+f" em:nth-of-type({index})"
+                        exempt(item)
+                        expect(page.locator(item)).to_have_text(gloss)
+                    # Actual keyboard navigation to the exact URL, intercepted
+                    # by a local fixture. No third-party requests or writes.
+                    intercepted=[]
+                    def intercept(route):
+                        intercepted.append((route.request.method,route.request.url))
+                        route.fulfill(status=200,content_type="text/html",
+                            body='<html><head><title>Local source fixture</title></head><body><main id="source-fixture">Local source fixture</main></body></html>')
+                    page.route(url,intercept)
+                    link.focus();expect(link).to_be_focused()
+                    link.press("Enter")
+                    expect(page.locator("#source-fixture")).to_have_text("Local source fixture")
+                    self.assertEqual(url,page.url)
+                    self.assertEqual([("GET",url)],intercepted)
+                    expect(page.locator(ACTIVE)).to_have_count(0)
+                    page.unroute(url,intercept)
+                    self.open(page,article)
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                    print(f"Phase 4F U16 {version}: exact keyboard reference navigation {url}",flush=True)
+                print(f"Phase 4F U16 {version}: exact {protected} prose boundaries, four headings, figure, three references and bilingual glosses verified",flush=True)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

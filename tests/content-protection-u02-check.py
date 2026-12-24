@@ -353,8 +353,17 @@ class ArticlePilot(unittest.TestCase):
                 expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
             self.assertIsNone(page.locator(".prose > p:nth-of-type(3)").get_attribute("data-moon-protect"))
             self.assertIsNone(page.locator(".prose > p:nth-of-type(3) a").get_attribute("data-moon-protection-unit"))
-            # Retain the full strict zero-active and copy/select control gate.
+            # Phase 4F opts U16 in, retaining the exact boundary test.
             page.goto(self.origin+"/update-u16.html",wait_until="load")
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+            expect(page.locator(ACTIVE)).to_have_count(17)
+            expect(page.locator(".prose > p[data-moon-protect='text']")).to_have_count(17)
+            for index in range(1,18):
+                expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
+            expect(page.locator(".prose > h2[data-moon-protect],.prose ul [data-moon-protect],.moon-format [data-moon-protect]")).to_have_count(0)
+            # Retain the full strict zero-active and copy/select control gate.
+            # U18 is the verified published, byte-identical replacement.
+            page.goto(self.origin+"/update-u18.html",wait_until="load")
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection"))
