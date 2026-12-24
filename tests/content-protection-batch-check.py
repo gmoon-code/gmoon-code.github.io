@@ -202,7 +202,7 @@ ACTIVE, PROSE = common.ACTIVE, common.PROSE
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
 
 def path_for(article):
-    return "update-" + article.lower() + ".html"
+    return "updates.html" if article == "FEED" else "update-" + article.lower() + ".html"
 
 def historical_source(article, baseline):
     if article=="U17":
@@ -522,6 +522,7 @@ class BatchChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.source = {article: sources(article) for article in SPECS}
+        cls.source["FEED"] = common.verified_feed_source()
         cls.server = common.local_server()
         cls.origin = cls.server.__enter__()
         cls.pw = sync_playwright().start()
@@ -1386,8 +1387,12 @@ class BatchChecks(unittest.TestCase):
                     expect(page.locator(ACTIVE)).to_have_count(0)
                     select_copy(page,PROSE,False)
                     page.locator("a.back").click()
-                    self.assertTrue(page.url.endswith("updates.html#"+article))
-                    expect(page.locator(ACTIVE)).to_have_count(0)
+                    self.assertEqual(("/updates.html",article),(urlsplit(page.url).path,urlsplit(page.url).fragment))
+                    expect(page.locator("#"+article)).to_be_visible()
+                    expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+                    expect(page.locator(ACTIVE)).to_have_count(30)
+                    expect(page.locator(".feed > article:not([hidden]) " + ACTIVE)).to_have_count(15)
+                    expect(page.locator("#"+article+" "+ACTIVE)).to_have_count(common.FEED_MARKS[article])
                 for width in (390,1280):
                     if article != "U17":
                         results=[]
@@ -2405,6 +2410,290 @@ class BatchChecks(unittest.TestCase):
                         expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
                         print(f"Phase 5B {article} {version}: exact keyboard resource navigation {url}",flush=True)
                     print(f"Phase 5B {article} {version}: exact {protected} narrative paragraphs, metadata, {len(references)} resource links and preserved emphasis verified",flush=True)
+
+
+    # Phase 6B: the original feed is a second independent negative control.
+    # Do not change the permanent unprotected article or historic article
+    # acceptance criteria. Any genuine feed-only failure must stop expansion.
+    def open_feed(self, page, suffix=""):
+        page.goto(self.origin+"/updates.html"+suffix,wait_until="load")
+        page.evaluate("document.fonts.ready")
+        page.locator("#U10 figure img").evaluate(
+            "async el => {await el.decode();if(!el.complete||!el.naturalWidth||!el.naturalHeight)throw Error('Feed figure missing')}")
+
+    def assert_feed_view(self, page, expected, marked, baseline=False):
+        page.wait_for_function("""expected=>JSON.stringify([...document.querySelectorAll('.feed > article:not([hidden])')].map(e=>e.id))===JSON.stringify(expected)""",arg=expected)
+        self.assertEqual(expected,page.locator(".feed > article:not([hidden])").evaluate_all("els=>els.map(el=>el.id)"))
+        expect(page.locator(ACTIVE)).to_have_count(0 if baseline else 30)
+        expect(page.locator(".feed > article:not([hidden]) "+ACTIVE)).to_have_count(0 if baseline else marked)
+        if not baseline:
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+
+    def test_20_feed_exact_source_and_boundaries(self):
+        self.assertEqual(common.FEED_ORIGINAL_BLOB,common.blob_hash(self.source["FEED"][1]))
+        for baseline in (True,False):
+            with self.subTest(baseline=baseline),self.page("FEED",baseline=baseline) as (page,_):
+                self.open_feed(page,"?perPage=20")
+                expect(page.locator(".feed > article")).to_have_count(20)
+                expect(page.locator(".feed > article > .prose > p")).to_have_count(33)
+                expect(page.locator(".feed > article > header h2 a")).to_have_count(20)
+                expect(page.locator(".feed > article > .read-link a")).to_have_count(13)
+                expect(page.locator(".feed > article > .prose a")).to_have_count(7)
+                expect(page.locator(".feed figure")).to_have_count(1)
+                expect(page.locator("#U10 figure img")).to_have_attribute("src","assets/updates/pisa-notebook/scatter.svg")
+                expect(page.locator("#U10 figure img")).to_have_attribute("alt","Scatter plot of environmental science scores and reported participation; overall r = −.503.")
+                expect(page.locator("[data-moon-protect]")).to_have_count(0 if baseline else 30)
+                expect(page.locator(ACTIVE)).to_have_count(0 if baseline else 30)
+                for article,n in common.FEED_MARKS.items():
+                    prefix="#"+article+" > .prose > p"
+                    paras=page.locator(prefix)
+                    expected=n+(1 if article in ("U07","U12","U17") else 0)
+                    expect(paras).to_have_count(expected)
+                    for i in range(1,expected+1):
+                        selector=prefix+f":nth-of-type({i})"
+                        el=page.locator(selector)
+                        protected=not baseline and i<=n
+                        self.assertEqual("text" if protected else None,el.get_attribute("data-moon-protect"),selector)
+                        self.assertEqual("active" if protected else None,el.get_attribute("data-moon-protection-unit"),selector)
+                        if protected:
+                            self.assertEqual("none",common.select_style(el),selector)
+                        else:
+                            self.assertIn(common.select_style(el),("auto","text","all"),selector)
+                        select_copy(page,selector,protected)
+                # All visible links, metadata, header and figure text remain exempt.
+                selectors=("main > header .archive-note",".feed > article > header h2 a",
+                           ".feed > article > header .meta",".feed > article > .read-link a",
+                           ".feed > article > .prose a","#U10 .figure-title","#U10 .figure-note")
+                for selector in selectors:
+                    for index,el in enumerate(page.locator(selector).all()):
+                        self.assertIsNone(el.get_attribute("data-moon-protection-unit"),selector)
+                        self.assertIn(common.select_style(el),("auto","text","all"),selector)
+                        el.evaluate("""el=>{const r=document.createRange();r.selectNodeContents(el);
+                            const s=getSelection();s.removeAllRanges();s.addRange(r)}""")
+                        self.assertFalse(common.prevented(page),f"{selector}[{index}]")
+                expect(page.locator("header [data-moon-protect],figure [data-moon-protect],nav [data-moon-protect],.updates-toolbar [data-moon-protect],.updates-pager [data-moon-protect],a[data-moon-protect]")).to_have_count(0)
+                if baseline:
+                    self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
+                print(f"Feed {'baseline' if baseline else 'pilot'}: exact original blob, 33 paragraphs, all marked and exempt boundaries",flush=True)
+
+    def test_21_feed_pagination_filters_history_navigation(self):
+        order=["U20","U19","U18","U05","U03","U17","U02","U13","U06","U10",
+               "U08","U01","U12","U11","U04","U16","U14","U09","U15","U07"]
+        categories={
+            "Society & Culture":(["U20","U19","U06","U08","U01","U12","U16","U14"],16),
+            "Science & Research":(["U18","U02","U13","U10","U11","U04","U15"],7),
+            "Teaching & Projects":(["U05","U03","U17","U09","U07"],7),
+            "All":(order,30)}
+        for baseline in (True,False):
+            with self.subTest(baseline=baseline),self.page("FEED",baseline=baseline) as (page,_):
+                self.open_feed(page,"?perPage=10")
+                self.assert_feed_view(page,order[:10],15,baseline)
+                expect(page.locator("#updates-range")).to_have_text("Showing 1–10 of 20")
+                expect(page.get_by_role("button",name="Previous page")).to_be_disabled()
+                page.get_by_role("button",name="Next page").focus()
+                page.keyboard.press("Enter")
+                self.assert_feed_view(page,order[10:],15,baseline)
+                expect(page.locator("#updates-range")).to_have_text("Showing 11–20 of 20")
+                expect(page.get_by_role("button",name="Page 2")).to_have_attribute("aria-current","page")
+                expect(page.get_by_role("button",name="Next page")).to_be_disabled()
+                expect(page.locator("#updates-toolbar")).to_be_focused()
+                self.assertIn("page=2",urlsplit(page.url).query)
+                page.go_back()
+                self.assert_feed_view(page,order[:10],15,baseline)
+                page.go_forward()
+                self.assert_feed_view(page,order[10:],15,baseline)
+                for size in (20,50,100,10):
+                    page.locator("#updates-page-size").select_option(str(size))
+                    self.assert_feed_view(page,order if size!=10 else order[:10],30 if size!=10 else 15,baseline)
+                    self.assertIn("perPage="+str(size),urlsplit(page.url).query)
+                    self.assertEqual(str(size),page.evaluate("localStorage.getItem('moon-updates-page-size')"))
+                for category,(entries,count) in categories.items():
+                    if category=="All":
+                        page.locator("#updates-page-size").select_option("20")
+                    page.locator(".filters button").filter(has_text=category).click()
+                    self.assert_feed_view(page,entries,count,baseline)
+                    expect(page.locator(".filters button[aria-pressed='true']")).to_have_text(category)
+                    expect(page.locator("#updates-range")).to_have_text(f"Showing 1–{len(entries)} of {len(entries)}")
+                    expect(page.locator("#filter-status")).to_have_text(f"Showing 1–{len(entries)} of {len(entries)}")
+                self.open_feed(page,"?perPage=10&category=Science%20%26%20Research#U12")
+                self.assert_feed_view(page,categories["Society & Culture"][0],16,baseline)
+                expect(page.locator("#U12")).to_be_visible()
+                expect(page.locator(".filters button[aria-pressed='true']")).to_have_text("Society & Culture")
+                self.open_feed(page,"?perPage=10#U07")
+                self.assert_feed_view(page,order[10:],15,baseline)
+                expect(page.locator("#U07")).to_be_visible()
+                page.locator("#U07 header h2 a").press("Enter")
+                self.assertEqual("/update-u07.html",urlsplit(page.url).path)
+                expect(page.locator(ACTIVE)).to_have_count(2)
+                page.locator("a.back").click()
+                self.assertEqual(("/updates.html","U07"),(urlsplit(page.url).path,urlsplit(page.url).fragment))
+                expect(page.locator("#U07")).to_be_visible()
+                self.assert_feed_view(page,order[10:],15,baseline)
+                print(f"Feed {'baseline' if baseline else 'pilot'}: paging, filters, history, hash routing, keyboard and return navigation",flush=True)
+
+    def test_22_feed_hidden_entries_do_not_block_exempt_selection(self):
+        # A DOM range can traverse hidden article nodes even though no hidden
+        # text is painted or included in the visitor's selection. Compare the
+        # exact same range on the original feed and the protected feed.
+        select_exempt_range = """()=>{
+          const a=document.querySelector('#U12 .prose a'),b=document.querySelector('#U16 h2 a');
+          const r=document.createRange();r.setStart(a.firstChild,0);r.setEnd(b.firstChild,b.firstChild.length);
+          const s=getSelection();s.removeAllRanges();s.addRange(r);
+          return {text:s.toString(),hidden:[...document.querySelectorAll('.feed > article[hidden]')].filter(e=>r.intersectsNode(e)).map(e=>e.id),
+                  units:[...document.querySelectorAll('[data-moon-protection-unit=active]')].filter(e=>r.intersectsNode(e)).map(e=>({id:e.closest('article').id,rects:e.getClientRects().length})),
+                  startVisible:a.getClientRects().length>0,endVisible:b.getClientRects().length>0};
+        }"""
+        for width in (390,1280):
+            results={}
+            for baseline in (True,False):
+                with self.page("FEED",baseline=baseline,width=width) as (page,_):
+                    self.open_feed(page,"?perPage=10")
+                    page.locator(".filters button").filter(has_text="Society & Culture").click()
+                    state=page.evaluate(select_exempt_range)
+                    print(f"Feed hidden range initial {ENGINE}/{width}/baseline={baseline}: {json.dumps(state,ensure_ascii=False)}",flush=True)
+                    self.assertEqual(["U11","U04"],state["hidden"])
+                    self.assertTrue(state["startVisible"] and state["endVisible"])
+                    self.assertIn("Reel Works",state["text"])
+                    self.assertIn("Youth Climate Litigation in Korea",state["text"])
+                    self.assertNotIn("There is an account in Eve Tuck",state["text"])
+                    self.assertNotIn("One of the difficulties I have encountered",state["text"])
+                    self.assertEqual([] if baseline else [{"id":"U11","rects":0},{"id":"U04","rects":0}],state["units"])
+                    state["blocked"]=common.prevented(page)
+                    if ENGINE=="chromium":
+                        page.bring_to_front()
+                        page.evaluate("navigator.clipboard.writeText('unchanged sentinel')")
+                        page.evaluate(select_exempt_range)
+                        page.keyboard.press("Control+c")
+                        state["clipboard"]=page.evaluate("navigator.clipboard.readText()")
+                    results[baseline]=state
+                    print(f"Feed hidden-range {ENGINE}/{width}/baseline={baseline}: {json.dumps(state,ensure_ascii=False)}",flush=True)
+            with self.subTest(width=width):
+                self.assertEqual(results[True]["text"],results[False]["text"])
+                self.assertFalse(results[True]["blocked"],"Original exempt-only selection must copy")
+                self.assertFalse(results[False]["blocked"],"Hidden protected paragraphs must not block visible exempt-only text")
+                if ENGINE=="chromium":
+                    self.assertIn("Reel Works",results[True]["clipboard"])
+                    self.assertEqual(results[True]["clipboard"],results[False]["clipboard"])
+
+    def test_23_feed_fail_open_and_mixed_selection(self):
+        with self.page("FEED",disabled=True) as (page,_):
+            page.goto(self.origin+"/updates.html",wait_until="load")
+            expect(page.locator(ACTIVE)).to_have_count(0)
+            expect(page.locator(".feed > article:not([hidden])")).to_have_count(20)
+            self.assertIn(common.select_style(page.locator(common.FEED_PROSE).first),("auto","text","all"))
+        with self.page("FEED") as (page,_):
+            page.route("**/content-protection.js",lambda route:route.abort())
+            self.open_feed(page,"?perPage=20")
+            expect(page.locator(ACTIVE)).to_have_count(0)
+            select_copy(page,common.FEED_PROSE,False)
+        with self.page("FEED") as (page,_):
+            self.open_feed(page,"?perPage=20")
+            page.evaluate("""()=>{
+                const a=document.querySelector('#U20 h2 a'),b=document.querySelector('#U20 .prose p');
+                const r=document.createRange();r.setStart(a.firstChild,0);r.setEndAfter(b);
+                const s=getSelection();s.removeAllRanges();s.addRange(r);
+            }""")
+            self.assertTrue(common.prevented(page),"Visible protected prose mixed with exempt text must still be blocked")
+            if ENGINE=="chromium":
+                page.bring_to_front()
+                page.evaluate("navigator.clipboard.writeText('existing clipboard')")
+                common.select_range(page,common.FEED_PROSE)
+                page.keyboard.press("Control+c")
+                self.assertEqual("existing clipboard",page.evaluate("navigator.clipboard.readText()"))
+                common.select_range(page,"#U12 .prose a")
+                page.keyboard.press("Control+c")
+                self.assertIn("Reel Works",page.evaluate("navigator.clipboard.readText()"))
+            page.locator("html").evaluate("el=>el.removeAttribute('data-moon-content-protection')")
+            expect(page.locator(ACTIVE)).to_have_count(0)
+            select_copy(page,common.FEED_PROSE,False)
+        print("Feed: script-disabled, asset-failure, opt-in removal and mixed visible selection verified",flush=True)
+
+    def test_24_feed_responsive_appearance_enlargement_and_accessibility_tree(self):
+        for width in (320,390,768,1280):
+            for theme in ("light","dark"):
+                with self.subTest(width=width,theme=theme):
+                    results=[]
+                    for baseline in (True,False):
+                        with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
+                            self.open_feed(page,"?perPage=10")
+                            expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
+                            state=[]
+                            for index in (1,2):
+                                if index==2:
+                                    page.get_by_role("button",name="Next page").click()
+                                page.evaluate("window.scrollTo(0,0)")
+                                page.evaluate("document.fonts.ready")
+                                state.append((page.evaluate(SNAPSHOT),page.locator("main").aria_snapshot(),
+                                              page.screenshot(full_page=True,animations="disabled")))
+                            if width in (390,1280):
+                                state.append(page.evaluate(ENLARGE_TEXT))
+                            results.append(state)
+                    for i in (0,1):
+                        self.assertEqual(results[0][i][:2],results[1][i][:2],f"Feed exact geometry/text/ARIA mismatch {width}/{theme}/page{i+1}")
+                        self.assert_screenshot_equal(results[0][i][2],results[1][i][2],f"Feed {width}/{theme}/page{i+1}")
+                    if width in (390,1280):
+                        self.assertEqual(results[0][2],results[1][2],f"Feed 200% enlargement mismatch {width}/{theme}")
+                    print(f"Feed {width}px/{theme}: both pages strict geometry, ARIA, screenshots and applicable enlargement",flush=True)
+
+    @unittest.skipUnless(ENGINE=="chromium","axe parity checked in Chromium")
+    def test_25_feed_axe_parity(self):
+        self.assertTrue(AXE.is_file())
+        for width,theme in ((390,"light"),(1280,"dark")):
+            results=[]
+            for baseline in (True,False):
+                with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
+                    self.open_feed(page,"?perPage=20")
+                    page.add_script_tag(path=str(AXE))
+                    results.append(page.evaluate("""async()=>{
+                      const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                      return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>JSON.stringify(n.target)).sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+                    }"""))
+            self.assertEqual(*results)
+            print(f"Feed axe parity {width}/{theme}: {len(results[1])} violation categories",flush=True)
+
+    def test_26_feed_actual_editor_source_edit_preview_undo(self):
+        with self.page("FEED",editor=True) as (page,requests):
+            page.goto(self.origin+"/editor-v2.html?page=updates.html",wait_until="domcontentloaded")
+            expect(page.locator("#page option[value='updates.html']")).to_have_text("Updates")
+            expect(page.locator("#page")).to_have_value("updates.html")
+            expect(page.locator("#liveAssetStatus")).to_contain_text("GitHub main source verified",timeout=35000)
+            route_url="https://api.github.com/repos/gmoon-code/gmoon-code.github.io/contents/updates.html?ref=main"
+            self.assertEqual({route_url},set(requests))
+            live=page.frame_locator("#livePageFrame")
+            expect(live.locator(".feed > article")).to_have_count(20)
+            expect(live.locator(common.FEED_PROSE)).to_have_count(30)
+            expect(live.locator(ACTIVE)).to_have_count(0)
+            para=live.locator("#U20 .prose > p").first
+            expect(para).to_be_visible()
+            original=para.text_content()
+            self.assertIn(common.select_style(para),("auto","text","all"))
+            self.assertFalse(para.evaluate("""el=>{
+                const d=el.ownerDocument,r=d.createRange();r.selectNodeContents(el);
+                const s=d.getSelection();s.removeAllRanges();s.addRange(r);
+                const e=new d.defaultView.ClipboardEvent('copy',{bubbles:true,cancelable:true});
+                d.dispatchEvent(e);return e.defaultPrevented;
+            }"""))
+            para.click();expect(page.locator("#editLiveText")).to_be_enabled()
+            page.locator("#editLiveText").click()
+            expect(para).to_have_attribute("contenteditable","true")
+            self.assertIn(common.select_style(para),("auto","text","all"))
+            replacement=original+" Isolated feed editor check."
+            para.fill(replacement);page.locator("#saveLiveText").click()
+            expect(para).to_have_text(replacement)
+            page.locator("#preview").click();expect(page.locator("#previewDialog")).to_be_visible()
+            preview=page.frame_locator("#previewFrame")
+            expect(preview.locator("#U20 .prose > p").first).to_have_text(replacement)
+            expect(preview.locator(common.FEED_PROSE)).to_have_count(30)
+            expect(preview.locator(ACTIVE)).to_have_count(0)
+            expect(preview.locator(".feed > article")).to_have_count(20)
+            expect(preview.locator("#U20 .prose > p:nth-of-type(2) em")).to_have_count(1)
+            expect(preview.locator("#U12 .prose a")).to_have_count(1)
+            expect(preview.locator("#U10 figure img")).to_have_count(1)
+            page.locator("#closePreview").click();page.locator("#undo").click()
+            expect(para).to_have_text(original)
+            self.assertEqual({route_url},set(requests))
+            self.assertGreaterEqual(len(requests),2,"Preview did not retrieve verified feed source")
+            print("Actual Editor V2 feed selection, exact source, edit, copy exemption, preview and undo verified",flush=True)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,10 @@ AXE = ROOT / "node_modules/axe-core/axe.min.js"
 UNPROTECTED_CONTROL_PATH = "tests/fixtures/content-protection/unprotected-article.html"
 UNPROTECTED_CONTROL_BLOB = "f948ab2ed2f8bbf5a332ba91eb0af0d1f0002a33"
 UNPROTECTED_CONTROL_TEXT = "Unrestricted sample prose for the permanent negative control."
+FEED_ORIGINAL_BLOB = "4627e234985699f965425ca980fb1862f9dd9f49"
+FEED_MARKS = {"U01":4,"U02":1,"U03":2,"U04":1,"U05":2,"U06":1,"U07":2,"U08":1,"U09":1,"U10":1,
+              "U11":1,"U12":2,"U13":1,"U14":1,"U15":1,"U16":1,"U17":0,"U18":1,"U19":2,"U20":4}
+FEED_PROSE = ".feed > article > .prose > p[data-moon-protect='text']"
 
 
 def blob_hash(data):
@@ -47,6 +51,16 @@ def verified_unprotected_control():
     for marker in (b"data-moon-content-protection", b"data-moon-protect", b"content-protection.css", b"content-protection.js"):
         assert marker not in control, "Unexpected protection marker/asset in permanent control"
     return control
+
+
+def verified_feed_source():
+    pilot = (ROOT / "updates.html").read_bytes()
+    assert pilot.count(PAGE_MARKER) == 1
+    assert pilot.count(TEXT_MARKER) == sum(FEED_MARKS.values()) == 30
+    assert pilot.count(ASSETS) == 1
+    baseline = pilot.replace(PAGE_MARKER, b"").replace(TEXT_MARKER, b"").replace(ASSETS, b"")
+    assert blob_hash(baseline) == FEED_ORIGINAL_BLOB, "Original feed must be restored byte for byte"
+    return pilot, baseline
 
 
 def verified_source():
@@ -318,7 +332,7 @@ class ArticlePilot(unittest.TestCase):
             self.assertEqual(results[0],results[1],f"Added or changed axe violations: {width}/{theme}")
             print(f"axe baseline/pilot equal at {width}px {theme}: {len(results[1])} violation categories; {results[1]}",flush=True)
 
-    def test_08_keyboard_appearance_navigation_and_unprotected_feed(self):
+    def test_08_keyboard_appearance_navigation_and_opted_in_feed(self):
         with self.page() as (page, _, writes, errors):
             self.open_article(page)
             page.locator(".skip-link").focus()
@@ -330,9 +344,12 @@ class ArticlePilot(unittest.TestCase):
             page.locator(".moon-appearance-select").select_option("light")
             expect(page.locator("html")).to_have_attribute("data-moon-theme","light")
             page.locator("a.back").click()
-            self.assertTrue(page.url.endswith("updates.html#U02"))
-            self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
-            expect(page.locator(ACTIVE)).to_have_count(0)
+            self.assertEqual(("/updates.html","U02"),(urlsplit(page.url).path,urlsplit(page.url).fragment))
+            expect(page.locator("#U02")).to_be_visible()
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+            expect(page.locator(ACTIVE)).to_have_count(30)
+            expect(page.locator(".feed > article:not([hidden]) " + ACTIVE)).to_have_count(15)
+            expect(page.locator("#U02 " + ACTIVE)).to_have_count(1)
             # U03 is explicitly opted in by Phase 4B. Keep the original
             # zero-active assertion on a verified, still-unprotected article.
             page.goto(self.origin+"/update-u03.html",wait_until="load")
