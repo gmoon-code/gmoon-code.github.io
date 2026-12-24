@@ -448,6 +448,68 @@ U17_FIREFOX_LINK_PIXEL_DIFF = """async ({images,size,bounds,unvisitedFirst})=>{
     bounds:observed,outside,invalid};
 }"""
 
+# Dark-mode exception candidate: unlike the light stylesheet, the pinned
+# appearance.css also changes the visited underline. All differing RGBA
+# pixels must be the same glyph/underline coverage against the same opaque
+# background with only the original two CSS paint transitions. Account for
+# 8-bit channel quantisation within those glyphs only; no image tolerance.
+U17_FIREFOX_DARK_LINK_PIXEL_DIFF = """async ({images,size,bounds,count,background})=>{
+  const decode=async b64=>{
+    const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();
+    const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+    return [c.width,c.height,ctx.getImageData(0,0,c.width,c.height).data];
+  };
+  const [a,b]=await Promise.all(images.map(decode));
+  if(a[0]!==size[0]||a[1]!==size[1]||b[0]!==size[0]||b[1]!==size[1])
+    return {allowed:false,reason:'unexpected dimensions'};
+  const bg=background.slice(1).match(/../g).map(v=>parseInt(v,16));
+  const ink=[184,242,206],accent=[145,219,170],visited=[240,200,229];
+  // Per-channel admissible coverage intervals handle quantisation (and
+  // per-channel subpixel antialiasing); the coverage must agree in BOTH
+  // screenshots, for the same text or underline foreground. A single
+  // quantisation unit is confined to these historical changed pixels.
+  const sameCoverage=(u,v,i,fg)=>{
+    for(let k=0;k<3;k++){
+      const h=bg[k],f=fg[k]-h,g=visited[k]-h;
+      const lo=Math.max(0,(u[i+k]-h-1)/f,(v[i+k]-h-1)/g);
+      const hi=Math.min(1,(u[i+k]-h+1)/f,(v[i+k]-h+1)/g);
+      if(lo>hi)return false;
+    }
+    return true;
+  };
+  const analyse=(u,v)=>{
+    let n=0,minX=size[0],minY=size[1],maxX=-1,maxY=-1,outside=0,invalid=0,inkPairs=0,underlinePairs=0,first=-1;
+    for(let i=0;i<u.length;i+=4){
+      if(u[i]===v[i]&&u[i+1]===v[i+1]&&u[i+2]===v[i+2]&&u[i+3]===v[i+3])continue;
+      const x=(i/4)%size[0],y=Math.floor(i/4/size[0]);
+      n++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+      if(x<bounds[0]||x>bounds[2]||y<bounds[1]||y>bounds[3]){outside++;continue;}
+      if(first<0)first=i;
+      if(u[i+3]!==255||v[i+3]!==255){invalid++;continue;}
+      const t=sameCoverage(u,v,i,ink),d=sameCoverage(u,v,i,accent);
+      if(t)inkPairs++;if(d)underlinePairs++;
+      if(!t&&!d)invalid++;
+    }
+    const observed=n?[minX,minY,maxX,maxY]:null;
+    return {allowed:n===count&&outside===0&&invalid===0&&inkPairs>0&&underlinePairs>0&&
+      JSON.stringify(observed)===JSON.stringify(bounds),differingPixels:n,bounds:observed,
+      outside,invalid,inkPairs,underlinePairs,first};
+  };
+  const actual=analyse(a[2],b[2]);
+  // Negative controls on disposable decoded copies only, never on acceptance
+  // captures: one out-of-region pixel, one unrelated RGB change, or removal
+  // of a differing pixel must each be rejected by the very same guard.
+  let negativeGuards=false;
+  if(actual.allowed){
+    const outside=new Uint8ClampedArray(b[2]);outside[0]^=1;
+    const wrong=new Uint8ClampedArray(b[2]);wrong.set([255,0,255,255],actual.first);
+    const removed=new Uint8ClampedArray(b[2]);removed.set(a[2].subarray(actual.first,actual.first+4),actual.first);
+    negativeGuards=!analyse(a[2],outside).allowed&&!analyse(a[2],wrong).allowed&&!analyse(a[2],removed).allowed;
+  }
+  return {...actual,negativeGuards};
+}"""
+
 def log_u17_link_capture(page, picture, label, state):
     result = page.evaluate(U17_LINK_PIXELS, {
         "png":base64.b64encode(picture).decode(), "state":state})
@@ -505,8 +567,9 @@ class BatchChecks(unittest.TestCase):
                 if req.method != "GET":
                     writes.append(req.method)
                     return route.abort()
+                if url.path.startswith("/repos/gmoon-code/gmoon-code.github.io/contents/"):
+                    requests.append(req.url)
                 if unquote(url.path) == "/repos/gmoon-code/gmoon-code.github.io/contents/" + path_for(article) and url.query == "ref=main":
-                    requests.append(url.path)
                     return route.fulfill(status=200, content_type="application/json", headers=headers,
                         body=json.dumps({"type": "file", "sha": common.blob_hash(primary), "encoding": "base64",
                                          "content": base64.b64encode(primary).decode()}))
@@ -704,6 +767,10 @@ class BatchChecks(unittest.TestCase):
         for article in SPECS:
             for width in (320,390,768,1280):
                 for theme in ("light","dark"):
+                    if article=="U17" and ENGINE=="firefox" and width==320 and theme=="dark":
+                        with self.subTest(article=article,width=width,theme=theme):
+                            self.check_u17_firefox_dark_link_states()
+                        continue
                     # Previous screenshot/layout discrepancies occurred in
                     # these three U17 configurations. Retest independently,
                     # alternating order and retaining exact byte equality.
@@ -764,6 +831,148 @@ class BatchChecks(unittest.TestCase):
                                 mode="identical screenshot"
                             description="identical layout, screenshot and main accessibility tree" if mode=="identical screenshot" else "identical layout and main accessibility tree; approved link-colour exception"
                             print(f"{article}: {description} at {width}px {theme}; pair {pair+1}/{repeats}; scroll width {results['pilot'][0]['width']}",flush=True)
+
+    def check_u17_firefox_dark_link_states(self):
+        """Phase 5B: only U17, Firefox, 320px dark, run 51557375295.
+
+        Preserve the original fresh-context first screenshots, then collect
+        independent baseline/baseline, pilot/pilot and cross-version states
+        in alternating order, with genuine target history as a second
+        precondition. No style overrides, masks, retry-until-pass or
+        discarded captures. Exact full-page PNG state membership must match
+        on BOTH versions before any non-identical screenshots can pass.
+        A difference must additionally prove the precise historical link-only
+        glyph/underline colour transition; all other pixels stay identical.
+        """
+        self.assertEqual("firefox",ENGINE)
+        width,theme=320,"dark"
+        expected_size=[320,3137]
+        expected_bounds=[16,1578,240,1594]
+        expected_count=1592
+        css_colours={"--moon-link-ink":"#b8f2ce","--moon-link-visited":"#f0c8e5",
+                     "--moon-link-accent":"#91dbaa","--moon-link-hover":"#303030"}
+        state_sets={"baseline":{},"pilot":{}}
+        images={}
+        painted={}
+        common_state=None
+        total=0
+        # Eight independently created pairs per history condition. The
+        # first fresh pair follows the original baseline/pilot order.
+        for history_state in ("fresh-context","target-visited"):
+            visited=history_state=="target-visited"
+            for pair in range(8):
+                order=(True,False) if pair%2==0 else (False,True)
+                for baseline in order:
+                    version="baseline" if baseline else "pilot"
+                    label=f"U17 Firefox 320px dark {history_state} pair {pair+1} {version}"
+                    with self.page("U17",baseline=baseline,width=width,theme=theme) as (page,_):
+                        if visited:
+                            self.visit_u17_colour_map(page)
+                        self.open(page,"U17")
+                        expect(page.locator("html")).to_have_attribute("data-moon-theme","dark")
+                        expect(page.locator(ACTIVE)).to_have_count(0 if baseline else SPECS["U17"][1])
+                        before=stable_u17_geometry(page,label+"/before")
+                        data=page.evaluate(APPEARANCE_SNAPSHOT)
+                        tree=page.locator("main").aria_snapshot()
+                        # First full-page screenshot, same acquisition path
+                        # as the original test_04 acceptance comparison.
+                        picture=page.screenshot(full_page=True,animations="disabled")
+                        state=page.evaluate(U17_LINK_STATE)
+                        pixels=log_u17_link_capture(page,picture,label+"/first",state)
+                        # Identify the actual opaque backdrop from the DOM,
+                        # and confirm it is the dominant painted crop colour.
+                        background=page.evaluate("""()=>{
+                          let e=document.querySelector('.resource-link a');
+                          for(;e;e=e.parentElement){
+                            const c=getComputedStyle(e).backgroundColor;
+                            const channels=c.match(/^rgb\\((\\d+), (\\d+), (\\d+)\\)$/);
+                            if(channels)return '#'+channels.slice(1).map(x=>Number(x).toString(16).padStart(2,'0')).join('');
+                            if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')throw Error('unexpected translucent link background: '+c);
+                          }
+                          throw Error('no opaque link background');
+                        }""")
+                        self.assertIn(background,("#0f0f0f","#161616"),label+" unexpected background")
+                        self.assertEqual(background,pixels["mostCommon"][0][0],label+" unexpected painted background")
+                        self.assertEqual(css_colours,state["cssColours"],label+" original dark CSS changed")
+                        self.assertEqual("Interactive colour-map comparison",state["text"])
+                        self.assertEqual(self.origin+"/"+MAP_PATH,state["href"])
+                        self.assertEqual(state["href"],state["frameURL"])
+                        self.assertFalse(state["protectionAncestor"],label+" link became protected")
+                        self.assertIn(state["styles"]["user-select"],("auto","text","all"))
+                        self.assertEqual("loaded",state["fontStatus"])
+                        self.assertTrue(state["fontCheck"])
+                        self.assertFalse(any(state[k] for k in ("hover","focus","focusVisible","active")))
+                        self.assertEqual(0,state["selection"]["ranges"])
+                        self.assertEqual(2 if visited else 1,state["historyLength"])
+                        self.assertEqual([320,900,0,0,1,320],state["viewport"])
+                        self.assertEqual(expected_size,pixels["size"])
+                        x,y,w,h=pixels["crop"]
+                        self.assertTrue(x<=expected_bounds[0]<=expected_bounds[2]<x+w and
+                                        y<=expected_bounds[1]<=expected_bounds[3]<y+h,label+" link bounds changed")
+                        self.assertEqual(before,stable_u17_geometry(page,label+"/after"),label+" iframe geometry changed")
+                        self.assertEqual(data,page.evaluate(APPEARANCE_SNAPSHOT),label+" layout/text changed")
+                        self.assertEqual(tree,page.locator("main").aria_snapshot(),label+" accessibility changed")
+                        # History and capture time are intentionally variable;
+                        # actual semantic/style/interaction state is not.
+                        comparable={k:v for k,v in state.items() if k not in ("timeMs","historyLength","historyState")}
+                        observed=(before,data,tree,comparable,background,pixels["crop"])
+                        if common_state is None:
+                            common_state=observed
+                        else:
+                            self.assertEqual(common_state,observed,label+" independent layout, ARIA, link or font state changed")
+                        colours=pixels["colours"]
+                        ink=colours["--moon-link-ink"]["pixels"]
+                        accent=colours["--moon-link-accent"]["pixels"]
+                        purple=colours["--moon-link-visited"]["pixels"]
+                        self.assertEqual(0,colours["--moon-link-hover"]["pixels"],label+" hover paint")
+                        if ink>0 and accent>0 and purple==0:
+                            paint="unvisited"
+                        elif purple>0 and ink==0 and accent==0:
+                            paint="visited"
+                        else:
+                            self.fail(label+" unclassified foreground/underline paint: "+str(colours))
+                        digest=sha256(picture).hexdigest()
+                        if digest in images:
+                            self.assertEqual(images[digest],picture,label+" PNG hash collision")
+                            self.assertEqual(painted[digest],paint,label+" inconsistent actual painted state")
+                        else:
+                            images[digest]=picture
+                            painted[digest]=paint
+                        state_sets[version].setdefault(digest,[]).append((history_state,pair+1))
+                        total+=1
+                        print(f"U17 DARK PAINT {label}: {paint}, explicit_visit={visited}, ink={ink}, accent={accent}, visited={purple}, background={background}, sha256={digest}",flush=True)
+        self.assertEqual(32,total)
+        self.assertEqual(16,sum(map(len,state_sets["baseline"].values())))
+        self.assertEqual(16,sum(map(len,state_sets["pilot"].values())))
+        print("U17 DARK INDEPENDENT STATES "+json.dumps(state_sets,sort_keys=True),flush=True)
+        # Comparing complete byte-identical state sets is stronger than
+        # merely finding a similar screenshot or a difference in one pair.
+        # Each distinct full PNG must occur in BOTH independently created
+        # unprotected and protected contexts (no historical-hash shortcut).
+        self.assertEqual(set(state_sets["baseline"]),set(state_sets["pilot"]),
+                         "U17 dark screenshot state not independently reproduced in both versions")
+        if len(images)==1:
+            print("U17 DARK STRICT MATCH: all 32 independent first screenshots byte-identical; no exception used",flush=True)
+            return
+        self.assertEqual(2,len(images),"U17 dark unexpected additional rendering state")
+        self.assertEqual({"unvisited","visited"},set(painted.values()),
+                         "U17 dark mismatch is not a verified visited/unvisited transition")
+        green=next(h for h,v in painted.items() if v=="unvisited")
+        mauve=next(h for h,v in painted.items() if v=="visited")
+        background=common_state[4]
+        context=self.browser.new_context()
+        try:
+            page=context.new_page()
+            result=page.evaluate(U17_FIREFOX_DARK_LINK_PIXEL_DIFF,{
+                "images":[base64.b64encode(images[h]).decode() for h in (green,mauve)],
+                "size":expected_size,"bounds":expected_bounds,"count":expected_count,
+                "background":background})
+        finally:
+            context.close()
+        print("U17 DARK EXACT PIXEL PROOF "+json.dumps({"hashes":[green,mauve],"diff":result},sort_keys=True),flush=True)
+        self.assertTrue(result["allowed"],"U17 dark difference not solely the exact colour transition: "+str(result))
+        self.assertTrue(result["negativeGuards"],"U17 dark pixel guard accepted an unrelated change")
+        print("U17 DARK INDEPENDENT LINK-ONLY EXCEPTION ACCEPTED: both complete PNG states independently reproduced on baseline and pilot, exact 1592 pixels, unchanged geometry/text/ARIA, original visited foreground and underline only",flush=True)
 
     def check_u16_webkit_svg_states(self, width, theme):
         """U16 WebKit only, at the four evidenced narrow-screen configurations.
@@ -1237,9 +1446,22 @@ class BatchChecks(unittest.TestCase):
         for article in SPECS:
             with self.subTest(article=article), self.page(article,editor=True) as (page,requests):
                 page.goto(self.origin+"/editor-v2.html?page="+path_for(article),wait_until="domcontentloaded")
+                expect(page.locator("#page")).to_have_value(path_for(article))
+                route_url="https://api.github.com/repos/gmoon-code/gmoon-code.github.io/contents/"+path_for(article)+"?ref=main"
                 expect(page.locator("#liveAssetStatus")).to_contain_text("GitHub main source verified",timeout=35000)
                 self.assertTrue(requests)
+                self.assertEqual({route_url},set(requests),article+" incorrect GitHub source request")
                 live=page.frame_locator("#livePageFrame")
+                if article in PHASE5_TITLES:
+                    option=page.locator(f'#page option[value="{path_for(article)}"]')
+                    expect(option).to_have_count(1)
+                    expect(option).to_have_text(PHASE5_TITLES[article])
+                    expect(page.locator("#page option:checked")).to_have_text(PHASE5_TITLES[article])
+                    expect(live.locator(".article-head h1")).to_have_text(PHASE5_TITLES[article])
+                    expect(live.locator(".entry-date time")).to_have_attribute("datetime",SPECS[article][2])
+                    expect(live.locator(".prose > p")).to_have_count(SPECS[article][1])
+                    expect(live.locator(".prose > p[data-moon-protect='text']")).to_have_count(SPECS[article][1])
+                    print(f"{article}: exact registered editor option, selected page and local GitHub source route {route_url}",flush=True)
                 # Use plain-text prose for edits without flattening existing emphasis.
                 editor_index={"U01":1,"U06":1,"U08":5,"U11":1,"U12":1,"U14":1}.get(article,0)
                 para=live.locator(PROSE).nth(editor_index)
@@ -1384,6 +1606,8 @@ class BatchChecks(unittest.TestCase):
                     self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
                 expect(para).to_have_text(original)
+                self.assertEqual({route_url},set(requests),article+" incorrect GitHub preview source request")
+                self.assertGreaterEqual(len(requests),2,article+" preview did not refetch verified source")
                 print(f"{article}: actual Editor V2 source/edit/preview/undo and special content verified",flush=True)
 
     def test_10_u17_late_initialisation_reload_and_observer(self):
