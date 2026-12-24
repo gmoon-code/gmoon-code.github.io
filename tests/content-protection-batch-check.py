@@ -548,6 +548,9 @@ class BatchChecks(unittest.TestCase):
         for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
             self.assertNotIn(marker,control)
         print("U06: exact SVG Git blob; U18: exact unprotected control Git blob",flush=True)
+        permanent=common.verified_unprotected_control()
+        self.assertEqual(common.UNPROTECTED_CONTROL_BLOB,common.blob_hash(permanent))
+        print(f"Permanent unprotected article control exact Git blob {common.UNPROTECTED_CONTROL_BLOB}",flush=True)
 
     def test_02_selection_boundaries_and_exemptions(self):
         selectors = {

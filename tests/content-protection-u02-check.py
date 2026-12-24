@@ -29,10 +29,24 @@ PROSE = '.prose > p[data-moon-protect="text"]'
 REFERENCE = '.prose > h2:last-of-type ~ p'
 ENGINE = os.environ.get("CONTENT_PROTECTION_ENGINE", "chromium")
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
+UNPROTECTED_CONTROL_PATH = "tests/fixtures/content-protection/unprotected-article.html"
+UNPROTECTED_CONTROL_BLOB = "f948ab2ed2f8bbf5a332ba91eb0af0d1f0002a33"
+UNPROTECTED_CONTROL_TEXT = "Unrestricted sample prose for the permanent negative control."
 
 
 def blob_hash(data):
     return sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def verified_unprotected_control():
+    # The negative control is a permanent synthetic article, never a release
+    # candidate. Pin the actual stored source, without any protection assets
+    # or dormant opt-in markers (including runtime unit markers).
+    control = (ROOT / UNPROTECTED_CONTROL_PATH).read_bytes()
+    assert blob_hash(control) == UNPROTECTED_CONTROL_BLOB, "Unprotected control source changed"
+    for marker in (b"data-moon-content-protection", b"data-moon-protect", b"content-protection.css", b"content-protection.js"):
+        assert marker not in control, "Unexpected protection marker/asset in permanent control"
+    return control
 
 
 def verified_source():
@@ -425,6 +439,63 @@ class ArticlePilot(unittest.TestCase):
             self.assertEqual([],writes,"No remote writes permitted during the editor test")
             self.assertEqual([],errors)
             print("Actual Editor V2: source mocked from exact branch bytes; local text edit, preview, undo, references and no remote writes verified.",flush=True)
+
+    def test_11_permanent_unprotected_article_control(self):
+        control = verified_unprotected_control()
+        self.assertEqual(UNPROTECTED_CONTROL_BLOB,blob_hash(control))
+        selectors = (".article-head h1", ".prose > p:first-child",
+                     ".prose > p:nth-of-type(2)", ".prose > p:nth-of-type(2) em",
+                     ".prose h2", ".prose ul li", ".prose ul li a", ".article-end a")
+        for width,theme in ((390,"light"),(1280,"dark")):
+            with self.subTest(width=width,theme=theme),self.page(width=width,theme=theme) as (page,_,writes,errors):
+                # Navigate directly from a protected real article, so any
+                # accidental protection leakage is exercised as well.
+                self.open_article(page)
+                expect(page.locator(ACTIVE)).to_have_count(16)
+                response=page.goto(self.origin+"/"+UNPROTECTED_CONTROL_PATH,wait_until="load")
+                self.assertIsNotNone(response)
+                self.assertEqual(200,response.status)
+                page.evaluate("document.fonts.ready")
+                expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
+                self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection"))
+                self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
+                expect(page.locator(ACTIVE)).to_have_count(0)
+                expect(page.locator("[data-moon-protect],[data-moon-protection-unit]")).to_have_count(0)
+                expect(page.locator(".prose > p")).to_have_count(2)
+                for selector in selectors:
+                    loc=page.locator(selector)
+                    expect(loc).to_have_count(1)
+                    self.assertIn(select_style(loc),("auto","text","all"),selector)
+                    select_range(page,selector)
+                    self.assertFalse(page.evaluate("getSelection().isCollapsed"),selector)
+                    self.assertFalse(prevented(page),selector)
+                # Actual drag selection on the first narrative paragraph.
+                para=page.locator(".prose > p:first-child")
+                para.scroll_into_view_if_needed()
+                page.evaluate("getSelection().removeAllRanges()")
+                box=para.evaluate("""el=>{
+                  const t=el.firstChild,r=document.createRange();r.setStart(t,0);r.setEnd(t,8);
+                  const b=r.getBoundingClientRect();return [b.left+1,b.top+b.height/2,b.right+1];
+                }""")
+                page.mouse.move(box[0],box[1]);page.mouse.down()
+                page.mouse.move(box[2],box[1],steps=10);page.mouse.up()
+                self.assertTrue(page.evaluate("getSelection().toString().trim()"),"Permanent control mouse selection failed")
+                if ENGINE=="chromium":
+                    page.bring_to_front()
+                    page.evaluate("navigator.clipboard.writeText('control sentinel')")
+                    select_range(page,".prose > p:first-child")
+                    page.keyboard.press("Control+c")
+                    self.assertEqual(UNPROTECTED_CONTROL_TEXT,page.evaluate("navigator.clipboard.readText()").strip())
+                link=page.locator(".prose ul li a")
+                expect(link).to_have_attribute("href","#fixture-resource")
+                link.focus();expect(link).to_be_focused()
+                link.press("Enter")
+                expect(page).to_have_url(self.origin+"/"+UNPROTECTED_CONTROL_PATH+"#fixture-resource")
+                expect(page.locator("#fixture-resource")).to_have_text("Local fixture destination.")
+                expect(page.locator(ACTIVE)).to_have_count(0)
+                self.assertEqual([],writes)
+                self.assertEqual([],errors)
+                print(f"Permanent unprotected article control: exact blob {UNPROTECTED_CONTROL_BLOB}, zero-active, mouse selection, copy and local keyboard navigation at {width}px {theme}",flush=True)
 
 
 if __name__=="__main__":
