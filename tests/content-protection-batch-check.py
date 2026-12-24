@@ -37,6 +37,9 @@ SPECS = {
     "U14": ("6c081656a3bc93a14d6e0a6c398d592be46afde2", 7, "2026-09-07"),
     "U15": ("bed02e12db016a4f57bfcc1dff39e48a23644a55", 7, "2026-08-25"),
     "U16": ("1037be4ef1327303f569bc517c11d79de62a02e7", 17, "2026-09-28"),
+    "U18": ("840ce7805fe031a564a55c0a05438a9b7439c965", 5, "2026-12-12"),
+    "U19": ("f53154ba9d0dd28c0f56e5397c0d72866389d1fd", 2, "2026-12-13"),
+    "U20": ("3fe1f9a2917d38596760860ca38cd2f0fd232227", 4, "2026-12-20"),
 }
 MAP_PATH = "assets/updates/colour-map.html"
 MAP_BLOB = "7f39234584246c89121b1ca3a20acc24c2e27d43"
@@ -44,7 +47,52 @@ U06_FIGURE = "assets/updates/figures/U06-claim-approval.svg"
 U06_FIGURE_BLOB = "4988698a37ae18ea7d71edf5cfaf45e8f6798101"
 U06_FIGURE_ALT = "69 of 124 claims approved (55.6%) for large enterprises; 19 of 50 (38.0%) for small and medium-sized enterprises."
 U07_SOURCE = "https://www.research.autodesk.com/publications/same-stats-different-graphs/"
-U18_CONTROL_BLOB = "840ce7805fe031a564a55c0a05438a9b7439c965"
+PHASE5_TITLES = {
+    "U18": "NASA's Terra Satellite Mission",
+    "U19": "Gordon Gould's Research Notebooks",
+    "U20": "Surrealist Artists' Books"
+}
+PHASE5_REFERENCES = {
+    "U18": [
+        [
+            "https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/",
+            "NASA — Terra mission announcement"
+        ],
+        [
+            "https://ladsweb.modaps.eosdis.nasa.gov/learn/modis-to-viirs-transition/",
+            "NASA — MODIS to VIIRS transition"
+        ],
+        [
+            "https://worldview.earthdata.nasa.gov/",
+            "NASA Worldview"
+        ]
+    ],
+    "U19": [
+        [
+            "https://blogs.loc.gov/manuscripts/2026/12/the-poetry-of-lasers-and-gordon-goulds-notebook-1/",
+            "Library of Congress — The Poetry of Lasers, and Gordon Gould’s Notebook #1"
+        ],
+        [
+            "https://findingaids.loc.gov/repositories/19/resources/6961",
+            "Library of Congress — Gordon Gould Papers"
+        ]
+    ],
+    "U20": [
+        [
+            "https://www.moma.org/calendar/exhibitions/5918",
+            "MoMA — The Surrealist Book: Tomorrow Lives in Mirrors"
+        ],
+        [
+            "https://www.moma.org/collection/works/illustratedbooks/25930",
+            "Max Ernst — Une semaine de bonté (1934)"
+        ],
+        [
+            "https://www.moma.org/collection/works/434099",
+            "Lise Deharme and Claude Cahun — Le cœur de pic (1937)"
+        ]
+    ]
+}
+PHASE5_EMPHASIS = {"U18": (), "U19": (), "U20": ((2,"Une semaine de bonté"),(3,"Le cœur de pic"))}
 U16_FIGURE = "assets/updates/figures/U16-emissions-pathways.svg"
 U16_FIGURE_BLOB = "0f1830c70638b856366195c13dddc784a237d77b"
 U16_FIGURE_ALT = "Both paths reach zero in 2050; the delayed reductions path has greater cumulative emissions."
@@ -543,11 +591,10 @@ class BatchChecks(unittest.TestCase):
         print(f"Phase 4E U14 exact unprotected activity Git blob: {U14_ACTIVITY_BLOB}",flush=True)
         self.assertEqual(U16_FIGURE_BLOB,common.blob_hash((ROOT / U16_FIGURE).read_bytes()))
         print(f"Phase 4F exact figure Git blob: {U16_FIGURE} {U16_FIGURE_BLOB}",flush=True)
-        control=(ROOT / path_for("U18")).read_bytes()
-        self.assertEqual(U18_CONTROL_BLOB,common.blob_hash(control))
-        for marker in (common.PAGE_MARKER,common.TEXT_MARKER,common.ASSETS):
-            self.assertNotIn(marker,control)
-        print("U06: exact SVG Git blob; U18: exact unprotected control Git blob",flush=True)
+        # U18's original blob is now pinned in SPECS and reconstructed
+        # byte-for-byte like every other protected article. The approved
+        # test-only fixture is the permanent zero-active negative control.
+        print("U06: exact SVG Git blob",flush=True)
         permanent=common.verified_unprotected_control()
         self.assertEqual(common.UNPROTECTED_CONTROL_BLOB,common.blob_hash(permanent))
         print(f"Permanent unprotected article control exact Git blob {common.UNPROTECTED_CONTROL_BLOB}",flush=True)
@@ -579,6 +626,9 @@ class BatchChecks(unittest.TestCase):
                     ".prose > p:last-child", ".prose > p:last-child a", ".prose > p:last-child em"],
             "U16": [".figure-number", ".figure-title", ".figure-note", ".figure-full-size a",
                     ".prose h2", ".prose ul li a", ".prose ul li em"],
+            "U18": [".prose > h2", ".prose ul li a"],
+            "U19": [".prose > h2", ".prose ul li a"],
+            "U20": [".prose > h2", ".prose ul li a"],
         }
         for article, (_, count, date) in SPECS.items():
             with self.subTest(article=article), self.page(article) as (page, _):
@@ -633,7 +683,10 @@ class BatchChecks(unittest.TestCase):
                       "U12": (".prose > p:last-child a", "Reel Works"),
                       "U14": (".resource-link a", "bilingual proposed classroom activity"),
                       "U15": (".figure-note", "Illustrative codon example"),
-                      "U16": (".figure-note", U16_NOTE)}
+                      "U16": (".figure-note", U16_NOTE),
+                      "U18": (".prose ul li a", "NASA — Terra mission announcement"),
+                      "U19": (".prose ul li a", "Library of Congress — The Poetry of Lasers"),
+                      "U20": (".prose ul li a", "MoMA — The Surrealist Book")}
         for article, (selector, excerpt) in exemptions.items():
             with self.subTest(article=article), self.page(article) as (page, _):
                 self.open(page, article)
@@ -1313,6 +1366,20 @@ class BatchChecks(unittest.TestCase):
                         expect(links.nth(i).locator("em")).to_have_count(len(glosses))
                         if glosses:
                             expect(links.nth(i).locator("em")).to_have_text(list(glosses))
+                elif article in PHASE5_REFERENCES:
+                    expect(preview.locator(".prose > p")).to_have_count(SPECS[article][1])
+                    expect(preview.locator(".article-head h1")).to_have_text(PHASE5_TITLES[article])
+                    expect(preview.locator(".entry-date time")).to_have_attribute("datetime",SPECS[article][2])
+                    expect(preview.locator(".prose > h2")).to_have_text("Resources")
+                    links=preview.locator(".prose ul li a")
+                    expect(links).to_have_count(len(PHASE5_REFERENCES[article]))
+                    for index,(url,label) in enumerate(PHASE5_REFERENCES[article]):
+                        expect(links.nth(index)).to_have_attribute("href",url)
+                        expect(links.nth(index)).to_have_text(label)
+                    expect(preview.locator(".prose > p em")).to_have_count(len(PHASE5_EMPHASIS[article]))
+                    for index,word in PHASE5_EMPHASIS[article]:
+                        expect(preview.locator(f".prose > p:nth-of-type({index}) em")).to_have_text(word)
+                    expect(preview.locator(".prose > h2[data-moon-protect],.prose ul [data-moon-protect]")).to_have_count(0)
                 else:
                     self.fail("Missing article-specific editor checks: "+article)
                 page.locator("#closePreview").click();page.locator("#undo").click()
@@ -2037,6 +2104,76 @@ class BatchChecks(unittest.TestCase):
                     expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
                     print(f"Phase 4F U16 {version}: exact keyboard reference navigation {url}",flush=True)
                 print(f"Phase 4F U16 {version}: exact {protected} prose boundaries, four headings, figure, three references and bilingual glosses verified",flush=True)
+
+    def test_19_phase5b_exact_boundaries_emphasis_and_resources(self):
+        for article,references in PHASE5_REFERENCES.items():
+            _,protected,date=SPECS[article]
+            for baseline in (True,False):
+                version="baseline" if baseline else "pilot"
+                with self.subTest(article=article,version=version),self.page(article,baseline=baseline,width=390) as (page,_):
+                    self.open(page,article)
+                    expect(page.locator(".prose > p")).to_have_count(protected)
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                    expect(page.locator(".article-head h1")).to_have_text(PHASE5_TITLES[article])
+                    expect(page.locator(".entry-date time")).to_have_attribute("datetime",date)
+                    def exempt(selector):
+                        loc=page.locator(selector)
+                        expect(loc).to_have_count(1)
+                        self.assertIsNone(loc.get_attribute("data-moon-protect"))
+                        self.assertIsNone(loc.get_attribute("data-moon-protection-unit"))
+                        self.assertIn(common.select_style(loc),("auto","text","all"))
+                        select_copy(page,selector,False)
+                    for index in range(1,protected+1):
+                        selector=f".prose > p:nth-of-type({index})"
+                        loc=page.locator(selector)
+                        if baseline:
+                            exempt(selector)
+                        else:
+                            expect(loc).to_have_attribute("data-moon-protect","text")
+                            expect(loc).to_have_attribute("data-moon-protection-unit","active")
+                            self.assertEqual("none",common.select_style(loc))
+                            select_copy(page,selector,True)
+                    expect(page.locator(".prose > p em")).to_have_count(len(PHASE5_EMPHASIS[article]))
+                    for index,word in PHASE5_EMPHASIS[article]:
+                        selector=f".prose > p:nth-of-type({index}) em"
+                        expect(page.locator(selector)).to_have_text(word)
+                        self.assertIsNone(page.locator(selector).get_attribute("data-moon-protect"))
+                        select_copy(page,selector,not baseline)
+                    for selector in (".article-head h1",".entry-date",".entry-category",".prose > h2"):
+                        exempt(selector)
+                    expect(page.locator(".prose > h2")).to_have_text("Resources")
+                    for selector in ("a.back",".article-end a"):
+                        expect(page.locator(selector)).to_have_attribute("href","updates.html#"+article)
+                        exempt(selector)
+                    expect(page.locator(".prose ul li")).to_have_count(len(references))
+                    expect(page.locator(".prose ul li a")).to_have_count(len(references))
+                    for index,(url,label) in enumerate(references,1):
+                        item=f".prose ul li:nth-child({index})"
+                        exempt(item)
+                        exempt(item+" a")
+                        link=page.locator(item+" a")
+                        expect(link).to_have_attribute("href",url)
+                        expect(link).to_have_text(label)
+                        # Real keyboard navigation to the precise URL, with
+                        # a local response; no external requests/public writes.
+                        intercepted=[]
+                        def intercept(route):
+                            intercepted.append((route.request.method,route.request.url))
+                            route.fulfill(status=200,content_type="text/html",
+                                body='<html><head><title>Local source fixture</title></head><body><main id="source-fixture">Local source fixture</main></body></html>')
+                        page.route(url,intercept)
+                        link.focus();expect(link).to_be_focused()
+                        link.press("Enter")
+                        expect(page.locator("#source-fixture")).to_have_text("Local source fixture")
+                        self.assertEqual(url,page.url)
+                        self.assertEqual([("GET",url)],intercepted)
+                        expect(page.locator(ACTIVE)).to_have_count(0)
+                        page.unroute(url,intercept)
+                        self.open(page,article)
+                        expect(page.locator(ACTIVE)).to_have_count(0 if baseline else protected)
+                        print(f"Phase 5B {article} {version}: exact keyboard resource navigation {url}",flush=True)
+                    print(f"Phase 5B {article} {version}: exact {protected} narrative paragraphs, metadata, {len(references)} resource links and preserved emphasis verified",flush=True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

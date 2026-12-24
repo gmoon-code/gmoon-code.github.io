@@ -375,9 +375,20 @@ class ArticlePilot(unittest.TestCase):
             for index in range(1,18):
                 expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
             expect(page.locator(".prose > h2[data-moon-protect],.prose ul [data-moon-protect],.moon-format [data-moon-protect]")).to_have_count(0)
-            # Retain the full strict zero-active and copy/select control gate.
-            # U18 is the verified published, byte-identical replacement.
-            page.goto(self.origin+"/update-u18.html",wait_until="load")
+            # The permanent synthetic article passed the preceding CI gate.
+            # U18, U19 and U20 now have their own exact positive boundaries.
+            for article,count in (("U18",5),("U19",2),("U20",4)):
+                page.goto(self.origin+"/update-"+article.lower()+".html",wait_until="load")
+                expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+                expect(page.locator(ACTIVE)).to_have_count(count)
+                expect(page.locator(PROSE)).to_have_count(count)
+                for index in range(1,count+1):
+                    expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
+                expect(page.locator(".prose > h2[data-moon-protect],.prose ul [data-moon-protect],.article-head [data-moon-protect]")).to_have_count(0)
+            # Transfer the unchanged strict zero-active and copy/select gate
+            # to the verified permanent control, not another published article.
+            verified_unprotected_control()
+            page.goto(self.origin+"/"+UNPROTECTED_CONTROL_PATH,wait_until="load")
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection"))
