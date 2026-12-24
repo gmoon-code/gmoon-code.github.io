@@ -906,9 +906,17 @@ class BatchChecks(unittest.TestCase):
                         self.assertEqual(2 if visited else 1,state["historyLength"])
                         self.assertEqual([320,900,0,0,1,320],state["viewport"])
                         self.assertEqual(expected_size,pixels["size"])
-                        x,y,w,h=pixels["crop"]
-                        self.assertTrue(x<=expected_bounds[0]<=expected_bounds[2]<x+w and
-                                        y<=expected_bounds[1]<=expected_bounds[3]<y+h,label+" link bounds changed")
+                        # Run 51560448476 confirmed the exact original DOM
+                        # crop [16,1574,225,20] and 3px underline offset.
+                        # The prior raster difference reaches y=1594.
+                        # Require the pinned DOM crop and CSS, NOT containment
+                        # of the known painted underline in its DOM box.
+                        # The full-image guard still requires exactly the
+                        # historical [16,1578,240,1594] raster bounds.
+                        self.assertEqual([16,1574,225,20],pixels["crop"],label+" link DOM crop changed")
+                        self.assertEqual("underline",state["styles"]["text-decoration-line"])
+                        self.assertEqual("3px",state["styles"]["text-underline-offset"])
+                        self.assertEqual("1.6px",state["styles"]["text-decoration-thickness"])
                         self.assertEqual(before,stable_u17_geometry(page,label+"/after"),label+" iframe geometry changed")
                         self.assertEqual(data,page.evaluate(APPEARANCE_SNAPSHOT),label+" layout/text changed")
                         self.assertEqual(tree,page.locator("main").aria_snapshot(),label+" accessibility changed")
