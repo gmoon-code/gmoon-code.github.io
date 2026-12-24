@@ -334,8 +334,8 @@ class ArticlePilot(unittest.TestCase):
                 expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
             self.assertIsNone(page.locator(".prose > p:nth-of-type(3)").get_attribute("data-moon-protect"))
             self.assertIsNone(page.locator(".prose > p:nth-of-type(3) a").get_attribute("data-moon-protection-unit"))
-            # U09 is now explicitly opted in by Phase 4D; U12 is the
-            # verified, still-unprotected control. Retain the strict zero gate.
+            # U09 is explicitly opted in by Phase 4D. Phase 4E opts U12 in
+            # and replaces it with the verified, still-unprotected U16 control.
             page.goto(self.origin+"/update-u09.html",wait_until="load")
             expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
             expect(page.locator(ACTIVE)).to_have_count(12)
@@ -346,6 +346,15 @@ class ArticlePilot(unittest.TestCase):
                 self.assertIsNone(page.locator(f".prose > p:nth-of-type({index})").get_attribute("data-moon-protect"))
                 self.assertIsNone(page.locator(f".prose > p:nth-of-type({index}) a").get_attribute("data-moon-protection-unit"))
             page.goto(self.origin+"/update-u12.html",wait_until="load")
+            expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+            expect(page.locator(ACTIVE)).to_have_count(2)
+            expect(page.locator(".prose > p[data-moon-protect='text']")).to_have_count(2)
+            for index in (1,2):
+                expect(page.locator(f".prose > p:nth-of-type({index})")).to_have_attribute("data-moon-protection-unit","active")
+            self.assertIsNone(page.locator(".prose > p:nth-of-type(3)").get_attribute("data-moon-protect"))
+            self.assertIsNone(page.locator(".prose > p:nth-of-type(3) a").get_attribute("data-moon-protection-unit"))
+            # Retain the full strict zero-active and copy/select control gate.
+            page.goto(self.origin+"/update-u16.html",wait_until="load")
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection-active"))
             expect(page.locator(ACTIVE)).to_have_count(0)
             self.assertIsNone(page.locator("html").get_attribute("data-moon-content-protection"))
