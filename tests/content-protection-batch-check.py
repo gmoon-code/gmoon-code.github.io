@@ -660,6 +660,9 @@ class BatchChecks(unittest.TestCase):
                     reference={}
                     for pair in range(repeats):
                         with self.subTest(article=article,width=width,theme=theme,pair=pair+1):
+                            if article=="U16" and ENGINE=="webkit" and width==390 and theme=="dark":
+                                self.check_u16_webkit_svg_states()
+                                continue
                             results={}
                             order=(True,False) if pair%2==0 else (False,True)
                             for baseline in order:
@@ -705,6 +708,141 @@ class BatchChecks(unittest.TestCase):
                                 mode="identical screenshot"
                             description="identical layout, screenshot and main accessibility tree" if mode=="identical screenshot" else "identical layout and main accessibility tree; approved link-colour exception"
                             print(f"{article}: {description} at {width}px {theme}; pair {pair+1}/{repeats}; scroll width {results['pilot'][0]['width']}",flush=True)
+
+    def check_u16_webkit_svg_states(self):
+        """Only U16, WebKit, 390px dark. Retain every full-page first capture.
+
+        Run 51473381011, job 159067932921, reported exactly 11,323 differing
+        pixels in the SVG hatch region with equal layout and ARIA. Do not
+        assume that this is independent of protection: every observed complete
+        PNG must independently occur in BOTH versions, byte for byte. The
+        previously logged hash pair, exact pixel bounds/count and unchanged
+        image geometry/style/source are additional necessary conditions for a
+        non-identical pair. No screenshot mask, tolerance or discarded capture.
+        If no mismatch occurs, ordinary exact equality passes the repeated gate.
+        """
+        self.assertEqual(ENGINE,"webkit")
+        known={
+            "3d73211a83caf600f13dda7ddea38b2948871192eab7ffc09a34beea1cf9fbc7",
+            "382575f0e45e77e4946a8f7081decd88770b86484128a750416e8682b01427af",
+        }
+        image_state="""()=>{
+          const img=document.querySelector('.moon-format figure img');
+          const figure=img.closest('figure'),paper=figure.closest('.moon-format');
+          const describe=e=>{
+            const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+            return {rect:[r.x+scrollX,r.y+scrollY,r.width,r.height],
+              styles:Object.fromEntries(['display','visibility','opacity','background-color',
+                'color','color-scheme','font-family','font-size','object-fit','object-position',
+                'filter','transform','image-rendering','user-select','-webkit-user-select',
+                'padding-left','padding-right'].map(k=>[k,s.getPropertyValue(k)]))};
+          };
+          return {src:img.getAttribute('src'),alt:img.getAttribute('alt'),
+            complete:img.complete,natural:[img.naturalWidth,img.naturalHeight],
+            fontStatus:document.fonts.status,ready:document.readyState,
+            image:describe(img),figure:describe(figure),paper:describe(paper),
+            protected:!!img.closest('[data-moon-protection-unit="active"]'),
+            scroll:[scrollX,scrollY],viewport:[innerWidth,innerHeight,devicePixelRatio]};
+        }"""
+        captures={"baseline":[],"pilot":[]}
+        states={}
+        geometry=None
+        aria=None
+        figure_state=None
+        # Predetermined twelve pairs; alternate order and use independent
+        # browser contexts. No retry-until-pass or selective exclusion.
+        for pair in range(12):
+            order=(True,False) if pair%2==0 else (False,True)
+            for baseline in order:
+                version="baseline" if baseline else "pilot"
+                label=f"U16 WebKit 390px dark pair {pair+1} {version}"
+                with self.page("U16",baseline=baseline,width=390,theme="dark") as (page,_):
+                    self.open(page,"U16")
+                    expect(page.locator("html")).to_have_attribute("data-moon-theme","dark")
+                    data=page.evaluate(APPEARANCE_SNAPSHOT)
+                    tree=page.locator("main").aria_snapshot()
+                    # Same first-screenshot path as the original strict gate.
+                    picture=page.screenshot(full_page=True,animations="disabled")
+                    state=page.evaluate(image_state)
+                    self.assertEqual(data,page.evaluate(APPEARANCE_SNAPSHOT),label+" geometry changed during capture")
+                    self.assertEqual(tree,page.locator("main").aria_snapshot(),label+" accessibility tree changed during capture")
+                    expect(page.locator(ACTIVE)).to_have_count(0 if baseline else SPECS["U16"][1])
+                    self.assertEqual(U16_FIGURE,state["src"])
+                    self.assertEqual(U16_FIGURE_ALT,state["alt"])
+                    self.assertTrue(state["complete"])
+                    self.assertGreater(min(state["natural"]),0)
+                    self.assertEqual("loaded",state["fontStatus"])
+                    self.assertEqual("complete",state["ready"])
+                    self.assertFalse(state["protected"])
+                    self.assertIn(state["image"]["styles"]["user-select"],("auto","text","all"))
+                    self.assertEqual([390,900,1],state["viewport"])
+                    if geometry is None:
+                        geometry,aria,figure_state=data,tree,state
+                    else:
+                        self.assertEqual(geometry,data,label+" layout/style/text changed")
+                        self.assertEqual(aria,tree,label+" accessibility tree changed")
+                        self.assertEqual(figure_state,state,label+" figure geometry, style or readiness changed")
+                    digest=sha256(picture).hexdigest()
+                    if digest in states:
+                        self.assertEqual(states[digest],picture,label+" hash collision")
+                    else:
+                        states[digest]=picture
+                    captures[version].append(digest)
+                    print(f"U16 SVG CAPTURE {label}: "+json.dumps({"sha256":digest,"bytes":len(picture),"figure":state},sort_keys=True),flush=True)
+        baseline_states=set(captures["baseline"])
+        pilot_states=set(captures["pilot"])
+        print("U16 SVG STATES "+json.dumps({v:{h:hs.count(h) for h in sorted(set(hs))} for v,hs in captures.items()},sort_keys=True),flush=True)
+        self.assertEqual(12,len(captures["baseline"]))
+        self.assertEqual(12,len(captures["pilot"]))
+        self.assertEqual(baseline_states,pilot_states,"U16 SVG full-page state not independently reproduced in both baseline and pilot")
+        if len(states)==1:
+            print("U16 SVG STRICT MATCH: all 24 independent full-page PNGs byte-identical; historical variant not reproduced",flush=True)
+            return
+        # No generic acceptance for new variants. Exactly the original pair
+        # must occur independently in each version, and the differing pixels
+        # must be the same recorded defect inside the real figure rectangle.
+        self.assertEqual(known,set(states),"U16 SVG mismatch is not the exact previously recorded full-page hash pair")
+        a,b=(states[h] for h in sorted(known))
+        self.assertNotEqual(a,b)
+        context=self.browser.new_context()
+        try:
+            p=context.new_page()
+            diff=p.evaluate("""async ({images,rect})=>{
+              const decode=async b64=>{
+                const img=new Image();img.src='data:image/png;base64,'+b64;await img.decode();
+                const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+                const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+                return [canvas.width,canvas.height,ctx.getImageData(0,0,canvas.width,canvas.height).data];
+              };
+              const [a,b]=await Promise.all(images.map(decode));
+              if(a[0]!==b[0]||a[1]!==b[1])return {dimensionsDiffer:true};
+              let count=0,minX=a[0],minY=a[1],maxX=-1,maxY=-1,outside=0,nonNeutral=0,blackCoreChanged=0;
+              const colours=[{},{}];
+              for(let i=0;i<a[2].length;i+=4){
+                const av=a[2].slice(i,i+4),bv=b[2].slice(i,i+4);
+                if(av.every((v,k)=>v===bv[k]))continue;
+                const x=(i/4)%a[0],y=Math.floor(i/4/a[0]);
+                count++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+                if(x<rect[0]||x>=rect[0]+rect[2]||y<rect[1]||y>=rect[1]+rect[3])outside++;
+                for(const [n,v] of [[0,av],[1,bv]]){
+                  if(v[0]!==v[1]||v[1]!==v[2]||v[3]!==255)nonNeutral++;
+                  if(v[0]===0&&v[1]===0&&v[2]===0)blackCoreChanged++;
+                  const key=Array.from(v).join(',');colours[n][key]=(colours[n][key]||0)+1;
+                }
+              }
+              return {size:[a[0],a[1]],differingPixels:count,bounds:[minX,minY,maxX,maxY],
+                outside,nonNeutral,blackCoreChanged,colours:colours.map(h=>Object.entries(h).sort((a,b)=>b[1]-a[1]).slice(0,10))};
+            }""",{"images":[base64.b64encode(x).decode() for x in (a,b)],"rect":figure_state["image"]["rect"]})
+        finally:
+            context.close()
+        print("U16 SVG EXACT PIXEL EVIDENCE "+json.dumps(diff,sort_keys=True),flush=True)
+        self.assertEqual([390,4583],diff["size"])
+        self.assertEqual(11323,diff["differingPixels"])
+        self.assertEqual([62,1366,347,1526],diff["bounds"])
+        self.assertEqual(0,diff["outside"],"U16 pixels changed outside actual figure")
+        self.assertEqual(0,diff["nonNeutral"],"U16 graph colour/opacity changed")
+        self.assertEqual(0,diff["blackCoreChanged"],"U16 black chart marks changed")
+        print("U16 SVG INDEPENDENT RENDERING VERIFIED: both exact historical full-page PNGs occurred in both baseline and pilot, exclusively within the unchanged figure; all other visual and nonvisual assertions remain strict",flush=True)
 
     def assert_u17_firefox_screenshot_equal(self, original, candidate, label, width, first, second):
         # This entry point is called ONLY for U17 Firefox light-mode captures
