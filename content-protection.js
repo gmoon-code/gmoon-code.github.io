@@ -74,6 +74,12 @@
   // event.target or the selection's common ancestor alone.
   function rangeIncludesUnit(range, unit) {
     if (range.collapsed || !range.intersectsNode(unit)) return false;
+    // Filtered/paginated feed entries remain active in the DOM. A range may
+    // cross them without selecting any rendered prose. Ignore only entries
+    // that are explicitly hidden AND actually display:none at copy time.
+    // A shown entry (including a CSS override of [hidden]) stays protected.
+    const hiddenFeedEntry = unit.closest(".feed > article[hidden]");
+    if (hiddenFeedEntry && getComputedStyle(hiddenFeedEntry).display === "none") return false;
     const walker = document.createTreeWalker(unit, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {

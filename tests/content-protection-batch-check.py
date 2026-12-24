@@ -1829,8 +1829,12 @@ class BatchChecks(unittest.TestCase):
                         expect(page.locator(ACTIVE)).to_have_count(0)
                     else:
                         page.locator(".article-end a").click()
-                        self.assertTrue(page.url.endswith("updates.html#U03"))
-                        expect(page.locator(ACTIVE)).to_have_count(0)
+                        self.assertEqual(("/updates.html","U03"),(urlsplit(page.url).path,urlsplit(page.url).fragment))
+                        expect(page.locator("#U03")).to_be_visible()
+                        expect(page.locator("html")).to_have_attribute("data-moon-content-protection-active","true")
+                        expect(page.locator(ACTIVE)).to_have_count(30)
+                        expect(page.locator(".feed > article:not([hidden]) "+ACTIVE)).to_have_count(15)
+                        expect(page.locator("#U03 "+ACTIVE)).to_have_count(common.FEED_MARKS["U03"])
                     print(f"Phase 4B {article} {version}: all {count} prose boundaries, exempt links and article-specific navigation verified",flush=True)
 
     def test_13_phase4c_exact_boundaries_figure_and_resources(self):
@@ -2519,7 +2523,13 @@ class BatchChecks(unittest.TestCase):
                 self.assert_feed_view(page,categories["Society & Culture"][0],16,baseline)
                 expect(page.locator("#U12")).to_be_visible()
                 expect(page.locator(".filters button[aria-pressed='true']")).to_have_text("Society & Culture")
+                # Query-string page size overrides, but does not rewrite, the
+                # stored preference. The article's href has only a hash, so
+                # returning after the explicit 10 override uses stored 20.
+                self.assertEqual("20",page.evaluate("localStorage.getItem('moon-updates-page-size')"))
                 self.open_feed(page,"?perPage=10#U07")
+                expect(page.locator("#updates-page-size")).to_have_value("10")
+                self.assertEqual("20",page.evaluate("localStorage.getItem('moon-updates-page-size')"))
                 self.assert_feed_view(page,order[10:],15,baseline)
                 expect(page.locator("#U07")).to_be_visible()
                 page.locator("#U07 header h2 a").press("Enter")
@@ -2528,7 +2538,28 @@ class BatchChecks(unittest.TestCase):
                 page.locator("a.back").click()
                 self.assertEqual(("/updates.html","U07"),(urlsplit(page.url).path,urlsplit(page.url).fragment))
                 expect(page.locator("#U07")).to_be_visible()
+                expect(page.locator("#updates-page-size")).to_have_value("20")
+                self.assert_feed_view(page,order,30,baseline)
+                expect(page.locator("#updates-range")).to_have_text("Showing 1–20 of 20")
+                self.assertEqual("20",page.evaluate("localStorage.getItem('moon-updates-page-size')"))
+                print(f"Feed baseline={baseline}: query override 10, persisted return 20",flush=True)
+
+                # Establish actual preference 10 through the visitor's control,
+                # then exercise the second-page return again with saved 10.
+                page.locator("#updates-page-size").select_option("10")
+                self.assertEqual("10",page.evaluate("localStorage.getItem('moon-updates-page-size')"))
+                self.open_feed(page,"?perPage=10#U07")
                 self.assert_feed_view(page,order[10:],15,baseline)
+                page.locator("#U07 header h2 a").press("Enter")
+                self.assertEqual("/update-u07.html",urlsplit(page.url).path)
+                expect(page.locator(ACTIVE)).to_have_count(2)
+                page.locator("a.back").click()
+                self.assertEqual(("/updates.html","U07"),(urlsplit(page.url).path,urlsplit(page.url).fragment))
+                expect(page.locator("#U07")).to_be_visible()
+                expect(page.locator("#updates-page-size")).to_have_value("10")
+                self.assert_feed_view(page,order[10:],15,baseline)
+                expect(page.locator("#updates-range")).to_have_text("Showing 11–20 of 20")
+                print(f"Feed baseline={baseline}: persisted 10 returns to page 2",flush=True)
                 print(f"Feed {'baseline' if baseline else 'pilot'}: paging, filters, history, hash routing, keyboard and return navigation",flush=True)
 
     def test_22_feed_hidden_entries_do_not_block_exempt_selection(self):
@@ -2567,6 +2598,48 @@ class BatchChecks(unittest.TestCase):
                         state["clipboard"]=page.evaluate("navigator.clipboard.readText()")
                     results[baseline]=state
                     print(f"Feed hidden-range {ENGINE}/{width}/baseline={baseline}: {json.dumps(state,ensure_ascii=False)}",flush=True)
+
+                    # Use the actual show/filter controls to reveal both
+                    # previously hidden paragraphs. Verify they remain active
+                    # and block mixed selections immediately once rendered.
+                    page.locator("#updates-page-size").select_option("20")
+                    page.locator(".filters button[data-filter='All']").click()
+                    expect(page.locator("#U11")).to_be_visible()
+                    expect(page.locator("#U04")).to_be_visible()
+                    shown=page.evaluate(select_exempt_range)
+                    self.assertEqual([],shown["hidden"])
+                    self.assertEqual([] if baseline else ["U11","U04"],[u["id"] for u in shown["units"]])
+                    self.assertTrue(all(u["rects"]>0 for u in shown["units"]))
+                    shown["blocked"]=common.prevented(page)
+                    self.assertEqual(not baseline,shown["blocked"],"Previously hidden, now visible prose must be protected")
+                    if ENGINE=="chromium":
+                        page.evaluate("navigator.clipboard.writeText('shown sentinel')")
+                        page.evaluate(select_exempt_range)
+                        page.keyboard.press("Control+c")
+                        shown["clipboard"]=page.evaluate("navigator.clipboard.readText()")
+                        if baseline:
+                            self.assertIn("There is an account in Eve Tuck",shown["clipboard"])
+                            self.assertIn("One of the difficulties I have encountered",shown["clipboard"])
+                        else:
+                            self.assertEqual("shown sentinel",shown["clipboard"])
+                    print(f"Feed revealed-range {ENGINE}/{width}/baseline={baseline}: {json.dumps(shown,ensure_ascii=False)}",flush=True)
+
+                    # Re-hide the entries again without navigation or marker
+                    # changes. The original exempt range must copy normally.
+                    page.locator(".filters button[data-filter='Society & Culture']").click()
+                    rehidden=page.evaluate(select_exempt_range)
+                    self.assertEqual(state["text"],rehidden["text"])
+                    self.assertEqual(state["hidden"],rehidden["hidden"])
+                    self.assertEqual(state["units"],rehidden["units"])
+                    rehidden["blocked"]=common.prevented(page)
+                    self.assertFalse(rehidden["blocked"],"Rehidden prose must not block the exempt selection")
+                    if ENGINE=="chromium":
+                        page.evaluate("navigator.clipboard.writeText('rehidden sentinel')")
+                        page.evaluate(select_exempt_range)
+                        page.keyboard.press("Control+c")
+                        rehidden["clipboard"]=page.evaluate("navigator.clipboard.readText()")
+                        self.assertEqual(state["clipboard"],rehidden["clipboard"])
+                    print(f"Feed rehidden-range {ENGINE}/{width}/baseline={baseline}: {json.dumps(rehidden,ensure_ascii=False)}",flush=True)
             with self.subTest(width=width):
                 self.assertEqual(results[True]["text"],results[False]["text"])
                 self.assertFalse(results[True]["blocked"],"Original exempt-only selection must copy")
@@ -2623,7 +2696,8 @@ class BatchChecks(unittest.TestCase):
                                     page.get_by_role("button",name="Next page").click()
                                 page.evaluate("window.scrollTo(0,0)")
                                 page.evaluate("document.fonts.ready")
-                                state.append((page.evaluate(SNAPSHOT),page.locator("main").aria_snapshot(),
+                                page.wait_for_function("window.scrollX===0 && window.scrollY===0")
+                                state.append((page.evaluate(APPEARANCE_SNAPSHOT),page.locator("main").aria_snapshot(),
                                               page.screenshot(full_page=True,animations="disabled")))
                             if width in (390,1280):
                                 state.append(page.evaluate(ENLARGE_TEXT))
