@@ -2759,7 +2759,7 @@ class BatchChecks(unittest.TestCase):
             for theme in ("light","dark"):
                 with self.subTest(width=width,theme=theme):
                     results=[]
-                    diagnose=(ENGINE=="webkit" and width==390 and theme=="light") or (ENGINE=="firefox" and width==320 and theme in ("light","dark"))
+                    diagnose=(ENGINE=="webkit" and width==390 and theme=="light") or (ENGINE in ("firefox","webkit") and width==320 and theme in ("light","dark"))
                     first_observations=[]
                     for baseline in (True,False):
                         with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
@@ -2799,12 +2799,12 @@ class BatchChecks(unittest.TestCase):
                             for diff in report["differingBoxes"]:
                                 element=diff["first"]
                                 if element["tag"]=="A" and element["rendered"] and ("color" in diff["changes"] or "backgroundColor" in diff["changes"]):
-                                    if ENGINE=="webkit":
+                                    if ENGINE=="webkit" and width==390:
                                         type(self).feed_webkit_hover_target=element["key"]
                                     else:
-                                        if not hasattr(type(self),"feed_firefox_hover_targets"):
-                                            type(self).feed_firefox_hover_targets={}
-                                        type(self).feed_firefox_hover_targets[theme]=element["key"]
+                                        if not hasattr(type(self),"feed_320_hover_targets"):
+                                            type(self).feed_320_hover_targets={}
+                                        type(self).feed_320_hover_targets[(ENGINE,theme)]=element["key"]
                                     break
                         except Exception as error:
                             print(f"Original acceptance diagnostic comparison unavailable: {error}",flush=True)
@@ -2957,8 +2957,8 @@ class BatchChecks(unittest.TestCase):
         finally:
             diagnostic_context.close()
 
-    @unittest.skipUnless(ENGINE=="firefox","Firefox 320px page-2 visual-state investigation only")
-    def test_24b_firefox_feed_visual_state_diagnostics(self):
+    @unittest.skipUnless(ENGINE in ("firefox","webkit"),"320px page-2 visual-state investigation only")
+    def test_24b_feed_320_visual_state_diagnostics(self):
         # Preserve first captures, repeat in independent contexts and alternate
         # the baseline/pilot order. Real pointer moves occur only after the raw
         # observation. Original strict acceptance stays in test_24.
@@ -2967,8 +2967,8 @@ class BatchChecks(unittest.TestCase):
             pixel_page=diagnostic_context.new_page()
             for theme in ("light","dark"):
                 runs={True:[],False:[]}
-                target_selector=getattr(type(self),"feed_firefox_hover_targets",{}).get(
-                    theme,"#U08 > header h2 a")
+                target_selector=getattr(type(self),"feed_320_hover_targets",{}).get(
+                    (ENGINE,theme),"#U08 > header h2 a")
                 for repeat in range(2):
                     for baseline in ((True,False) if repeat==0 else (False,True)):
                         label=f"{theme}/repeat={repeat+1}/{'baseline' if baseline else 'pilot'}"
@@ -3023,7 +3023,7 @@ class BatchChecks(unittest.TestCase):
                             before=neutral["interaction"]["nodes"][ordinal]
                             after=hovered["interaction"]["nodes"][ordinal]
                             self.assertEqual(before["key"],after["key"])
-                            print(f"Feed Firefox hover control {label}: {json.dumps({'before':before,'after':after,'focusUnchanged':neutral['interaction']['focus']['key']==hovered['interaction']['focus']['key']})}",flush=True)
+                            print(f"Feed {ENGINE} hover control {label}: {json.dumps({'before':before,'after':after,'focusUnchanged':neutral['interaction']['focus']['key']==hovered['interaction']['focus']['key']})}",flush=True)
                             runs[baseline].append({"raw":raw,"settled":settled,"neutral":neutral,"hovered":hovered})
                     for kind in ("raw","settled","neutral","hovered"):
                         self.compare_feed_webkit(runs[True][-1][kind],runs[False][-1][kind],
@@ -3032,7 +3032,7 @@ class BatchChecks(unittest.TestCase):
                             for baseline in (True,False):
                                 self.compare_feed_webkit(runs[baseline][0][kind],runs[baseline][-1][kind],
                                     f"{theme}/{kind}/{'baseline' if baseline else 'pilot'}-same-version",pixel_page)
-            print("Feed Firefox diagnostic completed in light and dark modes; original acceptance remains separate.",flush=True)
+            print(f"Feed {ENGINE} diagnostic completed in light and dark modes; original acceptance remains separate.",flush=True)
         finally:
             diagnostic_context.close()
 
