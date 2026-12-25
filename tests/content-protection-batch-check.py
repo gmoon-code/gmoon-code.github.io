@@ -2759,7 +2759,7 @@ class BatchChecks(unittest.TestCase):
             for theme in ("light","dark"):
                 with self.subTest(width=width,theme=theme):
                     results=[]
-                    diagnose=ENGINE=="webkit" and width==390 and theme=="light"
+                    diagnose=(ENGINE=="webkit" and width==390 and theme=="light") or (ENGINE=="firefox" and width==320 and theme in ("light","dark"))
                     first_observations=[]
                     for baseline in (True,False):
                         with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
@@ -2781,7 +2781,7 @@ class BatchChecks(unittest.TestCase):
                                     # above, before reading any diagnostic state.
                                     try:
                                         first_observations.append(self.describe_feed_webkit_capture(
-                                            f"original-acceptance/baseline={baseline}",*state[-1],
+                                            f"original-acceptance/{ENGINE}/{width}px/{theme}/baseline={baseline}",*state[-1],
                                             page.evaluate(FEED_WEBKIT_ELEMENT_STATE)))
                                     except Exception as error:
                                         print(f"Original acceptance diagnostic capture unavailable: {error}",flush=True)
@@ -2795,11 +2795,16 @@ class BatchChecks(unittest.TestCase):
                         diagnostic_context=self.browser.new_context()
                         try:
                             report=self.compare_feed_webkit(first_observations[0],first_observations[1],
-                                "original-acceptance-first-page2",diagnostic_context.new_page())
+                                f"original-acceptance-first-page2/{ENGINE}/{width}px/{theme}",diagnostic_context.new_page())
                             for diff in report["differingBoxes"]:
                                 element=diff["first"]
                                 if element["tag"]=="A" and element["rendered"] and ("color" in diff["changes"] or "backgroundColor" in diff["changes"]):
-                                    type(self).feed_webkit_hover_target=element["key"]
+                                    if ENGINE=="webkit":
+                                        type(self).feed_webkit_hover_target=element["key"]
+                                    else:
+                                        if not hasattr(type(self),"feed_firefox_hover_targets"):
+                                            type(self).feed_firefox_hover_targets={}
+                                        type(self).feed_firefox_hover_targets[theme]=element["key"]
                                     break
                         except Exception as error:
                             print(f"Original acceptance diagnostic comparison unavailable: {error}",flush=True)
@@ -2820,7 +2825,8 @@ class BatchChecks(unittest.TestCase):
         result={"appearance":appearance,"aria":aria,"picture":picture,"interaction":interaction}
         state={k:v for k,v in interaction.items() if k!="nodes"}
         state["screenshotSHA256"]=sha256(picture).hexdigest()
-        print(f"Feed WebKit state {label}: {json.dumps(state,ensure_ascii=False)}",flush=True)
+        name="WebKit" if ENGINE=="webkit" else "Firefox"
+        print(f"Feed {name} state {label}: {json.dumps(state,ensure_ascii=False)}",flush=True)
         return result
 
     def capture_feed_webkit(self, page, label):
@@ -2861,7 +2867,8 @@ class BatchChecks(unittest.TestCase):
                     [base64.b64encode(first["picture"]).decode(),base64.b64encode(second["picture"]).decode()])
             except Exception as error:
                 report["pixelDiagnosticError"]=str(error)
-        print(f"Feed WebKit comparison {label}: {json.dumps(report,ensure_ascii=False)}",flush=True)
+        name="WebKit" if ENGINE=="webkit" else "Firefox"
+        print(f"Feed {name} comparison {label}: {json.dumps(report,ensure_ascii=False)}",flush=True)
         return report
 
     @unittest.skipUnless(ENGINE=="webkit","WebKit page-2 visual-state investigation only")
@@ -2947,6 +2954,85 @@ class BatchChecks(unittest.TestCase):
                             self.compare_feed_webkit(runs[baseline][0][kind],runs[baseline][-1][kind],
                                 f"repeat-1-to-{repeat+1}/{kind}/{'baseline' if baseline else 'pilot'}-same-version",pixel_page)
             print("Feed WebKit diagnostic completed: three independent captures per version; strict original acceptance test remains separate.",flush=True)
+        finally:
+            diagnostic_context.close()
+
+    @unittest.skipUnless(ENGINE=="firefox","Firefox 320px page-2 visual-state investigation only")
+    def test_24b_firefox_feed_visual_state_diagnostics(self):
+        # Preserve first captures, repeat in independent contexts and alternate
+        # the baseline/pilot order. Real pointer moves occur only after the raw
+        # observation. Original strict acceptance stays in test_24.
+        diagnostic_context=self.browser.new_context()
+        try:
+            pixel_page=diagnostic_context.new_page()
+            for theme in ("light","dark"):
+                runs={True:[],False:[]}
+                target_selector=getattr(type(self),"feed_firefox_hover_targets",{}).get(
+                    theme,"#U08 > header h2 a")
+                for repeat in range(2):
+                    for baseline in ((True,False) if repeat==0 else (False,True)):
+                        label=f"{theme}/repeat={repeat+1}/{'baseline' if baseline else 'pilot'}"
+                        with self.page("FEED",baseline=baseline,width=320,theme=theme) as (page,_):
+                            page.add_init_script("("+FEED_WEBKIT_TRACE_INIT+")()")
+                            self.open_feed(page,"?perPage=10")
+                            expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
+                            page.evaluate("window.scrollTo(0,0)")
+                            page.evaluate("document.fonts.ready")
+                            page.wait_for_function("window.scrollX===0 && window.scrollY===0")
+                            page.evaluate(APPEARANCE_SNAPSHOT)
+                            page.locator("main").aria_snapshot()
+                            page.screenshot(full_page=True,animations="disabled")
+                            page.get_by_role("button",name="Next page").click()
+                            page.evaluate("window.scrollTo(0,0)")
+                            page.evaluate("document.fonts.ready")
+                            page.wait_for_function("window.scrollX===0 && window.scrollY===0")
+                            raw=self.capture_feed_webkit(page,label+"/raw")
+                            expect(page.locator("#updates-range")).to_have_text("Showing 11–20 of 20")
+                            expect(page.locator(ACTIVE)).to_have_count(0 if baseline else 30)
+
+                            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                            page.wait_for_timeout(150)
+                            settled=self.capture_feed_webkit(page,label+"/settled")
+                            self.compare_feed_webkit(raw,settled,label+"/raw-to-settled",pixel_page)
+
+                            # Pointer movement is a separate observation. The
+                            # first screenshots and all acceptance assertions
+                            # remain untouched.
+                            hit=page.evaluate("""()=>{
+                              const e=document.elementFromPoint(1,1);
+                              return e&&!e.closest('a,button,input,select,textarea,[tabindex],[role=button],[role=link]');
+                            }""")
+                            self.assertTrue(hit,"Neutral pointer position is interactive")
+                            page.mouse.move(1,1)
+                            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                            neutral=self.capture_feed_webkit(page,label+"/neutral")
+                            self.assertEqual([1,1],neutral["interaction"]["pointer"])
+                            self.assertEqual(settled["interaction"]["focus"]["key"],
+                                             neutral["interaction"]["focus"]["key"])
+                            self.compare_feed_webkit(settled,neutral,label+"/settled-to-neutral",pixel_page)
+
+                            target=page.locator(target_selector)
+                            expect(target).to_have_count(1)
+                            expect(target).to_be_visible()
+                            target.hover()
+                            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                            hovered=self.capture_feed_webkit(page,label+"/hovered")
+                            self.assertTrue(target.evaluate("e=>e.matches(':hover')"))
+                            ordinal=target.evaluate("""e=>[...document.querySelectorAll('header,nav,main,footer,h1,h2,p,a,table,th,td,figure,iframe')].indexOf(e)""")
+                            self.assertGreaterEqual(ordinal,0)
+                            before=neutral["interaction"]["nodes"][ordinal]
+                            after=hovered["interaction"]["nodes"][ordinal]
+                            self.assertEqual(before["key"],after["key"])
+                            print(f"Feed Firefox hover control {label}: {json.dumps({'before':before,'after':after,'focusUnchanged':neutral['interaction']['focus']['key']==hovered['interaction']['focus']['key']})}",flush=True)
+                            runs[baseline].append({"raw":raw,"settled":settled,"neutral":neutral,"hovered":hovered})
+                    for kind in ("raw","settled","neutral","hovered"):
+                        self.compare_feed_webkit(runs[True][-1][kind],runs[False][-1][kind],
+                            f"{theme}/pair-{repeat+1}/{kind}/baseline-to-pilot",pixel_page)
+                        if repeat:
+                            for baseline in (True,False):
+                                self.compare_feed_webkit(runs[baseline][0][kind],runs[baseline][-1][kind],
+                                    f"{theme}/{kind}/{'baseline' if baseline else 'pilot'}-same-version",pixel_page)
+            print("Feed Firefox diagnostic completed in light and dark modes; original acceptance remains separate.",flush=True)
         finally:
             diagnostic_context.close()
 
