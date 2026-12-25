@@ -334,6 +334,79 @@ APPEARANCE_SNAPSHOT = """() => ({
         })"""
 
 
+
+# Phase 6B WebKit visual-state evidence. Passive event observation only:
+# no CSS, state normalisation, selection changes or input before a raw capture.
+FEED_WEBKIT_TRACE_INIT = """() => {
+  const trace=window.__feedWebKitTrace={pointer:null,events:[]};
+  const describe=e=>e instanceof Element ? {tag:e.tagName,id:e.id,
+    article:e.closest('article')?.id||null,href:e.getAttribute('href')} : null;
+  for (const type of ['mousemove','mouseover','mouseout','mousedown','mouseup','click','focusin','focusout']) {
+    document.addEventListener(type,e=>{
+      if(e instanceof MouseEvent) trace.pointer=[e.clientX,e.clientY];
+      trace.events.push({type,at:performance.now(),point:e instanceof MouseEvent?[e.clientX,e.clientY]:null,
+                         target:describe(e.target),scroll:[scrollX,scrollY]});
+      if(trace.events.length>24)trace.events.shift();
+    },{capture:true,passive:true});
+  }
+}"""
+
+FEED_WEBKIT_ELEMENT_STATE = """()=>{
+  const key=e=>{
+    if(!e)return null;
+    if(e.id)return '#'+CSS.escape(e.id);
+    if(!e.parentElement)return e.tagName.toLowerCase();
+    return key(e.parentElement)+' > '+e.tagName.toLowerCase()+
+      ':nth-child('+([].indexOf.call(e.parentElement.children,e)+1)+')';
+  };
+  const selector='header,nav,main,footer,h1,h2,p,a,table,th,td,figure,iframe';
+  const describe=e=>{
+    if(!e)return null;
+    const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+    return {key:key(e),tag:e.tagName,article:e.closest('article')?.id||null,
+            text:e.textContent.trim().replace(/\\s+/g,' ').slice(0,100),
+            href:e.getAttribute('href'),hover:e.matches(':hover'),focus:e.matches(':focus'),
+            focusVisible:e.matches(':focus-visible'),rendered:e.getClientRects().length,
+            rect:[r.x,r.y,r.width,r.height],color:s.color,backgroundColor:s.backgroundColor,
+            textDecorationColor:s.textDecorationColor,textDecorationLine:s.textDecorationLine,
+            textDecorationThickness:s.textDecorationThickness,outline:s.outline,
+            fontFamily:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,
+            userSelect:s.getPropertyValue('user-select')||s.getPropertyValue('-webkit-user-select')};
+  };
+  const trace=window.__feedWebKitTrace||{pointer:null,events:[]};
+  const hit=trace.pointer?document.elementFromPoint(...trace.pointer):null;
+  return {nodes:[...document.querySelectorAll(selector)].map(describe),
+          hovered:[...document.querySelectorAll(':hover')].map(key),
+          focus:describe(document.activeElement),pointer:trace.pointer,hit:describe(hit),
+          events:trace.events.slice(),scroll:[scrollX,scrollY],viewport:[innerWidth,innerHeight],
+          documentSize:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],
+          fonts:document.fonts.status,at:performance.now(),visible:[...document.querySelectorAll('.feed > article:not([hidden])')].map(e=>e.id)};
+}"""
+
+FEED_WEBKIT_PIXELS = """async images=>{
+  const decode=async encoded=>{
+    const img=new Image();img.src='data:image/png;base64,'+encoded;await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+    return [canvas.width,canvas.height,ctx.getImageData(0,0,canvas.width,canvas.height).data];
+  };
+  const [a,b]=await Promise.all(images.map(decode));
+  if(a[0]!==b[0]||a[1]!==b[1])return {dimensionsDiffer:true,first:a.slice(0,2),second:b.slice(0,2)};
+  let count=0,minX=a[0],minY=a[1],maxX=-1,maxY=-1;
+  const colours=new Map();
+  for(let i=0;i<a[2].length;i+=4){
+    if(a[2][i]!==b[2][i]||a[2][i+1]!==b[2][i+1]||a[2][i+2]!==b[2][i+2]||a[2][i+3]!==b[2][i+3]){
+      const x=(i/4)%a[0],y=Math.floor(i/4/a[0]);count++;
+      minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+      const transition=[...a[2].slice(i,i+4)].join(',')+' -> '+[...b[2].slice(i,i+4)].join(',');
+      colours.set(transition,(colours.get(transition)||0)+1);
+    }
+  }
+  return {dimensions:[a[0],a[1]],differingPixels:count,bounds:count?[minX,minY,maxX,maxY]:null,
+          commonColourTransitions:[...colours.entries()].sort((x,y)=>y[1]-x[1]).slice(0,8)};
+}"""
+
+
 # Link diagnostics are observational: no injected style, selection, hover,
 # focus, history preference or screenshot filter is used by acceptance checks.
 U17_LINK_STATE = """()=>{
@@ -2686,8 +2759,12 @@ class BatchChecks(unittest.TestCase):
             for theme in ("light","dark"):
                 with self.subTest(width=width,theme=theme):
                     results=[]
+                    diagnose=ENGINE=="webkit" and width==390 and theme=="light"
+                    first_observations=[]
                     for baseline in (True,False):
                         with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
+                            if diagnose:
+                                page.add_init_script("("+FEED_WEBKIT_TRACE_INIT+")()")
                             self.open_feed(page,"?perPage=10")
                             expect(page.locator("html")).to_have_attribute("data-moon-theme",theme)
                             state=[]
@@ -2699,15 +2776,179 @@ class BatchChecks(unittest.TestCase):
                                 page.wait_for_function("window.scrollX===0 && window.scrollY===0")
                                 state.append((page.evaluate(APPEARANCE_SNAPSHOT),page.locator("main").aria_snapshot(),
                                               page.screenshot(full_page=True,animations="disabled")))
+                                if diagnose and index==2:
+                                    # Preserve the exact original first tuple
+                                    # above, before reading any diagnostic state.
+                                    try:
+                                        first_observations.append(self.describe_feed_webkit_capture(
+                                            f"original-acceptance/baseline={baseline}",*state[-1],
+                                            page.evaluate(FEED_WEBKIT_ELEMENT_STATE)))
+                                    except Exception as error:
+                                        print(f"Original acceptance diagnostic capture unavailable: {error}",flush=True)
                             if width in (390,1280):
                                 state.append(page.evaluate(ENLARGE_TEXT))
                             results.append(state)
+                    if diagnose and len(first_observations)==2:
+                        # Observe differences even if the existing exact
+                        # appearance assertion is about to fail. This does
+                        # not replace any original assertion or first screenshot.
+                        diagnostic_context=self.browser.new_context()
+                        try:
+                            report=self.compare_feed_webkit(first_observations[0],first_observations[1],
+                                "original-acceptance-first-page2",diagnostic_context.new_page())
+                            for diff in report["differingBoxes"]:
+                                element=diff["first"]
+                                if element["tag"]=="A" and element["rendered"] and ("color" in diff["changes"] or "backgroundColor" in diff["changes"]):
+                                    type(self).feed_webkit_hover_target=element["key"]
+                                    break
+                        except Exception as error:
+                            print(f"Original acceptance diagnostic comparison unavailable: {error}",flush=True)
+                        finally:
+                            diagnostic_context.close()
                     for i in (0,1):
                         self.assertEqual(results[0][i][:2],results[1][i][:2],f"Feed exact geometry/text/ARIA mismatch {width}/{theme}/page{i+1}")
                         self.assert_screenshot_equal(results[0][i][2],results[1][i][2],f"Feed {width}/{theme}/page{i+1}")
                     if width in (390,1280):
                         self.assertEqual(results[0][2],results[1][2],f"Feed 200% enlargement mismatch {width}/{theme}")
                     print(f"Feed {width}px/{theme}: both pages strict geometry, ARIA, screenshots and applicable enlargement",flush=True)
+
+
+    def describe_feed_webkit_capture(self, label, appearance, aria, picture, interaction):
+        # The byte-exact original observations are retained in memory.
+        # Interaction evidence maps the existing snapshot vector indices
+        # to exact selectors; it never replaces the acceptance snapshot.
+        result={"appearance":appearance,"aria":aria,"picture":picture,"interaction":interaction}
+        state={k:v for k,v in interaction.items() if k!="nodes"}
+        state["screenshotSHA256"]=sha256(picture).hexdigest()
+        print(f"Feed WebKit state {label}: {json.dumps(state,ensure_ascii=False)}",flush=True)
+        return result
+
+    def capture_feed_webkit(self, page, label):
+        # Collect the unmodified appearance helper before reading diagnostic
+        # element metadata, then retain the full, unmasked screenshot.
+        measured=page.evaluate("()=>({appearance:("+APPEARANCE_SNAPSHOT+")(),interaction:("+FEED_WEBKIT_ELEMENT_STATE+")()})")
+        appearance,interaction=measured["appearance"],measured["interaction"]
+        aria=page.locator("main").aria_snapshot()
+        picture=page.screenshot(full_page=True,animations="disabled")
+        return self.describe_feed_webkit_capture(label,appearance,aria,picture,interaction)
+
+    def compare_feed_webkit(self, first, second, label, pixel_page):
+        a,b=first["appearance"],second["appearance"]
+        fields=("x","y","width","height","fontFamily","fontSize","color","backgroundColor","lineHeight")
+        diffs=[]
+        for i,(left,right) in enumerate(zip(a["boxes"],b["boxes"])):
+            if left==right:
+                continue
+            ln,rn=first["interaction"]["nodes"][i],second["interaction"]["nodes"][i]
+            changes={k:[x,y] for k,x,y in zip(fields,left,right) if x!=y}
+            diffs.append({"index":i,"changes":changes,"first":ln,"second":rn})
+        identical=first["picture"]==second["picture"]
+        report={"appearanceEqual":a==b,"ariaEqual":first["aria"]==second["aria"],
+                "textEqual":a["text"]==b["text"],"linksEqual":a["links"]==b["links"],
+                "nonBoxEqual":{k:a[k]==b[k] for k in a if k!="boxes"},
+                "boxCounts":[len(a["boxes"]),len(b["boxes"])],"differingBoxes":diffs,
+                "screenshotBytesEqual":identical,
+                "screenshotHashes":[sha256(first["picture"]).hexdigest(),sha256(second["picture"]).hexdigest()],
+                "focus":[first["interaction"]["focus"],second["interaction"]["focus"]],
+                "pointer":[first["interaction"]["pointer"],second["interaction"]["pointer"]],
+                "hovered":[first["interaction"]["hovered"],second["interaction"]["hovered"]],
+                "scroll":[first["interaction"]["scroll"],second["interaction"]["scroll"]]}
+        if not identical:
+            # Diagnostic counts only. No masking, threshold, or alternative
+            # acceptance decision is made from these pixels.
+            try:
+                report["pixels"]=pixel_page.evaluate(FEED_WEBKIT_PIXELS,
+                    [base64.b64encode(first["picture"]).decode(),base64.b64encode(second["picture"]).decode()])
+            except Exception as error:
+                report["pixelDiagnosticError"]=str(error)
+        print(f"Feed WebKit comparison {label}: {json.dumps(report,ensure_ascii=False)}",flush=True)
+        return report
+
+    @unittest.skipUnless(ENGINE=="webkit","WebKit page-2 visual-state investigation only")
+    def test_24a_webkit_feed_visual_state_diagnostics(self):
+        # Independent fresh contexts, same exact 390px/light visitor path.
+        # Alternate order, retain first captures; controlled real input is
+        # a separate diagnostic after the raw observation, never acceptance.
+        runs={True:[],False:[]}
+        diagnostic_context=self.browser.new_context()
+        try:
+            pixel_page=diagnostic_context.new_page()
+            hover_target=getattr(type(self),"feed_webkit_hover_target","#U08 .read-link a")
+            for repeat in range(3):
+                for baseline in ((True,False) if repeat%2==0 else (False,True)):
+                    label=f"repeat={repeat+1}/{'baseline' if baseline else 'pilot'}"
+                    with self.page("FEED",baseline=baseline,width=390,theme="light") as (page,_):
+                        page.add_init_script("("+FEED_WEBKIT_TRACE_INIT+")()")
+                        self.open_feed(page,"?perPage=10")
+                        expect(page.locator("html")).to_have_attribute("data-moon-theme","light")
+                        # Reproduce page-1 snapshot, ARIA and screenshot, then
+                        # the original user-facing Next page click and scroll.
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.evaluate("document.fonts.ready")
+                        page.wait_for_function("window.scrollX===0 && window.scrollY===0")
+                        page.evaluate(APPEARANCE_SNAPSHOT)
+                        page.locator("main").aria_snapshot()
+                        page.screenshot(full_page=True,animations="disabled")
+                        page.get_by_role("button",name="Next page").click()
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.evaluate("document.fonts.ready")
+                        page.wait_for_function("window.scrollX===0 && window.scrollY===0")
+                        raw=self.capture_feed_webkit(page,label+"/raw")
+                        expect(page.locator("#updates-range")).to_have_text("Showing 11–20 of 20")
+                        expect(page.locator(ACTIVE)).to_have_count(0 if baseline else 30)
+                        # No input changes here: observe exact repeated
+                        # rendering after two frames and a short settling interval.
+                        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        page.wait_for_timeout(150)
+                        settled=self.capture_feed_webkit(page,label+"/settled")
+                        self.compare_feed_webkit(raw,settled,label+"/raw-to-settled",pixel_page)
+
+                        # Genuine pointer move to a non-interactive viewport
+                        # corner, chosen from fixed points and verified by hit
+                        # testing. Do not alter focus, styles, or selections.
+                        neutral_point=page.evaluate("""()=>{
+                          for(const p of [[1,1],[innerWidth-2,1],[1,innerHeight-2],[innerWidth-2,innerHeight-2]]){
+                            const e=document.elementFromPoint(...p);
+                            if(e&&!e.closest('a,button,input,select,textarea,[tabindex],[role=button],[role=link]'))return p;
+                          }
+                          return null;
+                        }""")
+                        self.assertIsNotNone(neutral_point,"No non-interactive pointer position found")
+                        page.mouse.move(*neutral_point)
+                        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        neutral=self.capture_feed_webkit(page,label+"/neutral-pointer")
+                        self.assertEqual(settled["interaction"]["focus"]["key"],neutral["interaction"]["focus"]["key"])
+                        self.assertEqual(neutral_point,neutral["interaction"]["pointer"])
+                        self.compare_feed_webkit(settled,neutral,label+"/settled-to-neutral",pixel_page)
+
+                        # Positive control: genuinely hover the same known
+                        # rendered resource link in both versions. If the
+                        # original acceptance capture identified another
+                        # differing anchor, use that exact selector instead.
+                        target=page.locator(hover_target)
+                        expect(target).to_have_count(1)
+                        expect(target).to_be_visible()
+                        target.hover()
+                        page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        hovered=self.capture_feed_webkit(page,label+"/deliberate-hover")
+                        self.assertTrue(target.evaluate("e=>e.matches(':hover')"))
+                        ordinal=target.evaluate("""e=>[...document.querySelectorAll('header,nav,main,footer,h1,h2,p,a,table,th,td,figure,iframe')].indexOf(e)""")
+                        self.assertGreaterEqual(ordinal,0)
+                        before=neutral["interaction"]["nodes"][ordinal]
+                        after=hovered["interaction"]["nodes"][ordinal]
+                        self.assertEqual(before["key"],after["key"])
+                        print(f"Feed WebKit hover control {label}: {json.dumps({'before':before,'after':after,'focusUnchanged':neutral['interaction']['focus']['key']==hovered['interaction']['focus']['key']})}",flush=True)
+                        runs[baseline].append({"raw":raw,"settled":settled,"neutral":neutral,"hovered":hovered})
+                for kind in ("raw","settled","neutral","hovered"):
+                    self.compare_feed_webkit(runs[True][-1][kind],runs[False][-1][kind],
+                                             f"pair-{repeat+1}/{kind}/baseline-to-pilot",pixel_page)
+                    if repeat:
+                        for baseline in (True,False):
+                            self.compare_feed_webkit(runs[baseline][0][kind],runs[baseline][-1][kind],
+                                f"repeat-1-to-{repeat+1}/{kind}/{'baseline' if baseline else 'pilot'}-same-version",pixel_page)
+            print("Feed WebKit diagnostic completed: three independent captures per version; strict original acceptance test remains separate.",flush=True)
+        finally:
+            diagnostic_context.close()
 
     @unittest.skipUnless(ENGINE=="chromium","axe parity checked in Chromium")
     def test_25_feed_axe_parity(self):
