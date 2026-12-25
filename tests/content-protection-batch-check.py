@@ -8,6 +8,7 @@ from contextlib import contextmanager
 import importlib.util
 from hashlib import sha256
 import json
+import math
 import os
 from pathlib import Path
 import unittest
@@ -2759,8 +2760,9 @@ class BatchChecks(unittest.TestCase):
             for theme in ("light","dark"):
                 with self.subTest(width=width,theme=theme):
                     results=[]
-                    diagnose=(ENGINE=="webkit" and width==390 and theme=="light") or (ENGINE in ("firefox","webkit") and width==320 and theme in ("light","dark"))
+                    diagnose=(ENGINE=="webkit" and width in (320,390)) or (ENGINE=="firefox" and width==320)
                     first_observations=[]
+                    hover_observations=[]
                     for baseline in (True,False):
                         with self.page("FEED",baseline=baseline,width=width,theme=theme) as (page,_):
                             if diagnose:
@@ -2785,6 +2787,46 @@ class BatchChecks(unittest.TestCase):
                                             page.evaluate(FEED_WEBKIT_ELEMENT_STATE)))
                                     except Exception as error:
                                         print(f"Original acceptance diagnostic capture unavailable: {error}",flush=True)
+                                        raise
+
+                                    # Preserve the raw screenshot above, then
+                                    # compare both versions with the real mouse
+                                    # at the same non-interactive position.
+                                    # Focus remains on the real page-size toolbar.
+                                    self.assertEqual("updates-toolbar",page.evaluate("document.activeElement.id"))
+                                    safe=page.evaluate("""()=>{
+                                      const e=document.elementFromPoint(1,1);
+                                      return !!e&&!e.closest('a,button,input,select,textarea,[tabindex],[role=button],[role=link]');
+                                    }""")
+                                    self.assertTrue(safe,"Neutral pointer location is interactive")
+                                    page.mouse.move(1,1)
+                                    page.wait_for_function("""()=>{
+                                      const e=document.elementFromPoint(1,1);
+                                      return !!e && e.matches(':hover') &&
+                                        !e.closest('a,button,input,select,textarea,[tabindex],[role=button],[role=link]');
+                                    }""")
+                                    page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                                    self.assertEqual([1,1],page.evaluate("window.__feedWebKitTrace.pointer"))
+                                    self.assertEqual("updates-toolbar",page.evaluate("document.activeElement.id"))
+                                    self.assertFalse(page.evaluate("""()=>[...document.querySelectorAll(':hover')].some(
+                                      e=>e.matches('a,button,input,select,textarea,[role=button],[role=link]'))"""))
+                                    state[-1]=(page.evaluate(APPEARANCE_SNAPSHOT),page.locator("main").aria_snapshot(),
+                                               page.screenshot(full_page=True,animations="disabled"))
+
+                                    # Strictly test the same actual hover state
+                                    # separately, including every screenshot pixel.
+                                    target=page.locator("#U08 > header h2 a")
+                                    expect(target).to_have_count(1)
+                                    expect(target).to_be_visible()
+                                    target.hover()
+                                    page.wait_for_function("document.querySelector('#U08 > header h2 a').matches(':hover')")
+                                    self.assertEqual("updates-toolbar",page.evaluate("document.activeElement.id"))
+                                    hover_observations.append((page.evaluate(APPEARANCE_SNAPSHOT),
+                                        page.locator("main").aria_snapshot(),
+                                        page.screenshot(full_page=True,animations="disabled")))
+                                    page.mouse.move(1,1)
+                                    page.evaluate("window.scrollTo(0,0)")
+                                    page.wait_for_function("window.scrollX===0 && window.scrollY===0")
                             if width in (390,1280):
                                 state.append(page.evaluate(ENLARGE_TEXT))
                             results.append(state)
@@ -2808,8 +2850,17 @@ class BatchChecks(unittest.TestCase):
                                     break
                         except Exception as error:
                             print(f"Original acceptance diagnostic comparison unavailable: {error}",flush=True)
+                            raise
                         finally:
                             diagnostic_context.close()
+                        self.assert_feed_raw_hover_evidence(report,first_observations,theme)
+                    if diagnose:
+                        self.assertEqual(2,len(first_observations))
+                        self.assertEqual(2,len(hover_observations))
+                        self.assertEqual(hover_observations[0][:2],hover_observations[1][:2],
+                                         f"Feed strict hover geometry/text/ARIA mismatch {width}/{theme}")
+                        self.assert_screenshot_equal(hover_observations[0][2],hover_observations[1][2],
+                                                     f"Feed strict hovered {width}/{theme}/page2")
                     for i in (0,1):
                         self.assertEqual(results[0][i][:2],results[1][i][:2],f"Feed exact geometry/text/ARIA mismatch {width}/{theme}/page{i+1}")
                         self.assert_screenshot_equal(results[0][i][2],results[1][i][2],f"Feed {width}/{theme}/page{i+1}")
@@ -2817,6 +2868,52 @@ class BatchChecks(unittest.TestCase):
                         self.assertEqual(results[0][2],results[1][2],f"Feed 200% enlargement mismatch {width}/{theme}")
                     print(f"Feed {width}px/{theme}: both pages strict geometry, ARIA, screenshots and applicable enlargement",flush=True)
 
+
+    def assert_feed_raw_hover_evidence(self, report, observations, theme):
+        # Original first captures remain available. Any transient mismatch must
+        # be the independently observed U08 hover state, not a hidden layout,
+        # text, accessibility, or unrelated screenshot difference.
+        self.assertEqual(report["boxCounts"][0],report["boxCounts"][1])
+        self.assertTrue(report["ariaEqual"])
+        self.assertTrue(all(report["nonBoxEqual"].values()))
+        link_key="#U08 > header:nth-child(1) > h2:nth-child(2) > a:nth-child(1)"
+        allowed={
+            "light":{("rgb(17, 17, 17)","rgba(0, 0, 0, 0)"),
+                     ("rgb(20, 76, 59)","rgb(234, 255, 234)")},
+            "dark":{("rgb(236, 236, 236)","rgba(0, 0, 0, 0)"),
+                    ("rgb(255, 255, 255)","color(srgb 0.136471 0.226196 0.136471)")},
+        }[theme]
+        link_states=[]
+        for capture in observations:
+            self.assertEqual([0,0],capture["interaction"]["scroll"])
+            links=[n for n in capture["interaction"]["nodes"] if n["key"]==link_key]
+            self.assertEqual(1,len(links))
+            link_states.append(links[0])
+        self.assertEqual(link_states[0]["rect"],link_states[1]["rect"])
+        for diff in report["differingBoxes"]:
+            self.assertEqual(link_key,diff["first"]["key"])
+            self.assertEqual(link_key,diff["second"]["key"])
+            self.assertTrue(set(diff["changes"]).issubset({"color","backgroundColor"}))
+            index=diff["index"]
+            first=observations[0]["appearance"]["boxes"][index]
+            second=observations[1]["appearance"]["boxes"][index]
+            self.assertEqual(allowed,{(first[6],first[7]),(second[6],second[7])})
+
+        # Pixel bounds are checked exactly against the U08 anchor, in the
+        # original full-page screenshot. This is evidence only, not a tolerance
+        # or a replacement for the full-image strict acceptance assertions.
+        if not report["screenshotBytesEqual"]:
+            self.assertIn("pixels",report,"Raw screenshot pixel analysis unavailable")
+            pixels=report["pixels"]
+            self.assertFalse(pixels.get("dimensionsDiffer",False))
+            self.assertGreater(pixels["differingPixels"],0)
+            left,top,w,h=link_states[0]["rect"]
+            scale=pixels["dimensions"][0]/observations[0]["interaction"]["viewport"][0]
+            bounds=pixels["bounds"]
+            self.assertGreaterEqual(bounds[0],math.floor(left*scale))
+            self.assertGreaterEqual(bounds[1],math.floor(top*scale))
+            self.assertLess(bounds[2],math.ceil((left+w)*scale))
+            self.assertLess(bounds[3],math.ceil((top+h)*scale))
 
     def describe_feed_webkit_capture(self, label, appearance, aria, picture, interaction):
         # The byte-exact original observations are retained in memory.
