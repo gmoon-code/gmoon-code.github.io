@@ -2,8 +2,8 @@
   "pages_scanned": 19,
   "distinct_destinations": 121,
   "counts": {
-    "reachable": 80,
-    "unverified": 41
+    "reachable": 68,
+    "unverified": 53
   },
   "by_category": {
     "external": {
@@ -11,8 +11,8 @@
       "unverified": 1
     },
     "scholarly-identifier": {
-      "unverified": 40,
-      "reachable": 26
+      "unverified": 52,
+      "reachable": 14
     },
     "separate-site-application": {
       "reachable": 3
@@ -381,6 +381,205 @@
       "warnings": []
     },
     {
+      "url": "https://doi.org/10.1007/978-3-031-17642-5_3",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/978-3-031-17642-5_3",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/978-3-031-17642-5_3",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
+      "url": "https://doi.org/10.1007/978-3-031-60676-2_4",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/978-3-031-60676-2_4",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/978-3-031-60676-2_4",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
+      "url": "https://doi.org/10.1007/978-94-007-4360-1_1",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/978-94-007-4360-1_1",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/978-94-007-4360-1_1",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": [
+        "redirects-to-http"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1007/s10857-022-09545-4",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/s10857-022-09545-4",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/s10857-022-09545-4",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
+      "url": "https://doi.org/10.1007/s11092-008-9068-5",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "teaching-ap-chemistry.html",
+        "teaching.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11092-008-9068-5",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11092-008-9068-5",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": [
+        "redirects-to-http"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1007/s11165-016-9597-8",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11165-016-9597-8",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11165-016-9597-8",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": [
+        "redirects-to-http"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1007/s11165-021-10001-1",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/s11165-021-10001-1",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://link.springer.com/10.1007/s11165-021-10001-1",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
+      "url": "https://doi.org/10.1007/s11422-012-9447-6",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11422-012-9447-6",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "http://link.springer.com/10.1007/s11422-012-9447-6",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": [
+        "redirects-to-http"
+      ]
+    },
+    {
+      "url": "https://doi.org/10.1038/ncomms1104",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "teaching-ap-evolution.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://www.nature.com/articles/ncomms1104",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://www.nature.com/articles/ncomms1104",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
+      "url": "https://doi.org/10.1038/nrendo.2014.130",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://www.nature.com/articles/nrendo.2014.130",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://www.nature.com/articles/nrendo.2014.130",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
       "url": "https://doi.org/10.1073/pnas.0706627104",
       "status": "unverified",
       "category": "scholarly-identifier",
@@ -667,6 +866,25 @@
       "warnings": []
     },
     {
+      "url": "https://doi.org/10.1186/s40594-024-00492-5",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "research.html"
+      ],
+      "head": {
+        "code": 503,
+        "finalUrl": "https://stemeducationjournal.springeropen.com/articles/10.1186/s40594-024-00492-5",
+        "error": "Backend is unhealthy"
+      },
+      "get": {
+        "code": 503,
+        "finalUrl": "https://stemeducationjournal.springeropen.com/articles/10.1186/s40594-024-00492-5",
+        "error": "Backend is unhealthy"
+      },
+      "warnings": []
+    },
+    {
       "url": "https://doi.org/10.1187/cbe.23-08-0157",
       "status": "unverified",
       "category": "scholarly-identifier",
@@ -799,6 +1017,42 @@
         "error": "Forbidden"
       },
       "warnings": []
+    },
+    {
+      "url": "https://orcid.org/0009-0005-0584-5146",
+      "status": "unverified",
+      "category": "scholarly-identifier",
+      "pages": [
+        "404.html",
+        "contact.html",
+        "cv.html",
+        "index.html",
+        "interests.html",
+        "projects.html",
+        "pungmul.html",
+        "research-action.html",
+        "research-methods-studio.html",
+        "research-scoping.html",
+        "research.html",
+        "story-method.html",
+        "teaching-ap-biology.html",
+        "teaching-ap-chemistry.html",
+        "teaching-ap-evolution.html",
+        "teaching-osmosis-practice.html",
+        "teaching.html",
+        "writing-biological-classification.html"
+      ],
+      "head": {
+        "code": 403,
+        "finalUrl": "https://orcid.org/0009-0005-0584-5146",
+        "error": "Forbidden"
+      },
+      "get": {
+        "code": 403,
+        "finalUrl": "https://orcid.org/0009-0005-0584-5146",
+        "error": "Forbidden"
+      },
+      "warnings": []
     }
   ],
   "important_apps": [
@@ -820,28 +1074,28 @@
   ],
   "limits": "HTTP availability is not content authenticity or DOI landing-page accuracy. 403, 429, DNS, SSL, and timeout results remain unverified.",
   "doi_registry": {
-    "checked": 40,
+    "checked": 51,
     "counts": {
-      "registered": 23,
-      "not-confirmed": 17
+      "registered": 22,
+      "not-confirmed": 29
     },
-    "secondary_index_matches": 17,
+    "secondary_index_matches": 29,
     "not_confirmed": [
       {
-        "url": "https://doi.org/10.1002/sce.20392",
-        "doi": "10.1002/sce.20392",
+        "url": "https://doi.org/10.1002/sce.21099",
+        "doi": "10.1002/sce.21099",
         "pages": [
           "research.html"
         ],
-        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/sce.20392",
+        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/sce.21099",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Cultural processes in science education: Supporting the navigation of multiple epistemologies",
-        "indexedYear": 2010
+        "indexedTitle": "An Integrative Framework for the Analysis of Multiple and Multimodal Representations for Meaning‐Making in Science Education",
+        "indexedYear": 2014
       },
       {
         "url": "https://doi.org/10.1002/sce.21588",
@@ -876,6 +1130,38 @@
         "indexedYear": 2020
       },
       {
+        "url": "https://doi.org/10.1002/sce.21622",
+        "doi": "10.1002/sce.21622",
+        "pages": [
+          "research-scoping.html"
+        ],
+        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/sce.21622",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Scientific modeling and translanguaging: A multilingual and multimodal approach to support science learning and engagement",
+        "indexedYear": 2021
+      },
+      {
+        "url": "https://doi.org/10.1002/sce.21704",
+        "doi": "10.1002/sce.21704",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/sce.21704",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Four years of collaboration in a professional learning community: Shifting toward supporting students' epistemic practices",
+        "indexedYear": 2022
+      },
+      {
         "url": "https://doi.org/10.1002/sce.21938",
         "doi": "10.1002/sce.21938",
         "pages": [
@@ -892,68 +1178,36 @@
         "indexedYear": 2025
       },
       {
-        "url": "https://doi.org/10.1002/tea.20237",
-        "doi": "10.1002/tea.20237",
+        "url": "https://doi.org/10.1002/tea.21257",
+        "doi": "10.1002/tea.21257",
         "pages": [
           "research.html"
         ],
-        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.20237",
+        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.21257",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Understanding the science experiences of successful women of color: Science identity as an analytic lens",
-        "indexedYear": 2007
+        "indexedTitle": "Epistemologies in practice: Making scientific practices meaningful for students",
+        "indexedYear": 2015
       },
       {
-        "url": "https://doi.org/10.1002/tea.20343",
-        "doi": "10.1002/tea.20343",
+        "url": "https://doi.org/10.1002/tea.21714",
+        "doi": "10.1002/tea.21714",
         "pages": [
           "research.html"
         ],
-        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.20343",
+        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.21714",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Teaching about ethics through socioscientific issues in physics and chemistry: Teacher candidates' beliefs",
-        "indexedYear": 2009
-      },
-      {
-        "url": "https://doi.org/10.1002/tea.21459",
-        "doi": "10.1002/tea.21459",
-        "pages": [
-          "research.html"
-        ],
-        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.21459",
-        "publisherResult": 403,
-        "registry": "not-confirmed",
-        "crossrefStatus": 429,
-        "dataciteStatus": 404,
-        "openalexStatus": 200,
-        "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Addressing the epistemic elephant in the room: Epistemic agency and the next generation science standards",
-        "indexedYear": 2018
-      },
-      {
-        "url": "https://doi.org/10.1002/tea.21944",
-        "doi": "10.1002/tea.21944",
-        "pages": [
-          "research.html"
-        ],
-        "publisherLanding": "https://onlinelibrary.wiley.com/doi/10.1002/tea.21944",
-        "publisherResult": 403,
-        "registry": "not-confirmed",
-        "crossrefStatus": 429,
-        "dataciteStatus": 404,
-        "openalexStatus": 200,
-        "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Asset and deficit discourses of student ideas in science formative assessment co‐design",
-        "indexedYear": 2024
+        "indexedTitle": "Science engagement as insight into the science identity work nurtured in community‐based science clubs",
+        "indexedYear": 2021
       },
       {
         "url": "https://doi.org/10.1002/tea.70072",
@@ -970,6 +1224,103 @@
         "secondaryIndex": "OpenAlex",
         "indexedTitle": "Students' Construction, Evaluation, and Revision of Scientific Models Through Multimodal Representations",
         "indexedYear": 2026
+      },
+      {
+        "url": "https://doi.org/10.1007/978-3-031-17642-5_3",
+        "doi": "10.1007/978-3-031-17642-5_3",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://link.springer.com/10.1007/978-3-031-17642-5_3",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "“It Was Always About Relationships and It Was Awesome”: Girls Performing Gender and Identity in an Out-Of-School-Time Science Conversation Club",
+        "indexedYear": 2022
+      },
+      {
+        "url": "https://doi.org/10.1007/978-3-031-60676-2_4",
+        "doi": "10.1007/978-3-031-60676-2_4",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://link.springer.com/10.1007/978-3-031-60676-2_4",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "STEM Education: Curriculum and Pedagogy",
+        "indexedYear": 2024
+      },
+      {
+        "url": "https://doi.org/10.1007/s10857-022-09545-4",
+        "doi": "10.1007/s10857-022-09545-4",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://link.springer.com/10.1007/s10857-022-09545-4",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Examining the potential of rehearsal interjections to support the teaching of mathematical practice: the case of mathematical defining",
+        "indexedYear": 2022
+      },
+      {
+        "url": "https://doi.org/10.1007/s11092-008-9068-5",
+        "doi": "10.1007/s11092-008-9068-5",
+        "pages": [
+          "teaching-ap-chemistry.html",
+          "teaching.html"
+        ],
+        "publisherLanding": "http://link.springer.com/10.1007/s11092-008-9068-5",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Developing the theory of formative assessment",
+        "indexedYear": 2009
+      },
+      {
+        "url": "https://doi.org/10.1007/s11165-021-10001-1",
+        "doi": "10.1007/s11165-021-10001-1",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://link.springer.com/10.1007/s11165-021-10001-1",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Foregrounding Intersectionality in Considerations of Diversity: Confronting Discrimination in Science Teacher Education",
+        "indexedYear": 2021
+      },
+      {
+        "url": "https://doi.org/10.1038/ncomms1104",
+        "doi": "10.1038/ncomms1104",
+        "pages": [
+          "teaching-ap-evolution.html"
+        ],
+        "publisherLanding": "https://www.nature.com/articles/ncomms1104",
+        "publisherResult": 503,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Global distribution of the sickle cell gene and geographical confirmation of the malaria hypothesis",
+        "indexedYear": 2010
       },
       {
         "url": "https://doi.org/10.1073/pnas.0706627104",
@@ -1004,6 +1355,38 @@
         "indexedYear": 2021
       },
       {
+        "url": "https://doi.org/10.1080/03626784.2023.2200810",
+        "doi": "10.1080/03626784.2023.2200810",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/03626784.2023.2200810",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "You don’t know me: Welcoming gender diversity in schools via an ethic of hospitality",
+        "indexedYear": 2023
+      },
+      {
+        "url": "https://doi.org/10.1080/09500690903386435",
+        "doi": "10.1080/09500690903386435",
+        "pages": [
+          "teaching-ap-chemistry.html"
+        ],
+        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/09500690903386435",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Macro, Submicro, and Symbolic: The many faces of the chemistry “triplet”",
+        "indexedYear": 2010
+      },
+      {
         "url": "https://doi.org/10.1080/09585176.2018.1481442",
         "doi": "10.1080/09585176.2018.1481442",
         "pages": [
@@ -1020,36 +1403,52 @@
         "indexedYear": 2018
       },
       {
-        "url": "https://doi.org/10.1080/1046560X.2022.2155355",
-        "doi": "10.1080/1046560X.2022.2155355",
+        "url": "https://doi.org/10.1080/10508400903452884",
+        "doi": "10.1080/10508400903452884",
         "pages": [
           "research.html"
         ],
-        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/1046560X.2022.2155355",
+        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/10508400903452884",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Teacher Noticing for Supporting Students’ Epistemic Agency in Science Sensemaking Discussions",
-        "indexedYear": 2023
+        "indexedTitle": "Conducting Video Research in the Learning Sciences: Guidance on Selection, Analysis, Technology, and Ethics",
+        "indexedYear": 2010
       },
       {
-        "url": "https://doi.org/10.1080/14790718.2021.1898619",
-        "doi": "10.1080/14790718.2021.1898619",
+        "url": "https://doi.org/10.1080/20004508.2026.2641841",
+        "doi": "10.1080/20004508.2026.2641841",
         "pages": [
           "research.html"
         ],
-        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/14790718.2021.1898619",
+        "publisherLanding": "https://www.tandfonline.com/doi/full/10.1080/20004508.2026.2641841",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Translanguaging as an agentive pedagogy for multilingual learners: affordances and constraints",
-        "indexedYear": 2021
+        "indexedTitle": "Autonomy, collaboration, and community: middle school students’ first experiences with student-directed inquiry",
+        "indexedYear": 2026
+      },
+      {
+        "url": "https://doi.org/10.1093/biosci/biac013",
+        "doi": "10.1093/biosci/biac013",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://academic.oup.com/bioscience/article/72/5/481/6547662",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Six Principles for Embracing Gender and Sexual Diversity in Postsecondary Biology Classrooms",
+        "indexedYear": 2022
       },
       {
         "url": "https://doi.org/10.1111/jedm.12000",
@@ -1068,6 +1467,38 @@
         "indexedYear": 2013
       },
       {
+        "url": "https://doi.org/10.1159/000345322",
+        "doi": "10.1159/000345322",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://karger.com/article/doi/10.1159/000345322",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Desettling Expectations in Science Education",
+        "indexedYear": 2012
+      },
+      {
+        "url": "https://doi.org/10.1187/cbe.23-08-0157",
+        "doi": "10.1187/cbe.23-08-0157",
+        "pages": [
+          "teaching-ap-biology.html"
+        ],
+        "publisherLanding": "https://www.lifescied.org/doi/10.1187/cbe.23-08-0157",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Examining and Supporting Mechanistic Explanations Across Chemistry and Biology Courses",
+        "indexedYear": 2024
+      },
+      {
         "url": "https://doi.org/10.1207/S1532690XCI2004_1",
         "doi": "10.1207/S1532690XCI2004_1",
         "pages": [
@@ -1084,26 +1515,43 @@
         "indexedYear": 2002
       },
       {
-        "url": "https://doi.org/10.3390/plants10081501",
-        "doi": "10.3390/plants10081501",
+        "url": "https://doi.org/10.3102/0013189X20927363",
+        "doi": "10.3102/0013189X20927363",
         "pages": [
-          "teaching-ap-biology.html"
+          "research.html",
+          "writing-biological-classification.html"
         ],
-        "publisherLanding": "https://www.mdpi.com/2223-7747/10/8/1501",
+        "publisherLanding": "https://journals.sagepub.com/doi/10.3102/0013189X20927363",
         "publisherResult": 403,
         "registry": "not-confirmed",
         "crossrefStatus": 429,
         "dataciteStatus": 404,
         "openalexStatus": 200,
         "secondaryIndex": "OpenAlex",
-        "indexedTitle": "Binding Properties of Photosynthetic Herbicides with the QB Site of the D1 Protein in Plant Photosystem II: A Combined Functional and Molecular Docking Study",
-        "indexedYear": 2021
+        "indexedTitle": "Beyond Equity as Inclusion: A Framework of “Rightful Presence” for Guiding Justice-Oriented Studies in Teaching and Learning",
+        "indexedYear": 2020
+      },
+      {
+        "url": "https://doi.org/10.3102/0013189X231206172",
+        "doi": "10.3102/0013189X231206172",
+        "pages": [
+          "research.html"
+        ],
+        "publisherLanding": "https://journals.sagepub.com/doi/10.3102/0013189X231206172",
+        "publisherResult": 403,
+        "registry": "not-confirmed",
+        "crossrefStatus": 429,
+        "dataciteStatus": 404,
+        "openalexStatus": 200,
+        "secondaryIndex": "OpenAlex",
+        "indexedTitle": "Language Views for Scientific Sensemaking Matter: A Synthesis of Research on Multilingual Students’ Experiences with Science Practices Through a Translanguaging Lens",
+        "indexedYear": 2023
       }
     ],
     "unresolved": [],
     "limitation": "Crossref/DataCite registration is distinct from publisher access, correct article metadata or article availability. OpenAlex is independent secondary corroboration, not registration proof."
   },
-  "workflow_run_id": "50558940863",
-  "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
+  "workflow_run_id": "52122614090",
+  "head_sha": "4e136bb6203385fa871c7e35d3ae275d0491b57c",
   "audit_exit_code": "0"
 }
