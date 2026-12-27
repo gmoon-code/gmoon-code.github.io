@@ -1,12 +1,12 @@
 {
-  "sourceHead": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
+  "sourceHead": "4e136bb6203385fa871c7e35d3ae275d0491b57c",
   "htmlRoutes": 19,
   "sharedAssets": 5,
   "deployedChecks": 24,
   "verifiedExactMatches": 24,
   "httpErrors": 0,
   "customNested404": {
-    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-08f2c90c646f",
+    "url": "https://gmoon-code.github.io/missing/s8-release-reconciliation-4e136bb62033",
     "status": 404,
     "custom404": true,
     "errors": []
@@ -14,20 +14,18 @@
   "auditEvidence": {
     "links": {
       "report": "docs/PUBLIC_LINKGRAPH_LATEST_RESULTS.json",
-      "run": "49225331690",
-      "head_sha": "e8f0a62e8abf636ddbe19c4c030ab6cb3fdea5d4",
+      "run": "50558940852",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "1",
-      "sourceModifiedSinceAudit": [
-        "appearance.js"
-      ],
+      "sourceModifiedSinceAudit": [],
       "failureCounts": {
         "problems": 17
       }
     },
     "external": {
       "report": "docs/EXTERNAL_RESOURCES_LATEST_RESULTS.json",
-      "run": "49225680033",
-      "head_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
+      "run": "50558940863",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "0",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -55,8 +53,8 @@
     },
     "reflow": {
       "report": "docs/ACCESSIBILITY_REFLOW_LATEST_RESULTS.json",
-      "run": "49225679914",
-      "head_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
+      "run": "50558940975",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -65,8 +63,8 @@
     },
     "engines": {
       "report": "docs/PUBLIC_BROWSER_ENGINES_LATEST_RESULTS.json",
-      "run": "49225680157",
-      "head_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
+      "run": "50558940960",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -75,8 +73,8 @@
     },
     "typography": {
       "report": "docs/PUBLIC_TYPOGRAPHY_LATEST_RESULTS.json",
-      "run": "49225679997",
-      "head_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
+      "run": "50558940990",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -86,8 +84,8 @@
     },
     "interactions": {
       "report": "docs/PUBLIC_INTERACTIONS_LATEST_RESULTS.json",
-      "run": "49225679955",
-      "head_sha": "bca00351afcd12686a4069aaf1f9a7fca2e32ca5",
+      "run": "50558940891",
+      "head_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
       "exit": "",
       "sourceModifiedSinceAudit": [],
       "failureCounts": {
@@ -102,26 +100,9 @@
       "note": "U1 route audit documents successful run 40825886279; legacy utility machine report refers to an early missing-script failure. Do not treat it as latest successful evidence."
     }
   },
-  "sourceDriftSinceAudits": [
-    {
-      "category": "links",
-      "sourceModifiedSinceAudit": [
-        "appearance.js"
-      ]
-    }
-  ],
+  "sourceDriftSinceAudits": [],
   "pass": false,
   "errors": [
-    {
-      "sourceDrift": [
-        {
-          "category": "links",
-          "sourceModifiedSinceAudit": [
-            "appearance.js"
-          ]
-        }
-      ]
-    },
     {
       "unresolvedAudits": [
         "links",
@@ -133,7 +114,7 @@
     }
   ],
   "limitations": "Checks public HTTP bytes at one point in time; future CDN updates are not guaranteed. External blocked sites are inconclusive. This does not replace physical mobile, native zoom, screen-reader speech or independent hosted-app audits.",
-  "workflow_run_id": "50558940974",
-  "run_sha": "08f2c90c646f09a2e58c6f939129c1c4643a3640",
+  "workflow_run_id": "52122614122",
+  "run_sha": "4e136bb6203385fa871c7e35d3ae275d0491b57c",
   "exit_code": "1"
 }
